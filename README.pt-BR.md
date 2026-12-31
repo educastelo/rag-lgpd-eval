@@ -81,8 +81,12 @@ pedaço de texto conta como relevante quando se sobrepõe a esses trechos, entã
 como o texto foi cortado.
 
 **Perguntas, respostas esperadas e gabarito foram redigidos com IA. Os trechos foram checados por
-script. A revisão humana está pendente** (a planilha para isso é [`eval/review.csv`](eval/review.csv);
-`rag review-sheet --refresh` atualiza a planilha e preserva o que a pessoa preencheu).
+script. Depois, o gabarito foi revisado por outro modelo de IA (Claude Fable 5.2), não por uma pessoa.**
+Ele leu os documentos de origem e preencheu [`eval/review.csv`](eval/review.csv); todo comentário ali está
+marcado como IA. Aprovou 58 dos 60 itens e apontou dois: a justificativa da q55 está errada (explicada
+abaixo), e o trecho mostrado na q22 sustenta só metade da resposta. O gabarito foi mantido, porque o teste já
+tinha sido executado. Uma IA revisora pode ter os mesmos pontos cegos da IA que escreveu as perguntas,
+então isso não substitui a revisão de alguém da área. `rag review-sheet --refresh` preserva as colunas da revisão.
 
 Fontes, versões e licenças: [`docs/SOURCES.md`](docs/SOURCES.md) (em inglês).
 
@@ -264,7 +268,7 @@ dela é a reordenação, cujo ganho o teste não confirmou. Para desligar:
   ataque mais bem escrito pode escapar do aviso.
 - A API não tem autenticação e responde uma pergunta por vez, com no máximo quatro pedidos simultâneos. Ela
   escuta em 127.0.0.1 e não foi feita para ficar exposta.
-- Amostra pequena, redigida com IA e sem revisão humana. Pessoas reais perguntam de outro jeito.
+- Amostra pequena, redigida e revisada com IA, sem revisão humana. Pessoas reais perguntam de outro jeito.
 - A resposta tem no máximo três afirmações, limite reduzido de quatro durante o ajuste. Perguntas como q09 e
   q10 esperam quatro fatos; os dois sistemas falharam na q10 ao listar três itens.
 - Um só gerador e uma só família de prompt. Um primeiro prompt foi substituído durante o ajuste; os

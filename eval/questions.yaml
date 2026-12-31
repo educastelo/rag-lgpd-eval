@@ -1,7 +1,8 @@
 # Evaluation set: 60 questions in Brazilian Portuguese, 45 answerable and 15 not.
 #
 # STATUS: drafted with AI assistance. `rag check` verifies that every quote exists literally in
-# the corpus. No person has reviewed the questions, answers or evidence yet.
+# the corpus. Reviewed by an AI model (Claude Fable 5.2, see
+# review.csv). No person has reviewed the questions, answers or evidence.
 #
 # evidence: list of pieces that are ALL needed for a full answer. A piece is a list of
 #   alternatives; finding any one of them is enough. Identical wording elsewhere in the corpus

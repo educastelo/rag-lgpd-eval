@@ -97,8 +97,12 @@ chunk counts as relevant when it overlaps those quotes, so the labels do not dep
 was split.
 
 **The questions, expected answers and labels were written with AI. The quotes were checked by a
-script. Human review is pending** ([`eval/review.csv`](eval/review.csv) is the sheet for it; `rag review-sheet
---refresh` updates it and keeps what the reviewer typed).
+script. The labels were then reviewed by another AI model (Claude Fable 5.2), not by a person.** It read
+the source documents and filled [`eval/review.csv`](eval/review.csv); every comment there is marked as AI.
+It approved 58 of 60 items and flagged two: the reason given for q55 is wrong (discussed below), and the passage
+shown for q22 supports only half of the answer. The labels were kept as they were, because the test had
+already run. An AI reviewer can share the blind spots of the AI that wrote the questions, so this does
+not replace a review by someone from the field. `rag review-sheet --refresh` keeps the review columns.
 
 Sources, versions and licences: [`docs/SOURCES.md`](docs/SOURCES.md).
 
@@ -280,7 +284,7 @@ reranker, whose benefit the test did not confirm. To turn it off:
   can avoid the warning.
 - The API has no authentication and answers one question at a time, with at most four requests open. It
   listens on 127.0.0.1 and was not built to be exposed.
-- Small sample, written with AI, without human review. Real users ask differently.
+- Small sample, written and reviewed with AI, without human review. Real users ask differently.
 - Answers have at most three statements, a limit reduced from four during tuning. Questions such as q09
   and q10 expect four facts; both systems failed q10 by listing three items.
 - One generator and one prompt family. A first prompt was replaced during tuning; its results are in
