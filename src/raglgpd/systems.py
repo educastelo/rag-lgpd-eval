@@ -128,4 +128,11 @@ EXPERIMENTS += [
         for name, m in (("gemma4", GEMMA4), ("qwen3.5", QWEN35), ("ministral", MINISTRAL))
     ),
 ]
-SYSTEMS = {s.name: s for s in [BASELINE, V1, *EXPERIMENTS]}
+# The configuration of version 2, chosen on the 60 development questions and frozen before the new
+# test. Reasons and rejected options are in results/dev/README.md.
+V2 = replace(COMBINED, name="v2", compared_with="v1", model=GEMMA4, prompt=FLEXIBLE)
+EXPERIMENTS.append(
+    # Whether the slowest step still earns its place once everything else has changed.
+    replace(V2, name="v2-no-rerank", compared_with="v2", retrieval=_retrieval("structural+header"))
+)
+SYSTEMS = {s.name: s for s in [BASELINE, V1, V2, *EXPERIMENTS]}

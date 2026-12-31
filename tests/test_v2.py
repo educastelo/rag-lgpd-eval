@@ -12,7 +12,7 @@ from raglgpd.generate import Answer, Statement
 from raglgpd.ingest import without_pages
 from raglgpd.retrieve import RetrievalConfig, Retriever
 from raglgpd.routing import BRAZIL, EUROPE, sides
-from raglgpd.systems import BASELINE, SYSTEMS, V1, System
+from raglgpd.systems import BASELINE, SYSTEMS, V1, V2, System
 
 
 class FakeEmbedder:
@@ -154,3 +154,9 @@ def test_repeated_question_ids_are_refused(tmp_path):
     path.write_text("questions:\n- {id: a, question: X}\n- {id: a, question: Y}\n")
     with pytest.raises(ValueError, match="repeated"):
         runner.read_questions(path)
+
+
+def test_version_2_is_frozen():
+    # The new test runs once. A change here after that run means the published numbers are stale.
+    assert V2.fingerprint() == "591a187bf4a5557c"
+    assert (V2.corpus, V2.routing, V2.retrieval.rerank) == ("v2", "split", True)

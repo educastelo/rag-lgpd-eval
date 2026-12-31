@@ -7,6 +7,7 @@ anonymous clients, and would also fetch a second copy of the weights in ONNX for
 from __future__ import annotations
 
 import hashlib
+import sys
 import time
 from pathlib import Path
 
@@ -43,6 +44,27 @@ GGUF = [
         "granite-3.3-8b-instruct-Q4_K_M.gguf",
         "77bcee066a76dcdd10d0d123c87e32c8ec2c74e31b6ffd87ebee49c9ac215dca",
     ),
+    (
+        "unsloth/gemma-4-12b-it-GGUF",
+        "fc034cfff751157913579611efad8462ac1be606",
+        "gemma-4-12b-it-Q4_K_M.gguf",
+        "0a270ec9fe6b34f4a0d33992b6135117b484ebc4766ab76b51d4ae8c457e4c42",
+    ),
+]
+# Generators compared while building version 2 and not used by it. Fetched only with --all.
+REJECTED = [
+    (
+        "unsloth/Qwen3.5-9B-GGUF",
+        "3885219b6810b007914f3a7950a8d1b469d598a5",
+        "Qwen3.5-9B-Q5_K_M.gguf",
+        "dc2a39aef291f91a9116ad214058da0d86eb648743a124bd8c333787c4b9c91c",
+    ),
+    (
+        "mistralai/Ministral-3-14B-Instruct-2512-GGUF",
+        "74fac473c43357d7fb2671713608183cc72496d0",
+        "Ministral-3-14B-Instruct-2512-Q4_K_M.gguf",
+        "824e0f3373e69b84f2cae46fdcb9bd1ebc6ab3bfc7acc125d818b7b8178cc613",
+    ),
 ]
 MODELS = Path(__file__).resolve().parents[1] / "models"
 
@@ -66,7 +88,7 @@ if __name__ == "__main__":
     for (repo, revision), names in FILES.items():
         for name in names:
             fetch(repo, revision, name)
-    for repo, revision, name, sha256 in GGUF:
+    for repo, revision, name, sha256 in GGUF + (REJECTED if "--all" in sys.argv else []):
         if not (MODELS / name).exists():
             fetch(repo, revision, name, MODELS)
         with (MODELS / name).open("rb") as handle:

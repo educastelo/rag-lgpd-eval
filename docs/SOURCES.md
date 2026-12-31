@@ -32,6 +32,9 @@ Decisions:
 | [BAAI/bge-m3](https://huggingface.co/BAAI/bge-m3) | Embeddings | `5617a9f6` | MIT |
 | [BAAI/bge-reranker-v2-m3](https://huggingface.co/BAAI/bge-reranker-v2-m3) | Reranking | `953dc6f6` | Apache-2.0 |
 | [Qwen/Qwen3-8B-GGUF](https://huggingface.co/Qwen/Qwen3-8B-GGUF), Q4_K_M | Answers | `7c41481f` | Apache-2.0 |
+| [google/gemma-4-12B-it](https://huggingface.co/google/gemma-4-12B-it), as [unsloth/gemma-4-12b-it-GGUF](https://huggingface.co/unsloth/gemma-4-12b-it-GGUF), Q4_K_M | Answers and second look, version 2 | `fc034cff` | Apache-2.0 |
+| [unsloth/Qwen3.5-9B-GGUF](https://huggingface.co/unsloth/Qwen3.5-9B-GGUF), Q5_K_M | Compared for version 2, not used | `3885219b` | Apache-2.0 |
+| [mistralai/Ministral-3-14B-Instruct-2512-GGUF](https://huggingface.co/mistralai/Ministral-3-14B-Instruct-2512-GGUF), Q4_K_M | Compared for version 2, not used | `74fac473` | Apache-2.0 |
 | [ibm-granite/granite-3.3-8b-instruct-GGUF](https://huggingface.co/ibm-granite/granite-3.3-8b-instruct-GGUF), Q4_K_M | Faithfulness judge | `e40e9dd7` | Apache-2.0 |
 
 Model weights are downloaded from these pages and are not in the repository.
