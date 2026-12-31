@@ -1,0 +1,80 @@
+{
+ "hardware": "Ryzen 7 5800X, 6 threads, LLM on CPU",
+ "questions": 10,
+ "seconds": {
+  "retrieval": {
+   "p50": 27.596,
+   "p95": 45.25234999999999
+  },
+  "generation": {
+   "p50": 122.78,
+   "p95": 174.66804999999994
+  },
+  "total": {
+   "p50": 152.07834204900064,
+   "p95": 203.63705023089858
+  }
+ },
+ "rows": [
+  {
+   "id": "q01",
+   "retrieval": 38.245,
+   "generation": 147.435,
+   "total": 185.70256736499869
+  },
+  {
+   "id": "q07",
+   "retrieval": 49.265,
+   "generation": 104.718,
+   "total": 154.00410631799605
+  },
+  {
+   "id": "q08",
+   "retrieval": 29.957,
+   "generation": 120.179,
+   "total": 150.15257778000523
+  },
+  {
+   "id": "q11",
+   "retrieval": 17.562,
+   "generation": 125.381,
+   "total": 142.95041242300067
+  },
+  {
+   "id": "q13",
+   "retrieval": 12.859,
+   "generation": 109.598,
+   "total": 122.46394679199875
+  },
+  {
+   "id": "q15",
+   "retrieval": 25.235,
+   "generation": 192.664,
+   "total": 217.91334850600106
+  },
+  {
+   "id": "q16",
+   "retrieval": 33.503,
+   "generation": 152.673,
+   "total": 186.1882412279956
+  },
+  {
+   "id": "q19",
+   "retrieval": 40.348,
+   "generation": 135.306,
+   "total": 175.66070103800303
+  },
+  {
+   "id": "q20",
+   "retrieval": 20.069,
+   "generation": 72.539,
+   "total": 92.61806749799871
+  },
+  {
+   "id": "q24",
+   "retrieval": 11.323,
+   "generation": 86.866,
+   "total": 98.19564798100328
+  }
+ ]
+}

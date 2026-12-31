@@ -30,7 +30,7 @@ Decisions:
 | Model | Use | Revision | Licence |
 |---|---|---|---|
 | [BAAI/bge-m3](https://huggingface.co/BAAI/bge-m3) | Embeddings | `5617a9f6` | MIT |
-| [BAAI/bge-reranker-v2-m3](https://huggingface.co/BAAI/bge-reranker-v2-m3) | Reranking (experiments) | `953dc6f6` | Apache-2.0 |
+| [BAAI/bge-reranker-v2-m3](https://huggingface.co/BAAI/bge-reranker-v2-m3) | Reranking | `953dc6f6` | Apache-2.0 |
 | [Qwen/Qwen3-8B-GGUF](https://huggingface.co/Qwen/Qwen3-8B-GGUF), Q4_K_M | Answers | `7c41481f` | Apache-2.0 |
 | [ibm-granite/granite-3.3-8b-instruct-GGUF](https://huggingface.co/ibm-granite/granite-3.3-8b-instruct-GGUF), Q4_K_M | Faithfulness judge | `e40e9dd7` | Apache-2.0 |
 

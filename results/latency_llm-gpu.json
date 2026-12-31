@@ -1,0 +1,128 @@
+{
+ "hardware": "Ryzen 7 5800X, 6 threads, LLM on RTX 3060",
+ "questions": 18,
+ "seconds": {
+  "retrieval": {
+   "p50": 11.958,
+   "p95": 15.9241
+  },
+  "generation": {
+   "p50": 4.8185,
+   "p95": 6.7658499999999995
+  },
+  "total": {
+   "p50": 17.0307012125013,
+   "p95": 20.84679911530111
+  }
+ },
+ "rows": [
+  {
+   "id": "q01",
+   "retrieval": 11.081,
+   "generation": 4.852,
+   "total": 15.938376974001585
+  },
+  {
+   "id": "q07",
+   "retrieval": 14.879,
+   "generation": 3.56,
+   "total": 18.443639295997855
+  },
+  {
+   "id": "q08",
+   "retrieval": 14.081,
+   "generation": 4.254,
+   "total": 18.34170018199802
+  },
+  {
+   "id": "q11",
+   "retrieval": 9.034,
+   "generation": 6.66,
+   "total": 15.69893575199967
+  },
+  {
+   "id": "q13",
+   "retrieval": 10.072,
+   "generation": 2.946,
+   "total": 13.02308283399907
+  },
+  {
+   "id": "q15",
+   "retrieval": 11.195,
+   "generation": 7.19,
+   "total": 18.39053664599487
+  },
+  {
+   "id": "q16",
+   "retrieval": 12.19,
+   "generation": 6.691,
+   "total": 18.886592775997997
+  },
+  {
+   "id": "q19",
+   "retrieval": 11.833,
+   "generation": 5.028,
+   "total": 16.8669012820028
+  },
+  {
+   "id": "q20",
+   "retrieval": 12.083,
+   "generation": 3.563,
+   "total": 15.651309831002436
+  },
+  {
+   "id": "q24",
+   "retrieval": 11.532,
+   "generation": 2.722,
+   "total": 14.259160341993265
+  },
+  {
+   "id": "q27",
+   "retrieval": 10.138,
+   "generation": 5.533,
+   "total": 15.675926604999404
+  },
+  {
+   "id": "q30",
+   "retrieval": 16.208,
+   "generation": 4.785,
+   "total": 20.998412172004464
+  },
+  {
+   "id": "q32",
+   "retrieval": 14.335,
+   "generation": 5.327,
+   "total": 19.67045322299964
+  },
+  {
+   "id": "q34",
+   "retrieval": 15.335,
+   "generation": 4.498,
+   "total": 19.83829952999804
+  },
+  {
+   "id": "q37",
+   "retrieval": 12.243,
+   "generation": 3.575,
+   "total": 15.82297680699412
+  },
+  {
+   "id": "q40",
+   "retrieval": 11.083,
+   "generation": 6.106,
+   "total": 17.194501142999798
+  },
+  {
+   "id": "q42",
+   "retrieval": 15.874,
+   "generation": 4.942,
+   "total": 20.820043870000518
+  },
+  {
+   "id": "q44",
+   "retrieval": 11.323,
+   "generation": 4.428,
+   "total": 15.755651804000081
+  }
+ ]
+}

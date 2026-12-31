@@ -42,6 +42,7 @@ services:
     environment:
       LLM_URL: http://llm:8080
       QDRANT_URL: http://qdrant:6333
+      RETRIEVAL: ${RETRIEVAL:-structural+header+rerank}
     volumes: ["data:/app/data", "hf:/models/hf"]
     ports: ["127.0.0.1:${PORT:-8000}:8000"]
     mem_limit: 6g

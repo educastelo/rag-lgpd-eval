@@ -67,6 +67,9 @@ form.addEventListener("submit", async (ev) => {
   } catch (e) { out.replaceChildren(el("p", "bad", `Erro: ${e.message}`)); }
   button.disabled = false;
 });
+// A link such as /?q=... asks right away, so a question can be shared.
+const shared = new URLSearchParams(location.search).get("q");
+if (shared) { document.getElementById("q").value = shared; form.requestSubmit(); }
 </script>
 </body>
 </html>
