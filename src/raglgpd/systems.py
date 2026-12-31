@@ -109,4 +109,23 @@ EXPERIMENTS = [
     replace(V1, name="v1+gemma4", compared_with="v1", model=GEMMA4, prompt=PLAIN),
     replace(V1, name="v1+ministral", compared_with="v1", model=MINISTRAL, prompt=PLAIN),
 ]
+# The four changes that helped on their own, together, with each generator.
+COMBINED = replace(
+    V1,
+    name="combined",
+    compared_with="v1",
+    corpus="v2",
+    routing="split",
+    prompt=replace(FLEXIBLE, suffix=" /no_think"),
+    check="support+subject+question",
+)
+EXPERIMENTS += [
+    COMBINED,
+    *(
+        replace(
+            COMBINED, name=f"combined+{name}", compared_with="combined", model=m, prompt=FLEXIBLE
+        )
+        for name, m in (("gemma4", GEMMA4), ("qwen3.5", QWEN35), ("ministral", MINISTRAL))
+    ),
+]
 SYSTEMS = {s.name: s for s in [BASELINE, V1, *EXPERIMENTS]}

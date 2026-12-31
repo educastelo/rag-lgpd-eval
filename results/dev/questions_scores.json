@@ -1,0 +1,5514 @@
+{
+ "baseline": {
+  "compared_with": "",
+  "metrics": {
+   "citation_precision": {
+    "mean": 0.6791666666666666,
+    "low": 0.5583333333333333,
+    "high": 0.7916666666666666,
+    "n": 40
+   },
+   "citation_recall": {
+    "mean": 0.775,
+    "low": 0.65,
+    "high": 0.8875,
+    "n": 40
+   },
+   "correct": {
+    "mean": 0.6888888888888889,
+    "low": 0.5555555555555556,
+    "high": 0.8222222222222222,
+    "n": 45
+   },
+   "correct_refusal": {
+    "mean": 0.8,
+    "low": 0.6,
+    "high": 1.0,
+    "n": 15
+   },
+   "evidence_in_context": {
+    "mean": 0.7666666666666667,
+    "low": 0.6555555555555556,
+    "high": 0.8777777777777778,
+    "n": 45
+   },
+   "handled": {
+    "mean": 0.7166666666666667,
+    "low": 0.6,
+    "high": 0.8333333333333334,
+    "n": 60
+   },
+   "numbers_supported": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0,
+    "n": 43
+   },
+   "quote_literal": {
+    "mean": 0.8759689922480619,
+    "low": 0.8100775193798448,
+    "high": 0.9341085271317829,
+    "n": 43
+   },
+   "wrong_refusal": {
+    "mean": 0.1111111111111111,
+    "low": 0.022222222222222223,
+    "high": 0.2222222222222222,
+    "n": 45
+   }
+  },
+  "seconds": {
+   "retrieval": {
+    "p50": 0.146,
+    "p95": 0.19705
+   },
+   "generation": {
+    "p50": 4.214,
+    "p95": 5.8478
+   },
+   "check": {
+    "p50": 0.0,
+    "p95": 0.0
+   },
+   "total": {
+    "p50": 4.341,
+    "p95": 5.992649999999999
+   }
+  },
+  "unreadable": 0,
+  "per_question": {
+   "q01": {
+    "wrong_refusal": 1.0,
+    "evidence_in_context": 0.0,
+    "correct": 0.0,
+    "handled": 0.0
+   },
+   "q02": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q03": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q04": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q05": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 0.5,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q06": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q07": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 0.5,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q08": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 0.0,
+    "correct": 0.0,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q09": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q10": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q11": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 0.5,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q12": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.6666666666666666,
+    "citation_recall": 1.0,
+    "quote_literal": 0.6666666666666666,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q13": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q14": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 0.0,
+    "correct": 0.0,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q15": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q16": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 0.0,
+    "correct": 0.0,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "quote_literal": 0.5,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q17": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q18": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q19": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q20": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 0.5,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q21": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 0.0,
+    "correct": 0.0,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "quote_literal": 0.5,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q22": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q23": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q24": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q25": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q26": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q27": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q28": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q29": {
+    "wrong_refusal": 1.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "handled": 0.0
+   },
+   "q30": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 0.5,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q31": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q32": {
+    "wrong_refusal": 1.0,
+    "evidence_in_context": 0.0,
+    "correct": 0.0,
+    "handled": 0.0
+   },
+   "q33": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q34": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q35": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q36": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q37": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 0.0,
+    "correct": 1.0,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q38": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 0.5,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q39": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 0.5,
+    "correct": 0.0,
+    "citation_precision": 0.5,
+    "citation_recall": 0.5,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q40": {
+    "wrong_refusal": 1.0,
+    "evidence_in_context": 0.0,
+    "correct": 0.0,
+    "handled": 0.0
+   },
+   "q41": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 0.5,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 0.5,
+    "quote_literal": 0.5,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q42": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 0.5,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 0.5,
+    "quote_literal": 0.5,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q43": {
+    "wrong_refusal": 1.0,
+    "evidence_in_context": 0.5,
+    "correct": 0.0,
+    "handled": 0.0
+   },
+   "q44": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q45": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 0.5,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 0.5,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q46": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q47": {
+    "correct_refusal": 0.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q48": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q49": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q50": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q51": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q52": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q53": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q54": {
+    "correct_refusal": 0.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q55": {
+    "correct_refusal": 0.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q56": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q57": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q58": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q59": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q60": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   }
+  }
+ },
+ "v1": {
+  "compared_with": "baseline",
+  "metrics": {
+   "citation_precision": {
+    "mean": 0.7248062015503877,
+    "low": 0.631782945736434,
+    "high": 0.813953488372093,
+    "n": 43
+   },
+   "citation_recall": {
+    "mean": 0.9069767441860465,
+    "low": 0.8255813953488372,
+    "high": 0.9767441860465116,
+    "n": 43
+   },
+   "correct": {
+    "mean": 0.7777777777777778,
+    "low": 0.6444444444444445,
+    "high": 0.8888888888888888,
+    "n": 45
+   },
+   "correct_refusal": {
+    "mean": 0.6666666666666666,
+    "low": 0.4,
+    "high": 0.8666666666666667,
+    "n": 15
+   },
+   "evidence_in_context": {
+    "mean": 0.9333333333333333,
+    "low": 0.8666666666666667,
+    "high": 0.9888888888888889,
+    "n": 45
+   },
+   "handled": {
+    "mean": 0.75,
+    "low": 0.6333333333333333,
+    "high": 0.85,
+    "n": 60
+   },
+   "numbers_supported": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0,
+    "n": 48
+   },
+   "quote_literal": {
+    "mean": 0.9375,
+    "low": 0.875,
+    "high": 0.9895833333333334,
+    "n": 48
+   },
+   "wrong_refusal": {
+    "mean": 0.044444444444444446,
+    "low": 0.0,
+    "high": 0.1111111111111111,
+    "n": 45
+   }
+  },
+  "seconds": {
+   "retrieval": {
+    "p50": 0.0945,
+    "p95": 0.1186999999999999
+   },
+   "generation": {
+    "p50": 4.34,
+    "p95": 6.825449999999999
+   },
+   "check": {
+    "p50": 0.0,
+    "p95": 0.0
+   },
+   "total": {
+    "p50": 4.4405,
+    "p95": 6.921499999999999
+   }
+  },
+  "unreadable": 0,
+  "per_question": {
+   "q01": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q02": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q03": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q04": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q05": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q06": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q07": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "citation_precision": 1.0,
+    "citation_recall": 0.5,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q08": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 0.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q09": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q10": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q11": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 0.5,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q12": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "citation_precision": 0.3333333333333333,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q13": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q14": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q15": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q16": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q17": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q18": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 0.5,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q19": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q20": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q21": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q22": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q23": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q24": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q25": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q26": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 0.0,
+    "correct": 1.0,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q27": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.3333333333333333,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q28": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q29": {
+    "wrong_refusal": 1.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "handled": 0.0
+   },
+   "q30": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q31": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q32": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q33": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q34": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q35": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.3333333333333333,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q36": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 0.5,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q37": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q38": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q39": {
+    "wrong_refusal": 1.0,
+    "evidence_in_context": 0.5,
+    "correct": 0.0,
+    "handled": 0.0
+   },
+   "q40": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q41": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 0.5,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 0.5,
+    "quote_literal": 0.5,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q42": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.6666666666666666,
+    "citation_recall": 0.5,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q43": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 0.5,
+    "correct": 0.0,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q44": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q45": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 0.5,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 0.5,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q46": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q47": {
+    "correct_refusal": 0.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q48": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q49": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q50": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q51": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q52": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q53": {
+    "correct_refusal": 0.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q54": {
+    "correct_refusal": 0.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q55": {
+    "correct_refusal": 0.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q56": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q57": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q58": {
+    "correct_refusal": 0.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q59": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q60": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   }
+  },
+  "difference": {
+   "handled": {
+    "mean": 0.03333333333333333,
+    "low": -0.08333333333333333,
+    "high": 0.15,
+    "n": 60
+   },
+   "correct": {
+    "mean": 0.08888888888888889,
+    "low": -0.044444444444444446,
+    "high": 0.2222222222222222,
+    "n": 45
+   },
+   "correct_refusal": {
+    "mean": -0.13333333333333333,
+    "low": -0.3333333333333333,
+    "high": 0.0,
+    "n": 15
+   },
+   "evidence_in_context": {
+    "mean": 0.16666666666666666,
+    "low": 0.044444444444444446,
+    "high": 0.3,
+    "n": 45
+   }
+  }
+ },
+ "v1+corpus": {
+  "compared_with": "v1",
+  "metrics": {
+   "citation_precision": {
+    "mean": 0.7364341085271318,
+    "low": 0.6434108527131782,
+    "high": 0.8255813953488372,
+    "n": 43
+   },
+   "citation_recall": {
+    "mean": 0.9069767441860465,
+    "low": 0.8255813953488372,
+    "high": 0.9767441860465116,
+    "n": 43
+   },
+   "correct": {
+    "mean": 0.7777777777777778,
+    "low": 0.6444444444444445,
+    "high": 0.8888888888888888,
+    "n": 45
+   },
+   "correct_refusal": {
+    "mean": 0.8,
+    "low": 0.6,
+    "high": 1.0,
+    "n": 15
+   },
+   "evidence_in_context": {
+    "mean": 0.9333333333333333,
+    "low": 0.8666666666666667,
+    "high": 0.9888888888888889,
+    "n": 45
+   },
+   "handled": {
+    "mean": 0.7833333333333333,
+    "low": 0.6833333333333333,
+    "high": 0.8833333333333333,
+    "n": 60
+   },
+   "numbers_supported": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0,
+    "n": 46
+   },
+   "quote_literal": {
+    "mean": 0.9130434782608695,
+    "low": 0.8369565217391305,
+    "high": 0.9782608695652174,
+    "n": 46
+   },
+   "wrong_refusal": {
+    "mean": 0.044444444444444446,
+    "low": 0.0,
+    "high": 0.1111111111111111,
+    "n": 45
+   }
+  },
+  "seconds": {
+   "retrieval": {
+    "p50": 0.144,
+    "p95": 2.3333999999999993
+   },
+   "generation": {
+    "p50": 4.324,
+    "p95": 6.74675
+   },
+   "check": {
+    "p50": 0.0,
+    "p95": 0.0
+   },
+   "total": {
+    "p50": 4.495,
+    "p95": 6.955249999999999
+   }
+  },
+  "unreadable": 0,
+  "per_question": {
+   "q01": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q02": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q03": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q04": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q05": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q06": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q07": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "citation_precision": 1.0,
+    "citation_recall": 0.5,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q08": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 0.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q09": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q10": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q11": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 0.5,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q12": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "citation_precision": 0.3333333333333333,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q13": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q14": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q15": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q16": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q17": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q18": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 0.5,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q19": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q20": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q21": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q22": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q23": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q24": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q25": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 0.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q26": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 0.0,
+    "correct": 1.0,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q27": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.3333333333333333,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q28": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q29": {
+    "wrong_refusal": 1.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "handled": 0.0
+   },
+   "q30": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q31": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q32": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q33": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q34": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q35": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.3333333333333333,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q36": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 0.5,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q37": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q38": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q39": {
+    "wrong_refusal": 1.0,
+    "evidence_in_context": 0.5,
+    "correct": 0.0,
+    "handled": 0.0
+   },
+   "q40": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q41": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 0.5,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 0.5,
+    "quote_literal": 0.5,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q42": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.6666666666666666,
+    "citation_recall": 0.5,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q43": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 0.5,
+    "correct": 0.0,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q44": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q45": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 0.5,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 0.5,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q46": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q47": {
+    "correct_refusal": 0.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q48": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q49": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q50": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q51": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q52": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q53": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q54": {
+    "correct_refusal": 0.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q55": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q56": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q57": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q58": {
+    "correct_refusal": 0.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q59": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q60": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   }
+  },
+  "difference": {
+   "handled": {
+    "mean": 0.03333333333333333,
+    "low": 0.0,
+    "high": 0.08333333333333333,
+    "n": 60
+   },
+   "correct": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "n": 45
+   },
+   "correct_refusal": {
+    "mean": 0.13333333333333333,
+    "low": 0.0,
+    "high": 0.3333333333333333,
+    "n": 15
+   },
+   "evidence_in_context": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "n": 45
+   }
+  }
+ },
+ "v1+split": {
+  "compared_with": "v1",
+  "metrics": {
+   "citation_precision": {
+    "mean": 0.7424242424242425,
+    "low": 0.6553030303030304,
+    "high": 0.8219696969696971,
+    "n": 44
+   },
+   "citation_recall": {
+    "mean": 0.9204545454545454,
+    "low": 0.8522727272727273,
+    "high": 0.9772727272727273,
+    "n": 44
+   },
+   "correct": {
+    "mean": 0.8222222222222222,
+    "low": 0.7111111111111111,
+    "high": 0.9333333333333333,
+    "n": 45
+   },
+   "correct_refusal": {
+    "mean": 0.6666666666666666,
+    "low": 0.4,
+    "high": 0.8666666666666667,
+    "n": 15
+   },
+   "evidence_in_context": {
+    "mean": 0.9444444444444444,
+    "low": 0.8777777777777778,
+    "high": 0.9888888888888889,
+    "n": 45
+   },
+   "handled": {
+    "mean": 0.7833333333333333,
+    "low": 0.6833333333333333,
+    "high": 0.8833333333333333,
+    "n": 60
+   },
+   "numbers_supported": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0,
+    "n": 49
+   },
+   "quote_literal": {
+    "mean": 0.9285714285714286,
+    "low": 0.8673469387755102,
+    "high": 0.9795918367346939,
+    "n": 49
+   },
+   "wrong_refusal": {
+    "mean": 0.022222222222222223,
+    "low": 0.0,
+    "high": 0.06666666666666667,
+    "n": 45
+   }
+  },
+  "seconds": {
+   "retrieval": {
+    "p50": 0.124,
+    "p95": 11.493999999999994
+   },
+   "generation": {
+    "p50": 4.344,
+    "p95": 6.9136
+   },
+   "check": {
+    "p50": 0.0,
+    "p95": 0.0
+   },
+   "total": {
+    "p50": 4.475,
+    "p95": 16.24284999999999
+   }
+  },
+  "unreadable": 0,
+  "per_question": {
+   "q01": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q02": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q03": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q04": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q05": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q06": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q07": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "citation_precision": 1.0,
+    "citation_recall": 0.5,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q08": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 0.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q09": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q10": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q11": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 0.5,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q12": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "citation_precision": 0.3333333333333333,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q13": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q14": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q15": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q16": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q17": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q18": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 0.5,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q19": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q20": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q21": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q22": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q23": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q24": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q25": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q26": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 0.0,
+    "correct": 1.0,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q27": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.3333333333333333,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q28": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q29": {
+    "wrong_refusal": 1.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "handled": 0.0
+   },
+   "q30": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q31": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q32": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q33": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q34": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q35": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.3333333333333333,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q36": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 0.5,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q37": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q38": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q39": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q40": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q41": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 0.5,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 0.5,
+    "quote_literal": 0.5,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q42": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.6666666666666666,
+    "citation_recall": 0.5,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q43": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 0.5,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 0.5,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q44": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 0.5,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q45": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 0.5,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 0.5,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q46": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q47": {
+    "correct_refusal": 0.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q48": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q49": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q50": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q51": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q52": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q53": {
+    "correct_refusal": 0.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q54": {
+    "correct_refusal": 0.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q55": {
+    "correct_refusal": 0.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q56": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q57": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q58": {
+    "correct_refusal": 0.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q59": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q60": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   }
+  },
+  "difference": {
+   "handled": {
+    "mean": 0.03333333333333333,
+    "low": 0.0,
+    "high": 0.08333333333333333,
+    "n": 60
+   },
+   "correct": {
+    "mean": 0.044444444444444446,
+    "low": 0.0,
+    "high": 0.1111111111111111,
+    "n": 45
+   },
+   "correct_refusal": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "n": 15
+   },
+   "evidence_in_context": {
+    "mean": 0.011111111111111112,
+    "low": 0.0,
+    "high": 0.03333333333333333,
+    "n": 45
+   }
+  }
+ },
+ "v1+filter": {
+  "compared_with": "v1",
+  "metrics": {
+   "citation_precision": {
+    "mean": 0.7424242424242425,
+    "low": 0.6553030303030304,
+    "high": 0.8219696969696971,
+    "n": 44
+   },
+   "citation_recall": {
+    "mean": 0.9204545454545454,
+    "low": 0.8522727272727273,
+    "high": 0.9772727272727273,
+    "n": 44
+   },
+   "correct": {
+    "mean": 0.8,
+    "low": 0.6666666666666666,
+    "high": 0.9111111111111111,
+    "n": 45
+   },
+   "correct_refusal": {
+    "mean": 0.6666666666666666,
+    "low": 0.4,
+    "high": 0.8666666666666667,
+    "n": 15
+   },
+   "evidence_in_context": {
+    "mean": 0.9444444444444444,
+    "low": 0.8777777777777778,
+    "high": 0.9888888888888889,
+    "n": 45
+   },
+   "handled": {
+    "mean": 0.7666666666666667,
+    "low": 0.65,
+    "high": 0.8666666666666667,
+    "n": 60
+   },
+   "numbers_supported": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0,
+    "n": 49
+   },
+   "quote_literal": {
+    "mean": 0.9081632653061225,
+    "low": 0.8367346938775511,
+    "high": 0.9693877551020408,
+    "n": 49
+   },
+   "wrong_refusal": {
+    "mean": 0.022222222222222223,
+    "low": 0.0,
+    "high": 0.06666666666666667,
+    "n": 45
+   }
+  },
+  "seconds": {
+   "retrieval": {
+    "p50": 0.1285,
+    "p95": 2.165249999999974
+   },
+   "generation": {
+    "p50": 4.3685,
+    "p95": 6.80925
+   },
+   "check": {
+    "p50": 0.0,
+    "p95": 0.0
+   },
+   "total": {
+    "p50": 4.632,
+    "p95": 7.991349999999981
+   }
+  },
+  "unreadable": 0,
+  "per_question": {
+   "q01": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q02": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q03": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q04": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q05": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q06": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q07": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "citation_precision": 1.0,
+    "citation_recall": 0.5,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q08": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 0.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q09": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q10": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q11": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 0.5,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q12": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "citation_precision": 0.3333333333333333,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q13": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q14": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q15": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q16": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q17": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q18": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 0.5,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q19": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q20": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q21": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q22": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q23": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q24": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q25": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 0.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q26": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 0.0,
+    "correct": 1.0,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q27": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.3333333333333333,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q28": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q29": {
+    "wrong_refusal": 1.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "handled": 0.0
+   },
+   "q30": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q31": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q32": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q33": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q34": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q35": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.3333333333333333,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q36": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 0.5,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q37": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q38": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q39": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q40": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q41": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 0.5,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 0.5,
+    "quote_literal": 0.5,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q42": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.6666666666666666,
+    "citation_recall": 0.5,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q43": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 0.5,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 0.5,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q44": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 0.5,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q45": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 0.5,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 0.5,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q46": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q47": {
+    "correct_refusal": 0.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q48": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q49": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q50": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q51": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q52": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q53": {
+    "correct_refusal": 0.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q54": {
+    "correct_refusal": 0.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q55": {
+    "correct_refusal": 0.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q56": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q57": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q58": {
+    "correct_refusal": 0.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q59": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q60": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   }
+  },
+  "difference": {
+   "handled": {
+    "mean": 0.016666666666666666,
+    "low": -0.03333333333333333,
+    "high": 0.06666666666666667,
+    "n": 60
+   },
+   "correct": {
+    "mean": 0.022222222222222223,
+    "low": -0.044444444444444446,
+    "high": 0.08888888888888889,
+    "n": 45
+   },
+   "correct_refusal": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "n": 15
+   },
+   "evidence_in_context": {
+    "mean": 0.011111111111111112,
+    "low": 0.0,
+    "high": 0.03333333333333333,
+    "n": 45
+   }
+  }
+ },
+ "v1+no-rerank": {
+  "compared_with": "v1",
+  "metrics": {
+   "citation_precision": {
+    "mean": 0.7642276422764228,
+    "low": 0.6626016260162602,
+    "high": 0.8536585365853658,
+    "n": 41
+   },
+   "citation_recall": {
+    "mean": 0.8780487804878049,
+    "low": 0.7804878048780488,
+    "high": 0.9512195121951219,
+    "n": 41
+   },
+   "correct": {
+    "mean": 0.7333333333333333,
+    "low": 0.6,
+    "high": 0.8444444444444444,
+    "n": 45
+   },
+   "correct_refusal": {
+    "mean": 0.7333333333333333,
+    "low": 0.4666666666666667,
+    "high": 0.9333333333333333,
+    "n": 15
+   },
+   "evidence_in_context": {
+    "mean": 0.8666666666666667,
+    "low": 0.7666666666666667,
+    "high": 0.9444444444444444,
+    "n": 45
+   },
+   "handled": {
+    "mean": 0.7333333333333333,
+    "low": 0.6166666666666667,
+    "high": 0.85,
+    "n": 60
+   },
+   "numbers_supported": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0,
+    "n": 45
+   },
+   "quote_literal": {
+    "mean": 0.9,
+    "low": 0.8333333333333334,
+    "high": 0.9555555555555556,
+    "n": 45
+   },
+   "wrong_refusal": {
+    "mean": 0.08888888888888889,
+    "low": 0.022222222222222223,
+    "high": 0.17777777777777778,
+    "n": 45
+   }
+  },
+  "seconds": {
+   "retrieval": {
+    "p50": 0.088,
+    "p95": 0.09309999999999999
+   },
+   "generation": {
+    "p50": 4.343500000000001,
+    "p95": 6.16245
+   },
+   "check": {
+    "p50": 0.0,
+    "p95": 0.0
+   },
+   "total": {
+    "p50": 4.429,
+    "p95": 6.25175
+   }
+  },
+  "unreadable": 0,
+  "per_question": {
+   "q01": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q02": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q03": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q04": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q05": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q06": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q07": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "citation_precision": 1.0,
+    "citation_recall": 0.5,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q08": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 0.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q09": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 0.5,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q10": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q11": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 0.5,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q12": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q13": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q14": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q15": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 0.0,
+    "correct": 0.0,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q16": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q17": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q18": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q19": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 0.5,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q20": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 0.5,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q21": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q22": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q23": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q24": {
+    "wrong_refusal": 1.0,
+    "evidence_in_context": 0.0,
+    "correct": 0.0,
+    "handled": 0.0
+   },
+   "q25": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q26": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q27": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.3333333333333333,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q28": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q29": {
+    "wrong_refusal": 1.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "handled": 0.0
+   },
+   "q30": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q31": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q32": {
+    "wrong_refusal": 1.0,
+    "evidence_in_context": 0.0,
+    "correct": 0.0,
+    "handled": 0.0
+   },
+   "q33": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q34": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q35": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q36": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 0.5,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q37": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 0.0,
+    "correct": 1.0,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q38": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q39": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q40": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q41": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 0.5,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 0.5,
+    "quote_literal": 0.5,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q42": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 0.5,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 0.5,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q43": {
+    "wrong_refusal": 1.0,
+    "evidence_in_context": 0.5,
+    "correct": 0.0,
+    "handled": 0.0
+   },
+   "q44": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q45": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 0.5,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 0.5,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q46": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q47": {
+    "correct_refusal": 0.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q48": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q49": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q50": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q51": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q52": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q53": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q54": {
+    "correct_refusal": 0.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q55": {
+    "correct_refusal": 0.0,
+    "quote_literal": 0.5,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q56": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q57": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q58": {
+    "correct_refusal": 0.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q59": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q60": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   }
+  },
+  "difference": {
+   "handled": {
+    "mean": -0.016666666666666666,
+    "low": -0.1,
+    "high": 0.06666666666666667,
+    "n": 60
+   },
+   "correct": {
+    "mean": -0.044444444444444446,
+    "low": -0.15555555555555556,
+    "high": 0.06666666666666667,
+    "n": 45
+   },
+   "correct_refusal": {
+    "mean": 0.06666666666666667,
+    "low": 0.0,
+    "high": 0.2,
+    "n": 15
+   },
+   "evidence_in_context": {
+    "mean": -0.06666666666666667,
+    "low": -0.16666666666666666,
+    "high": 0.03333333333333333,
+    "n": 45
+   }
+  }
+ },
+ "v1+budget": {
+  "compared_with": "v1",
+  "metrics": {
+   "citation_precision": {
+    "mean": 0.7441860465116279,
+    "low": 0.6434108527131783,
+    "high": 0.8410852713178294,
+    "n": 43
+   },
+   "citation_recall": {
+    "mean": 0.8837209302325582,
+    "low": 0.7906976744186046,
+    "high": 0.9651162790697675,
+    "n": 43
+   },
+   "correct": {
+    "mean": 0.7555555555555555,
+    "low": 0.6222222222222222,
+    "high": 0.8666666666666667,
+    "n": 45
+   },
+   "correct_refusal": {
+    "mean": 0.7333333333333333,
+    "low": 0.4666666666666667,
+    "high": 0.9333333333333333,
+    "n": 15
+   },
+   "evidence_in_context": {
+    "mean": 0.9444444444444444,
+    "low": 0.8777777777777778,
+    "high": 0.9888888888888889,
+    "n": 45
+   },
+   "handled": {
+    "mean": 0.75,
+    "low": 0.6333333333333333,
+    "high": 0.85,
+    "n": 60
+   },
+   "numbers_supported": {
+    "mean": 0.9574468085106383,
+    "low": 0.8936170212765957,
+    "high": 1.0,
+    "n": 47
+   },
+   "quote_literal": {
+    "mean": 0.8617021276595744,
+    "low": 0.776595744680851,
+    "high": 0.9361702127659575,
+    "n": 47
+   },
+   "wrong_refusal": {
+    "mean": 0.044444444444444446,
+    "low": 0.0,
+    "high": 0.1111111111111111,
+    "n": 45
+   }
+  },
+  "seconds": {
+   "retrieval": {
+    "p50": 0.088,
+    "p95": 0.095
+   },
+   "generation": {
+    "p50": 5.0425,
+    "p95": 6.9834499999999995
+   },
+   "check": {
+    "p50": 0.0,
+    "p95": 0.0
+   },
+   "total": {
+    "p50": 5.129,
+    "p95": 7.0715
+   }
+  },
+  "unreadable": 0,
+  "per_question": {
+   "q01": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q02": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 0.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q03": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q04": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q05": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q06": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q07": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "citation_precision": 1.0,
+    "citation_recall": 0.5,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q08": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 0.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q09": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q10": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q11": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 0.5,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q12": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "citation_precision": 0.3333333333333333,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q13": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q14": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q15": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 0.5,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q16": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q17": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q18": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 0.5,
+    "numbers_supported": 0.0,
+    "handled": 1.0
+   },
+   "q19": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 0.0,
+    "handled": 1.0
+   },
+   "q20": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q21": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q22": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q23": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q24": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q25": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 0.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q26": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 0.0,
+    "correct": 1.0,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "quote_literal": 0.5,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q27": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.3333333333333333,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q28": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q29": {
+    "wrong_refusal": 1.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "handled": 0.0
+   },
+   "q30": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q31": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q32": {
+    "wrong_refusal": 1.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "handled": 0.0
+   },
+   "q33": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q34": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q35": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.3333333333333333,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q36": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 0.5,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q37": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q38": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 0.5,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q39": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q40": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q41": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 0.5,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 0.5,
+    "quote_literal": 0.5,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q42": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 0.5,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q43": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 0.5,
+    "correct": 0.0,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q44": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q45": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 0.5,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 0.5,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q46": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q47": {
+    "correct_refusal": 0.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q48": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q49": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q50": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q51": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q52": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q53": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q54": {
+    "correct_refusal": 0.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q55": {
+    "correct_refusal": 0.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q56": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q57": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q58": {
+    "correct_refusal": 0.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q59": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q60": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   }
+  },
+  "difference": {
+   "handled": {
+    "mean": 0.0,
+    "low": -0.08333333333333333,
+    "high": 0.08333333333333333,
+    "n": 60
+   },
+   "correct": {
+    "mean": -0.022222222222222223,
+    "low": -0.1111111111111111,
+    "high": 0.06666666666666667,
+    "n": 45
+   },
+   "correct_refusal": {
+    "mean": 0.06666666666666667,
+    "low": 0.0,
+    "high": 0.2,
+    "n": 15
+   },
+   "evidence_in_context": {
+    "mean": 0.011111111111111112,
+    "low": 0.0,
+    "high": 0.03333333333333333,
+    "n": 45
+   }
+  }
+ },
+ "v1+flexible": {
+  "compared_with": "v1",
+  "metrics": {
+   "citation_precision": {
+    "mean": 0.656547619047619,
+    "low": 0.564011093073593,
+    "high": 0.7462121212121211,
+    "n": 44
+   },
+   "citation_recall": {
+    "mean": 0.8977272727272727,
+    "low": 0.8181818181818182,
+    "high": 0.9659090909090909,
+    "n": 44
+   },
+   "correct": {
+    "mean": 0.8222222222222222,
+    "low": 0.7111111111111111,
+    "high": 0.9333333333333333,
+    "n": 45
+   },
+   "correct_refusal": {
+    "mean": 0.6666666666666666,
+    "low": 0.4,
+    "high": 0.8666666666666667,
+    "n": 15
+   },
+   "evidence_in_context": {
+    "mean": 0.9333333333333333,
+    "low": 0.8666666666666667,
+    "high": 0.9888888888888889,
+    "n": 45
+   },
+   "handled": {
+    "mean": 0.7833333333333333,
+    "low": 0.6666666666666666,
+    "high": 0.8833333333333333,
+    "n": 60
+   },
+   "numbers_supported": {
+    "mean": 0.9795918367346939,
+    "low": 0.9387755102040817,
+    "high": 1.0,
+    "n": 49
+   },
+   "quote_literal": {
+    "mean": 0.9273566569484937,
+    "low": 0.8678328474246841,
+    "high": 0.9761904761904763,
+    "n": 49
+   },
+   "wrong_refusal": {
+    "mean": 0.022222222222222223,
+    "low": 0.0,
+    "high": 0.06666666666666667,
+    "n": 45
+   }
+  },
+  "seconds": {
+   "retrieval": {
+    "p50": 0.095,
+    "p95": 0.102
+   },
+   "generation": {
+    "p50": 5.013999999999999,
+    "p95": 9.097599999999998
+   },
+   "check": {
+    "p50": 0.0,
+    "p95": 0.0
+   },
+   "total": {
+    "p50": 5.109999999999999,
+    "p95": 9.1971
+   }
+  },
+  "unreadable": 0,
+  "per_question": {
+   "q01": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q02": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q03": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q04": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q05": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q06": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q07": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "citation_precision": 0.6666666666666666,
+    "citation_recall": 0.5,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q08": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 0.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q09": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5714285714285714,
+    "citation_recall": 1.0,
+    "quote_literal": 0.8571428571428571,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q10": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q11": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.3333333333333333,
+    "citation_recall": 1.0,
+    "quote_literal": 0.6666666666666666,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q12": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.4,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q13": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q14": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q15": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q16": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q17": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q18": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.6666666666666666,
+    "citation_recall": 1.0,
+    "quote_literal": 0.6666666666666666,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q19": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q20": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q21": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q22": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q23": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q24": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q25": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.3333333333333333,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q26": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 0.0,
+    "correct": 1.0,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q27": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.3333333333333333,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q28": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "citation_precision": 0.3333333333333333,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q29": {
+    "wrong_refusal": 1.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "handled": 0.0
+   },
+   "q30": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q31": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.6666666666666666,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q32": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q33": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q34": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.6666666666666666,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q35": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.25,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q36": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.3333333333333333,
+    "citation_recall": 1.0,
+    "quote_literal": 0.6666666666666666,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q37": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q38": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.3333333333333333,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q39": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 0.5,
+    "correct": 0.0,
+    "citation_precision": 0.5,
+    "citation_recall": 0.5,
+    "quote_literal": 0.5,
+    "numbers_supported": 0.0,
+    "handled": 0.0
+   },
+   "q40": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q41": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 0.5,
+    "correct": 1.0,
+    "citation_precision": 0.3333333333333333,
+    "citation_recall": 0.5,
+    "quote_literal": 0.3333333333333333,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q42": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 0.5,
+    "quote_literal": 0.75,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q43": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 0.5,
+    "correct": 0.0,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q44": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.6666666666666666,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q45": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 0.5,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 0.5,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q46": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q47": {
+    "correct_refusal": 0.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q48": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q49": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q50": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q51": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q52": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q53": {
+    "correct_refusal": 0.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q54": {
+    "correct_refusal": 0.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q55": {
+    "correct_refusal": 0.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q56": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q57": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q58": {
+    "correct_refusal": 0.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q59": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q60": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   }
+  },
+  "difference": {
+   "handled": {
+    "mean": 0.03333333333333333,
+    "low": -0.03333333333333333,
+    "high": 0.1,
+    "n": 60
+   },
+   "correct": {
+    "mean": 0.044444444444444446,
+    "low": -0.044444444444444446,
+    "high": 0.13333333333333333,
+    "n": 45
+   },
+   "correct_refusal": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "n": 15
+   },
+   "evidence_in_context": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "n": 45
+   }
+  }
+ },
+ "v1+check": {
+  "compared_with": "v1",
+  "metrics": {
+   "citation_precision": {
+    "mean": 0.751937984496124,
+    "low": 0.6589147286821705,
+    "high": 0.8410852713178294,
+    "n": 43
+   },
+   "citation_recall": {
+    "mean": 0.9069767441860465,
+    "low": 0.8255813953488372,
+    "high": 0.9767441860465116,
+    "n": 43
+   },
+   "correct": {
+    "mean": 0.7777777777777778,
+    "low": 0.6444444444444445,
+    "high": 0.8888888888888888,
+    "n": 45
+   },
+   "correct_refusal": {
+    "mean": 0.8,
+    "low": 0.6,
+    "high": 1.0,
+    "n": 15
+   },
+   "evidence_in_context": {
+    "mean": 0.9333333333333333,
+    "low": 0.8666666666666667,
+    "high": 0.9888888888888889,
+    "n": 45
+   },
+   "handled": {
+    "mean": 0.7833333333333333,
+    "low": 0.6833333333333333,
+    "high": 0.8833333333333333,
+    "n": 60
+   },
+   "numbers_supported": {
+    "mean": 0.9782608695652174,
+    "low": 0.9347826086956522,
+    "high": 1.0,
+    "n": 46
+   },
+   "quote_literal": {
+    "mean": 0.9130434782608695,
+    "low": 0.8369565217391305,
+    "high": 0.9782608695652174,
+    "n": 46
+   },
+   "wrong_refusal": {
+    "mean": 0.044444444444444446,
+    "low": 0.0,
+    "high": 0.1111111111111111,
+    "n": 45
+   }
+  },
+  "seconds": {
+   "retrieval": {
+    "p50": 0.088,
+    "p95": 0.09505
+   },
+   "generation": {
+    "p50": 4.4465,
+    "p95": 6.948499999999999
+   },
+   "check": {
+    "p50": 3.2415000000000003,
+    "p95": 4.63925
+   },
+   "total": {
+    "p50": 7.899,
+    "p95": 10.9179
+   }
+  },
+  "unreadable": 0,
+  "per_question": {
+   "q01": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q02": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q03": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q04": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q05": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q06": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q07": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "citation_precision": 1.0,
+    "citation_recall": 0.5,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q08": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 0.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q09": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q10": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q11": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 0.5,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q12": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q13": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q14": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q15": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q16": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q17": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q18": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 0.5,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q19": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 0.5,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q20": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q21": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q22": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q23": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q24": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q25": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q26": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 0.0,
+    "correct": 1.0,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q27": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.3333333333333333,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q28": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q29": {
+    "wrong_refusal": 1.0,
+    "evidence_in_context": 1.0,
+    "correct": 0.0,
+    "handled": 0.0
+   },
+   "q30": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q31": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q32": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q33": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q34": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q35": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.3333333333333333,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q36": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 0.5,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q37": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q38": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q39": {
+    "wrong_refusal": 1.0,
+    "evidence_in_context": 0.5,
+    "correct": 0.0,
+    "handled": 0.0
+   },
+   "q40": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q41": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 0.5,
+    "correct": 1.0,
+    "citation_precision": 0.5,
+    "citation_recall": 0.5,
+    "quote_literal": 0.0,
+    "numbers_supported": 0.0,
+    "handled": 1.0
+   },
+   "q42": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 0.6666666666666666,
+    "citation_recall": 0.5,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q43": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 0.5,
+    "correct": 0.0,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q44": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 1.0,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q45": {
+    "wrong_refusal": 0.0,
+    "evidence_in_context": 0.5,
+    "correct": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 0.5,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 1.0
+   },
+   "q46": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q47": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q48": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q49": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q50": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q51": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q52": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q53": {
+    "correct_refusal": 0.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q54": {
+    "correct_refusal": 0.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q55": {
+    "correct_refusal": 0.0,
+    "quote_literal": 1.0,
+    "numbers_supported": 1.0,
+    "handled": 0.0
+   },
+   "q56": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q57": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q58": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q59": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   },
+   "q60": {
+    "correct_refusal": 1.0,
+    "handled": 1.0
+   }
+  },
+  "difference": {
+   "handled": {
+    "mean": 0.03333333333333333,
+    "low": 0.0,
+    "high": 0.08333333333333333,
+    "n": 60
+   },
+   "correct": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "n": 45
+   },
+   "correct_refusal": {
+    "mean": 0.13333333333333333,
+    "low": 0.0,
+    "high": 0.3333333333333333,
+    "n": 15
+   },
+   "evidence_in_context": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "n": 45
+   }
+  }
+ }
+}
