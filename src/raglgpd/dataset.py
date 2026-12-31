@@ -61,10 +61,10 @@ def locate(quote: str, corpus: dict[str, Document], doc_id: str) -> list[Span]:
     return own + others
 
 
-def load_questions(corpus: dict[str, Document]) -> list[Question]:
+def load_questions(corpus: dict[str, Document], path: Path | None = None) -> list[Question]:
     """Parse the YAML file; raise if any quote is not literally in the corpus."""
     questions, missing = [], []
-    for raw in yaml.safe_load(QUESTIONS.read_text(encoding="utf-8"))["questions"]:
+    for raw in yaml.safe_load((path or QUESTIONS).read_text(encoding="utf-8"))["questions"]:
         evidence: list[Evidence] = []
         for piece in raw.get("evidence", []):
             spans: Evidence = []

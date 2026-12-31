@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from pathlib import Path
 
 from raglgpd.lock import exclusive
 
@@ -32,6 +33,15 @@ def main() -> None:
         step.add_argument("--configs", nargs="+", required=True)
         if name == "judge":
             step.add_argument("--force", action="store_true", help="replace saved verdicts")
+    ask = commands.add_parser("answer", help="answer any questions file with one system")
+    ask.add_argument("--questions", type=Path, required=True, help="format of eval/questions.yaml")
+    ask.add_argument("--system", required=True)
+    ask.add_argument("--out", type=Path, required=True, help="folder for the answers")
+    ask.add_argument("--cache", action="store_true", help="reuse reranker scores; timings are off")
+    score = commands.add_parser("score", help="measure the files written by `rag answer`")
+    score.add_argument("--questions", type=Path, required=True)
+    score.add_argument("--systems", nargs="+", required=True)
+    score.add_argument("--out", type=Path, required=True)
     serve = commands.add_parser("serve", help="start the API and web page")
     # The API has no authentication, so reaching it from outside must be an explicit choice.
     serve.add_argument("--host", default="127.0.0.1")
@@ -73,6 +83,15 @@ def main() -> None:
 
         with exclusive():
             judge.run(args.split, args.configs, args.force)
+    elif args.command == "answer":
+        from raglgpd import runner
+
+        with exclusive():
+            runner.run(args.questions, args.system, args.out, args.cache)
+    elif args.command == "score":
+        from raglgpd import runner
+
+        runner.score(args.questions, args.systems, args.out)
     elif args.command == "serve":
         import uvicorn
 
