@@ -3,28 +3,38 @@
 The judge is from another model family than the generator, to avoid a model approving its own
 habits. It is never trusted blindly: `validate` measures it on pairs whose label is known by
 construction, and the report shows that error rate next to its verdicts.
+
+The judge sees what the generator saw: the question, the name of the source and the passage. A
+first version saw only the statement and the passage, so it could not judge short answers.
 """
 
 from __future__ import annotations
 
+import hashlib
 import json
-import re
+from collections.abc import Sequence
 from typing import Any
 
 import httpx
+import yaml
 
-from raglgpd.chunking import fixed
-from raglgpd.config import LLM_URL, RESULTS
-from raglgpd.dataset import load_questions, load_split
+from raglgpd.chunking import Chunk, fixed
+from raglgpd.config import LLM_URL, RESULTS, ROOT
+from raglgpd.dataset import Question, load_questions, load_split
 from raglgpd.evaluate_answers import load_records
-from raglgpd.ingest import load
+from raglgpd.ingest import Document, load
 from raglgpd.metrics import bootstrap, coverage
 
-PROMPT = """Você verifica se uma AFIRMAÇÃO é sustentada por um TRECHO de documento.
+PAIRS = ROOT / "eval" / "judge_pairs.yaml"
+KINDS = ("true", "altered", "other")
 
-Responda true somente se tudo o que a afirmação diz pode ser concluído do trecho. \
-Responda false se algum número, prazo, sujeito, condição ou negação for diferente, ou se a \
-informação não estiver no trecho. Ignore seu conhecimento próprio. Diferenças de redação não \
+PROMPT = """Você verifica se uma AFIRMAÇÃO, dada em resposta a uma PERGUNTA, é sustentada por um \
+TRECHO de documento.
+
+Responda true somente se tudo o que a afirmação diz pode ser concluído do trecho e do nome da \
+fonte. Responda false se algum número, prazo, sujeito, condição ou negação for diferente, se o \
+trecho tratar de outro assunto ou de outra norma, ou se a informação não estiver no trecho. A \
+pergunta serve só de contexto. Ignore seu conhecimento próprio. Diferenças de redação não \
 importam."""
 
 # One bare word. With a JSON schema the model returned an empty reply for some passages, and a
@@ -32,15 +42,16 @@ importam."""
 GRAMMAR = 'root ::= "true" | "false"'
 
 
-def judge(statement: str, source: str) -> bool:
+def judge(question: str, statement: str, label: str, source: str) -> bool:
     """Ask whether the source supports the statement."""
+    content = f"TRECHO ({label}):\n{source}\n\nPERGUNTA: {question}\n\nAFIRMAÇÃO: {statement}"
     response = httpx.post(
         f"{LLM_URL}/v1/chat/completions",
         timeout=600,
         json={
             "messages": [
                 {"role": "system", "content": PROMPT},
-                {"role": "user", "content": f"TRECHO:\n{source}\n\nAFIRMAÇÃO: {statement}"},
+                {"role": "user", "content": content},
             ],
             "temperature": 0,
             "seed": 13,
@@ -50,94 +61,135 @@ def judge(statement: str, source: str) -> bool:
     )
     response.raise_for_status()
     body = response.json()
-    content = (body["choices"][0]["message"]["content"] or "").strip()
-    if content not in ("true", "false"):
+    reply = (body["choices"][0]["message"]["content"] or "").strip()
+    if reply not in ("true", "false"):
         raise ValueError(f"judge gave no verdict: {body}")
-    return bool(content == "true")
+    return bool(reply == "true")
 
 
-_SWAPS = [
-    (r"\bNão\b", "Sim"),
-    (r"\bSim\b", "Não"),
-    (r"\bnão (?=\w)", ""),
-    (r"\bcontrolador\b", "titular"),
-    (r"\bUnião\b", "Ásia"),
-]
+def fingerprint() -> dict[str, str]:
+    """Identify the judge. A validation made by another model or prompt says nothing about it."""
+    body = httpx.get(f"{LLM_URL}/v1/models", timeout=30).json()
+    parts = PROMPT + GRAMMAR + PAIRS.read_text(encoding="utf-8")
+    return {
+        "model": str(body["data"][0]["id"]).rsplit("/", 1)[-1],
+        "prompt_and_pairs": hashlib.sha256(parts.encode()).hexdigest()[:16],
+    }
 
 
-def corrupt(answer: str) -> str | None:
-    """Make a true answer false: change a number if there is one, else flip a key word."""
-    match = re.search(r"\d+", answer)
-    if match:
-        return answer[: match.start()] + str(int(match.group()) * 3 + 1) + answer[match.end() :]
-    for pattern, replacement in _SWAPS:
-        changed = re.sub(pattern, replacement, answer, count=1)
-        if changed != answer:
-            return changed
-    return None
+def build_pairs(corpus: dict[str, Document]) -> list[dict[str, Any]]:
+    """Return labelled pairs from tuning questions.
+
+    "true": the statement and its passage. "altered": one fact changed, same passage. "other":
+    the true statement with the passage of another question, from the same document when there is
+    one, because that is the confusion a judge should notice. It must not contain any of the
+    evidence of the question.
+    """
+    tune = set(load_split()["tune"])
+    questions = {q.id: q for q in load_questions(corpus)}
+    items: list[tuple[dict[str, Any], Question, Chunk]] = []
+    for raw in yaml.safe_load(PAIRS.read_text(encoding="utf-8")):
+        q = questions[raw["id"]]
+        if q.id not in tune:
+            raise ValueError(f"{q.id} is a test question")
+        span = q.evidence[0][0]
+        passage = max(fixed(corpus[span.doc_id], 200), key=lambda c: coverage(span, [c]))
+        if coverage(span, [passage]) < 1:
+            raise ValueError(f"{q.id}: no passage holds the whole evidence")
+        items.append((raw, q, passage))
+    pairs = []
+    for i, (raw, q, passage) in enumerate(items):
+        following = [items[(i + k) % len(items)][2] for k in range(1, len(items))]
+        unrelated = [
+            c for c in following if not any(coverage(s, [c]) for e in q.evidence for s in e)
+        ]
+        other = next((c for c in unrelated if c.doc_id == passage.doc_id), unrelated[0])
+        rows = [("true", raw["faithful"], passage), ("other", raw["faithful"], other)]
+        rows += [("altered", text, passage) for text in raw["altered"]]
+        for kind, statement, chunk in rows:
+            pairs.append(
+                {
+                    "id": q.id,
+                    "kind": kind,
+                    "question": q.question,
+                    "statement": statement,
+                    "label": f"{corpus[chunk.doc_id].short}, {chunk.label}",
+                    "source": chunk.text,
+                }
+            )
+    return pairs
+
+
+def by_question(rows: Sequence[dict[str, Any]], key: str) -> dict[str, float]:
+    """Mean per question, then bootstrap over questions.
+
+    Statements of one answer share question, context and generation, so they are not independent;
+    resampling them one by one would give an interval that is too narrow.
+    """
+    groups: dict[str, list[float]] = {}
+    for row in rows:
+        groups.setdefault(row["id"], []).append(float(row[key]))
+    return bootstrap([sum(v) / len(v) for v in groups.values()])
 
 
 def validate() -> dict[str, Any]:
-    """Measure the judge on tuning questions with a single piece of evidence.
-
-    Positive pair: expected answer + the passage that holds the evidence. Negative pairs: the
-    same answer with one fact changed, and the same answer against another question's passage.
-    """
-    corpus = load()
-    tune = set(load_split()["tune"])
-    items = []
-    for q in load_questions(corpus):
-        if q.id in tune and q.answerable and len(q.evidence) == 1:
-            span = q.evidence[0][0]
-            best = max(fixed(corpus[span.doc_id], 200), key=lambda c: coverage(span, [c]))
-            items.append((q, best.text))
-    pairs: list[dict[str, Any]] = []
-    for i, (q, source) in enumerate(items):
-        pairs.append({"id": q.id, "kind": "true", "statement": q.answer, "source": source})
-        changed = corrupt(q.answer)
-        if changed:
-            pairs.append({"id": q.id, "kind": "altered", "statement": changed, "source": source})
-        other = items[(i + 1) % len(items)][1]
-        pairs.append({"id": q.id, "kind": "other", "statement": q.answer, "source": other})
+    """Measure the judge on the labelled pairs."""
+    pairs = build_pairs(load())
     for pair in pairs:
-        pair["supported"] = judge(pair["statement"], pair.pop("source"))
+        pair["supported"] = judge(
+            pair["question"], pair["statement"], pair["label"], pair.pop("source")
+        )
         pair["judge_right"] = pair["supported"] == (pair["kind"] == "true")
-    kinds = ("true", "altered", "other")
+    kinds = {k: [p for p in pairs if p["kind"] == k] for k in KINDS}
     return {
+        "judge": fingerprint(),
         "accuracy_by_kind": {
-            k: bootstrap([float(p["judge_right"]) for p in pairs if p["kind"] == k]) for k in kinds
+            k: {**by_question(rows, "judge_right"), "pairs": len(rows)} for k, rows in kinds.items()
         },
         "pairs": pairs,
     }
 
 
-def run(split: str, names: list[str]) -> None:
+def run(split: str, names: list[str], force: bool = False) -> None:
     """Validate the judge if needed, then judge every statement of the saved answers."""
+    target = RESULTS / f"judge_{split}.json"
+    result: dict[str, Any] = json.loads(target.read_text()) if target.exists() else {}
+    if not force and set(names) & set(result):
+        raise FileExistsError(f"{target.name} already has these configurations; use --force")
+    identity = fingerprint()
     validation = RESULTS / "judge_validation.json"
-    if not validation.exists():
-        validation.write_text(json.dumps(validate(), indent=1, ensure_ascii=False) + "\n")
-    for kind, value in json.loads(validation.read_text())["accuracy_by_kind"].items():
-        print(f"judge accuracy, {kind}: {value['mean']:.3f} (n={value['n']})")
+    saved = json.loads(validation.read_text()) if validation.exists() else {}
+    if saved.get("judge") != identity:
+        saved = validate()
+        validation.write_text(json.dumps(saved, indent=1, ensure_ascii=False) + "\n")
+    for kind, value in saved["accuracy_by_kind"].items():
+        print(
+            f"judge accuracy, {kind}: {value['mean']:.3f} (n={value['n']}, {value['pairs']} pairs)"
+        )
     corpus = load()
-    result: dict[str, Any] = {}
+    questions = {q.id: q.question for q in load_questions(corpus)}
     for name in names:
         verdicts = []
         for record in load_records(split, name):
             for s in record["statements"]:
                 source = record["sources"][s["source"] - 1]
-                text = corpus[source["doc"]].text[source["start"] : source["end"]]
-                verdicts.append(
-                    {"id": record["id"], "text": s["text"], "supported": judge(s["text"], text)}
+                doc = corpus[source["doc"]]
+                supported = judge(
+                    questions[record["id"]],
+                    s["text"],
+                    f"{doc.short}, {source['label']}",
+                    doc.text[source["start"] : source["end"]],
                 )
-        by_answer: dict[str, list[bool]] = {}
+                verdicts.append({"id": record["id"], "text": s["text"], "supported": supported})
+        answers = {v["id"]: True for v in verdicts}
         for v in verdicts:
-            by_answer.setdefault(v["id"], []).append(v["supported"])
+            answers[v["id"]] = answers[v["id"]] and v["supported"]
         result[name] = {
-            "statements_supported": bootstrap([float(v["supported"]) for v in verdicts]),
-            "answers_fully_supported": bootstrap([float(all(v)) for v in by_answer.values()]),
+            "judge": identity,
+            "statements": len(verdicts),
+            "statements_supported": by_question(verdicts, "supported"),
+            "answers_fully_supported": bootstrap([float(v) for v in answers.values()]),
             "verdicts": verdicts,
         }
         print(name, result[name]["statements_supported"])
-    (RESULTS / f"judge_{split}.json").write_text(
-        json.dumps(result, indent=1, ensure_ascii=False) + "\n", encoding="utf-8"
-    )
+    target.write_text(json.dumps(result, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")

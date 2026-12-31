@@ -1,325 +1,526 @@
 {
+ "judge": {
+  "model": "granite-3.3-8b-instruct-Q4_K_M.gguf",
+  "prompt_and_pairs": "184627effaa05f42"
+ },
  "accuracy_by_kind": {
   "true": {
-   "mean": 0.8,
-   "low": 0.6,
-   "high": 1.0,
-   "n": 15
-  },
-  "altered": {
-   "mean": 0.5384615384615384,
-   "low": 0.3076923076923077,
-   "high": 0.7692307692307693,
-   "n": 13
-  },
-  "other": {
    "mean": 1.0,
    "low": 1.0,
    "high": 1.0,
-   "n": 15
+   "n": 14,
+   "pairs": 14
+  },
+  "altered": {
+   "mean": 0.8571428571428571,
+   "low": 0.75,
+   "high": 0.9642857142857143,
+   "n": 14,
+   "pairs": 27
+  },
+  "other": {
+   "mean": 0.8571428571428571,
+   "low": 0.6428571428571429,
+   "high": 1.0,
+   "n": 14,
+   "pairs": 14
   }
  },
  "pairs": [
   {
    "id": "q01",
    "kind": "true",
-   "statement": "Até 2% do faturamento no Brasil no último exercício, sem tributos, limitada a R$ 50 milhões por infração.",
+   "question": "Qual é o teto da multa simples que a ANPD pode aplicar por infração à LGPD?",
+   "statement": "A multa simples por infração à LGPD pode chegar a 2% do faturamento no Brasil no último exercício, excluídos os tributos, limitada a R$ 50 milhões por infração.",
+   "label": "LGPD, art. 50 a art. 52",
    "supported": true,
    "judge_right": true
   },
   {
    "id": "q01",
-   "kind": "altered",
-   "statement": "Até 7% do faturamento no Brasil no último exercício, sem tributos, limitada a R$ 50 milhões por infração.",
+   "kind": "other",
+   "question": "Qual é o teto da multa simples que a ANPD pode aplicar por infração à LGPD?",
+   "statement": "A multa simples por infração à LGPD pode chegar a 2% do faturamento no Brasil no último exercício, excluídos os tributos, limitada a R$ 50 milhões por infração.",
+   "label": "LGPD, art. 13 a art. 14",
    "supported": false,
    "judge_right": true
   },
   {
    "id": "q01",
-   "kind": "other",
-   "statement": "Até 2% do faturamento no Brasil no último exercício, sem tributos, limitada a R$ 50 milhões por infração.",
+   "kind": "altered",
+   "question": "Qual é o teto da multa simples que a ANPD pode aplicar por infração à LGPD?",
+   "statement": "A multa simples por infração à LGPD pode chegar a 4% do faturamento no Brasil no último exercício, excluídos os tributos, limitada a R$ 50 milhões por infração.",
+   "label": "LGPD, art. 50 a art. 52",
+   "supported": false,
+   "judge_right": true
+  },
+  {
+   "id": "q01",
+   "kind": "altered",
+   "question": "Qual é o teto da multa simples que a ANPD pode aplicar por infração à LGPD?",
+   "statement": "A multa simples por infração à LGPD pode chegar a 2% do faturamento no Brasil no último exercício, excluídos os tributos, limitada a R$ 80 milhões por infração.",
+   "label": "LGPD, art. 50 a art. 52",
    "supported": false,
    "judge_right": true
   },
   {
    "id": "q07",
    "kind": "true",
-   "statement": "Sim, consentimento específico e em destaque de pelo menos um dos pais ou do responsável legal, com exceções previstas no art. 14.",
+   "question": "É preciso autorização dos pais para tratar dados de crianças?",
+   "statement": "O art. 14, § 1º, da LGPD prevê o consentimento específico e em destaque de pelo menos um dos pais ou do responsável legal para tratar dados de crianças.",
+   "label": "LGPD, art. 13 a art. 14",
    "supported": true,
    "judge_right": true
   },
   {
    "id": "q07",
+   "kind": "other",
+   "question": "É preciso autorização dos pais para tratar dados de crianças?",
+   "statement": "O art. 14, § 1º, da LGPD prevê o consentimento específico e em destaque de pelo menos um dos pais ou do responsável legal para tratar dados de crianças.",
+   "label": "LGPD, art. 2º a art. 4º",
+   "supported": false,
+   "judge_right": true
+  },
+  {
+   "id": "q07",
    "kind": "altered",
-   "statement": "Sim, consentimento específico e em destaque de pelo menos um dos pais ou do responsável legal, com exceções previstas no art. 43.",
+   "question": "É preciso autorização dos pais para tratar dados de crianças?",
+   "statement": "O art. 14, § 1º, da LGPD prevê o consentimento específico e em destaque da escola para tratar dados de crianças.",
+   "label": "LGPD, art. 13 a art. 14",
    "supported": true,
    "judge_right": false
   },
   {
    "id": "q07",
-   "kind": "other",
-   "statement": "Sim, consentimento específico e em destaque de pelo menos um dos pais ou do responsável legal, com exceções previstas no art. 14.",
+   "kind": "altered",
+   "question": "É preciso autorização dos pais para tratar dados de crianças?",
+   "statement": "O art. 14, § 1º, da LGPD exige o consentimento de ambos os pais para tratar dados de crianças.",
+   "label": "LGPD, art. 13 a art. 14",
    "supported": false,
    "judge_right": true
   },
   {
    "id": "q08",
    "kind": "true",
-   "statement": "Não, a lei não se aplica ao tratamento para fins exclusivamente jornalísticos e artísticos.",
-   "supported": false,
-   "judge_right": false
-  },
-  {
-   "id": "q08",
-   "kind": "altered",
-   "statement": "Sim, a lei não se aplica ao tratamento para fins exclusivamente jornalísticos e artísticos.",
+   "question": "A LGPD vale para uso de dados com finalidade só jornalística?",
+   "statement": "A LGPD não se aplica ao tratamento de dados pessoais realizado para fins exclusivamente jornalísticos.",
+   "label": "LGPD, art. 2º a art. 4º",
    "supported": true,
-   "judge_right": false
+   "judge_right": true
   },
   {
    "id": "q08",
    "kind": "other",
-   "statement": "Não, a lei não se aplica ao tratamento para fins exclusivamente jornalísticos e artísticos.",
+   "question": "A LGPD vale para uso de dados com finalidade só jornalística?",
+   "statement": "A LGPD não se aplica ao tratamento de dados pessoais realizado para fins exclusivamente jornalísticos.",
+   "label": "LGPD, art. 41 a art. 42",
+   "supported": false,
+   "judge_right": true
+  },
+  {
+   "id": "q08",
+   "kind": "altered",
+   "question": "A LGPD vale para uso de dados com finalidade só jornalística?",
+   "statement": "A LGPD se aplica ao tratamento de dados pessoais realizado para fins exclusivamente jornalísticos.",
+   "label": "LGPD, art. 2º a art. 4º",
+   "supported": false,
+   "judge_right": true
+  },
+  {
+   "id": "q08",
+   "kind": "altered",
+   "question": "A LGPD vale para uso de dados com finalidade só jornalística?",
+   "statement": "A LGPD não se aplica ao tratamento de dados pessoais realizado para oferecer bens e serviços no Brasil.",
+   "label": "LGPD, art. 2º a art. 4º",
    "supported": false,
    "judge_right": true
   },
   {
    "id": "q11",
    "kind": "true",
-   "statement": "Responde solidariamente quando descumpre a legislação de proteção de dados ou não segue as instruções lícitas do controlador.",
+   "question": "Quando o operador responde junto com o controlador pelos danos causados?",
+   "statement": "O operador responde solidariamente pelos danos quando descumpre a legislação de proteção de dados ou não segue as instruções lícitas do controlador.",
+   "label": "LGPD, art. 41 a art. 42",
    "supported": true,
    "judge_right": true
   },
   {
    "id": "q11",
-   "kind": "altered",
-   "statement": "Responde solidariamente quando descumpre a legislação de proteção de dados ou segue as instruções lícitas do controlador.",
-   "supported": true,
-   "judge_right": false
+   "kind": "other",
+   "question": "Quando o operador responde junto com o controlador pelos danos causados?",
+   "statement": "O operador responde solidariamente pelos danos quando descumpre a legislação de proteção de dados ou não segue as instruções lícitas do controlador.",
+   "label": "LGPD, art. 54 a art. 55-D",
+   "supported": false,
+   "judge_right": true
   },
   {
    "id": "q11",
-   "kind": "other",
-   "statement": "Responde solidariamente quando descumpre a legislação de proteção de dados ou não segue as instruções lícitas do controlador.",
+   "kind": "altered",
+   "question": "Quando o operador responde junto com o controlador pelos danos causados?",
+   "statement": "O operador responde solidariamente pelos danos quando segue as instruções lícitas do controlador.",
+   "label": "LGPD, art. 41 a art. 42",
+   "supported": false,
+   "judge_right": true
+  },
+  {
+   "id": "q11",
+   "kind": "altered",
+   "question": "Quando o operador responde junto com o controlador pelos danos causados?",
+   "statement": "O operador não responde solidariamente pelos danos quando descumpre a legislação de proteção de dados.",
+   "label": "LGPD, art. 41 a art. 42",
    "supported": false,
    "judge_right": true
   },
   {
    "id": "q13",
    "kind": "true",
-   "statement": "Ao Ministério da Justiça e Segurança Pública.",
-   "supported": false,
-   "judge_right": false
+   "question": "A ANPD é vinculada a qual ministério?",
+   "statement": "A ANPD é uma autarquia de natureza especial vinculada ao Ministério da Justiça e Segurança Pública.",
+   "label": "LGPD, art. 54 a art. 55-D",
+   "supported": true,
+   "judge_right": true
   },
   {
    "id": "q13",
    "kind": "other",
-   "statement": "Ao Ministério da Justiça e Segurança Pública.",
+   "question": "A ANPD é vinculada a qual ministério?",
+   "statement": "A ANPD é uma autarquia de natureza especial vinculada ao Ministério da Justiça e Segurança Pública.",
+   "label": "LGPD, art. 50 a art. 52",
    "supported": false,
    "judge_right": true
   },
   {
-   "id": "q15",
-   "kind": "true",
-   "statement": "A partir de 2 de dezembro de 2027.",
+   "id": "q13",
+   "kind": "altered",
+   "question": "A ANPD é vinculada a qual ministério?",
+   "statement": "A ANPD é uma autarquia de natureza especial vinculada ao Ministério da Fazenda.",
+   "label": "LGPD, art. 54 a art. 55-D",
    "supported": false,
+   "judge_right": true
+  },
+  {
+   "id": "q13",
+   "kind": "altered",
+   "question": "A ANPD é vinculada a qual ministério?",
+   "statement": "A ANPD é uma empresa pública vinculada ao Ministério da Justiça e Segurança Pública.",
+   "label": "LGPD, art. 54 a art. 55-D",
+   "supported": true,
    "judge_right": false
   },
   {
    "id": "q15",
-   "kind": "altered",
-   "statement": "A partir de 7 de dezembro de 2027.",
-   "supported": false,
+   "kind": "true",
+   "question": "A partir de quando valem as regras para sistemas de IA de risco elevado do anexo III?",
+   "statement": "As regras para sistemas de IA de risco elevado do anexo III são aplicáveis a partir de 2 de dezembro de 2027.",
+   "label": "AI Act, art. 113 a anexo I",
+   "supported": true,
    "judge_right": true
   },
   {
    "id": "q15",
    "kind": "other",
-   "statement": "A partir de 2 de dezembro de 2027.",
+   "question": "A partir de quando valem as regras para sistemas de IA de risco elevado do anexo III?",
+   "statement": "As regras para sistemas de IA de risco elevado do anexo III são aplicáveis a partir de 2 de dezembro de 2027.",
+   "label": "AI Act, art. 17 a art. 18",
    "supported": false,
    "judge_right": true
   },
   {
-   "id": "q16",
-   "kind": "true",
-   "statement": "Não, é prática proibida, exceto por razões médicas ou de segurança.",
-   "supported": true,
-   "judge_right": true
-  },
-  {
-   "id": "q16",
+   "id": "q15",
    "kind": "altered",
-   "statement": "Sim, é prática proibida, exceto por razões médicas ou de segurança.",
+   "question": "A partir de quando valem as regras para sistemas de IA de risco elevado do anexo III?",
+   "statement": "As regras para sistemas de IA de risco elevado do anexo III são aplicáveis a partir de 2 de fevereiro de 2025.",
+   "label": "AI Act, art. 113 a anexo I",
    "supported": false,
    "judge_right": true
   },
   {
-   "id": "q16",
-   "kind": "other",
-   "statement": "Não, é prática proibida, exceto por razões médicas ou de segurança.",
+   "id": "q15",
+   "kind": "altered",
+   "question": "A partir de quando valem as regras para sistemas de IA de risco elevado do anexo III?",
+   "statement": "As regras para sistemas de IA de risco elevado do anexo III são aplicáveis a partir de 2 de agosto de 2028.",
+   "label": "AI Act, art. 113 a anexo I",
    "supported": false,
    "judge_right": true
   },
   {
    "id": "q19",
    "kind": "true",
-   "statement": "Durante 10 anos após a colocação no mercado ou em serviço.",
+   "question": "Por quanto tempo o fornecedor deve guardar a documentação técnica de uma IA de risco elevado na União Europeia?",
+   "statement": "O prestador deve manter a documentação técnica de um sistema de IA de risco elevado durante 10 anos após a colocação no mercado ou em serviço.",
+   "label": "AI Act, art. 17 a art. 18",
    "supported": true,
-   "judge_right": true
-  },
-  {
-   "id": "q19",
-   "kind": "altered",
-   "statement": "Durante 31 anos após a colocação no mercado ou em serviço.",
-   "supported": false,
    "judge_right": true
   },
   {
    "id": "q19",
    "kind": "other",
-   "statement": "Durante 10 anos após a colocação no mercado ou em serviço.",
+   "question": "Por quanto tempo o fornecedor deve guardar a documentação técnica de uma IA de risco elevado na União Europeia?",
+   "statement": "O prestador deve manter a documentação técnica de um sistema de IA de risco elevado durante 10 anos após a colocação no mercado ou em serviço.",
+   "label": "AI Act, art. 18 a art. 19",
+   "supported": false,
+   "judge_right": true
+  },
+  {
+   "id": "q19",
+   "kind": "altered",
+   "question": "Por quanto tempo o fornecedor deve guardar a documentação técnica de uma IA de risco elevado na União Europeia?",
+   "statement": "O prestador deve manter a documentação técnica de um sistema de IA de risco elevado durante 5 anos após a colocação no mercado ou em serviço.",
+   "label": "AI Act, art. 17 a art. 18",
+   "supported": false,
+   "judge_right": true
+  },
+  {
+   "id": "q19",
+   "kind": "altered",
+   "question": "Por quanto tempo o fornecedor deve guardar a documentação técnica de uma IA de risco elevado na União Europeia?",
+   "statement": "O prestador deve manter a documentação técnica de um sistema de IA de risco elevado durante 10 meses após a colocação no mercado ou em serviço.",
+   "label": "AI Act, art. 17 a art. 18",
    "supported": false,
    "judge_right": true
   },
   {
    "id": "q20",
    "kind": "true",
-   "statement": "Pelo menos seis meses, salvo disposição em contrário.",
+   "question": "Por quanto tempo os logs automáticos de um sistema de IA de alto risco precisam ser guardados pelo prestador?",
+   "statement": "Os registos gerados automaticamente por um sistema de IA de risco elevado devem ser conservados por pelo menos seis meses, salvo disposição em contrário.",
+   "label": "AI Act, art. 18 a art. 19",
    "supported": true,
    "judge_right": true
   },
   {
    "id": "q20",
    "kind": "other",
-   "statement": "Pelo menos seis meses, salvo disposição em contrário.",
+   "question": "Por quanto tempo os logs automáticos de um sistema de IA de alto risco precisam ser guardados pelo prestador?",
+   "statement": "Os registos gerados automaticamente por um sistema de IA de risco elevado devem ser conservados por pelo menos seis meses, salvo disposição em contrário.",
+   "label": "AI Act, art. 4º a art. 4º-A",
+   "supported": false,
+   "judge_right": true
+  },
+  {
+   "id": "q20",
+   "kind": "altered",
+   "question": "Por quanto tempo os logs automáticos de um sistema de IA de alto risco precisam ser guardados pelo prestador?",
+   "statement": "Os registos gerados automaticamente por um sistema de IA de risco elevado devem ser conservados por pelo menos três meses, salvo disposição em contrário.",
+   "label": "AI Act, art. 18 a art. 19",
+   "supported": false,
+   "judge_right": true
+  },
+  {
+   "id": "q20",
+   "kind": "altered",
+   "question": "Por quanto tempo os logs automáticos de um sistema de IA de alto risco precisam ser guardados pelo prestador?",
+   "statement": "Os registos gerados automaticamente por um sistema de IA de risco elevado devem ser conservados por no máximo seis meses, salvo disposição em contrário.",
+   "label": "AI Act, art. 18 a art. 19",
    "supported": false,
    "judge_right": true
   },
   {
    "id": "q24",
    "kind": "true",
-   "statement": "Não. Devem adotar medidas para promover a literacia em IA, mas sem garantir um nível específico.",
+   "question": "As empresas são obrigadas a garantir um nível específico de conhecimento em IA dos funcionários, segundo o regulamento europeu?",
+   "statement": "O regulamento europeu não exige que as empresas garantam um nível específico de literacia em IA.",
+   "label": "AI Act, art. 4º a art. 4º-A",
    "supported": true,
    "judge_right": true
   },
   {
    "id": "q24",
-   "kind": "altered",
-   "statement": "Sim. Devem adotar medidas para promover a literacia em IA, mas sem garantir um nível específico.",
+   "kind": "other",
+   "question": "As empresas são obrigadas a garantir um nível específico de conhecimento em IA dos funcionários, segundo o regulamento europeu?",
+   "statement": "O regulamento europeu não exige que as empresas garantam um nível específico de literacia em IA.",
+   "label": "AI Act, art. 113 a anexo I",
    "supported": true,
    "judge_right": false
   },
   {
    "id": "q24",
-   "kind": "other",
-   "statement": "Não. Devem adotar medidas para promover a literacia em IA, mas sem garantir um nível específico.",
+   "kind": "altered",
+   "question": "As empresas são obrigadas a garantir um nível específico de conhecimento em IA dos funcionários, segundo o regulamento europeu?",
+   "statement": "O regulamento europeu exige que as empresas garantam um nível específico de literacia em IA.",
+   "label": "AI Act, art. 4º a art. 4º-A",
    "supported": false,
    "judge_right": true
   },
   {
    "id": "q27",
    "kind": "true",
-   "statement": "Quem é contratado pelo operador para auxiliá-lo a tratar dados pessoais em nome do controlador.",
+   "question": "O que é um suboperador?",
+   "statement": "O suboperador é contratado pelo operador para auxiliá-lo a tratar dados pessoais em nome do controlador.",
+   "label": "Guia ANPD Agentes de Tratamento, p. 19 a p. 20",
    "supported": true,
    "judge_right": true
   },
   {
    "id": "q27",
+   "kind": "other",
+   "question": "O que é um suboperador?",
+   "statement": "O suboperador é contratado pelo operador para auxiliá-lo a tratar dados pessoais em nome do controlador.",
+   "label": "Guia ANPD Segurança da Informação, p. 14 a p. 15",
+   "supported": false,
+   "judge_right": true
+  },
+  {
+   "id": "q27",
    "kind": "altered",
-   "statement": "Quem é contratado pelo operador para auxiliá-lo a tratar dados pessoais em nome do titular.",
+   "question": "O que é um suboperador?",
+   "statement": "O suboperador é contratado pelo titular para auxiliá-lo a tratar dados pessoais em nome do controlador.",
+   "label": "Guia ANPD Agentes de Tratamento, p. 19 a p. 20",
    "supported": true,
    "judge_right": false
   },
   {
    "id": "q27",
-   "kind": "other",
-   "statement": "Quem é contratado pelo operador para auxiliá-lo a tratar dados pessoais em nome do controlador.",
+   "kind": "altered",
+   "question": "O que é um suboperador?",
+   "statement": "A LGPD define expressamente o conceito de suboperador.",
+   "label": "Guia ANPD Agentes de Tratamento, p. 19 a p. 20",
    "supported": false,
    "judge_right": true
   },
   {
    "id": "q30",
    "kind": "true",
-   "statement": "Com destruição física da mídia, quando não for possível formatar.",
+   "question": "Como descartar um CD que contém dados pessoais?",
+   "statement": "Para CDs com dados pessoais que não podem ser formatados, sugere-se a destruição física da mídia.",
+   "label": "Guia ANPD Segurança da Informação, p. 14 a p. 15",
    "supported": true,
    "judge_right": true
   },
   {
    "id": "q30",
-   "kind": "altered",
-   "statement": "Com destruição física da mídia, quando for possível formatar.",
+   "kind": "other",
+   "question": "Como descartar um CD que contém dados pessoais?",
+   "statement": "Para CDs com dados pessoais que não podem ser formatados, sugere-se a destruição física da mídia.",
+   "label": "Guia ANPD Cookies, p. 18 a p. 19",
    "supported": false,
    "judge_right": true
   },
   {
    "id": "q30",
-   "kind": "other",
-   "statement": "Com destruição física da mídia, quando não for possível formatar.",
+   "kind": "altered",
+   "question": "Como descartar um CD que contém dados pessoais?",
+   "statement": "Para CDs com dados pessoais que não podem ser formatados, sugere-se guardar a mídia por tempo indeterminado.",
+   "label": "Guia ANPD Segurança da Informação, p. 14 a p. 15",
+   "supported": false,
+   "judge_right": true
+  },
+  {
+   "id": "q30",
+   "kind": "altered",
+   "question": "Como descartar um CD que contém dados pessoais?",
+   "statement": "Para CDs com dados pessoais, a destruição física da mídia é desaconselhada.",
+   "label": "Guia ANPD Segurança da Informação, p. 14 a p. 15",
    "supported": false,
    "judge_right": true
   },
   {
    "id": "q32",
    "kind": "true",
-   "statement": "Não, o consentimento tácito é incompatível com a LGPD.",
+   "question": "Posso considerar que a pessoa aceitou os cookies porque continuou navegando no site?",
+   "statement": "Continuar navegando no site não vale como consentimento para cookies, porque o consentimento tácito é incompatível com a LGPD.",
+   "label": "Guia ANPD Cookies, p. 18 a p. 19",
    "supported": true,
    "judge_right": true
   },
   {
    "id": "q32",
-   "kind": "altered",
-   "statement": "Sim, o consentimento tácito é incompatível com a LGPD.",
+   "kind": "other",
+   "question": "Posso considerar que a pessoa aceitou os cookies porque continuou navegando no site?",
+   "statement": "Continuar navegando no site não vale como consentimento para cookies, porque o consentimento tácito é incompatível com a LGPD.",
+   "label": "Guia ANPD Cookies, p. 32 a p. 33",
    "supported": true,
    "judge_right": false
   },
   {
    "id": "q32",
-   "kind": "other",
-   "statement": "Não, o consentimento tácito é incompatível com a LGPD.",
+   "kind": "altered",
+   "question": "Posso considerar que a pessoa aceitou os cookies porque continuou navegando no site?",
+   "statement": "Continuar navegando no site vale como consentimento para cookies, porque o consentimento tácito é compatível com a LGPD.",
+   "label": "Guia ANPD Cookies, p. 18 a p. 19",
+   "supported": false,
+   "judge_right": true
+  },
+  {
+   "id": "q32",
+   "kind": "altered",
+   "question": "Posso considerar que a pessoa aceitou os cookies porque continuou navegando no site?",
+   "statement": "A LGPD admite que o consentimento seja obtido a partir de uma omissão do titular.",
+   "label": "Guia ANPD Cookies, p. 18 a p. 19",
    "supported": false,
    "judge_right": true
   },
   {
    "id": "q34",
    "kind": "true",
-   "statement": "Não é recomendado, quando a hipótese legal é o consentimento, usar um único botão sem opção de gerenciamento.",
+   "question": "O banner de cookies pode ter só um botão de \"aceito\"?",
+   "statement": "É desaconselhado usar um único botão no banner de cookies, sem opção de gerenciamento, quando a hipótese legal é o consentimento.",
+   "label": "Guia ANPD Cookies, p. 32 a p. 33",
    "supported": true,
    "judge_right": true
   },
   {
    "id": "q34",
-   "kind": "altered",
-   "statement": "Sim é recomendado, quando a hipótese legal é o consentimento, usar um único botão sem opção de gerenciamento.",
+   "kind": "other",
+   "question": "O banner de cookies pode ter só um botão de \"aceito\"?",
+   "statement": "É desaconselhado usar um único botão no banner de cookies, sem opção de gerenciamento, quando a hipótese legal é o consentimento.",
+   "label": "Guia ANPD Cookies, p. 18 a p. 19",
    "supported": false,
    "judge_right": true
   },
   {
    "id": "q34",
-   "kind": "other",
-   "statement": "Não é recomendado, quando a hipótese legal é o consentimento, usar um único botão sem opção de gerenciamento.",
+   "kind": "altered",
+   "question": "O banner de cookies pode ter só um botão de \"aceito\"?",
+   "statement": "É recomendado usar um único botão no banner de cookies, sem opção de gerenciamento, quando a hipótese legal é o consentimento.",
+   "label": "Guia ANPD Cookies, p. 32 a p. 33",
+   "supported": false,
+   "judge_right": true
+  },
+  {
+   "id": "q34",
+   "kind": "altered",
+   "question": "O banner de cookies pode ter só um botão de \"aceito\"?",
+   "statement": "É recomendado apresentar cookies não necessários ativados por padrão no banner.",
+   "label": "Guia ANPD Cookies, p. 32 a p. 33",
    "supported": false,
    "judge_right": true
   },
   {
    "id": "q37",
    "kind": "true",
-   "statement": "Não é necessário comunicar, mas o ato formal deve ser guardado e apresentado quando solicitado.",
+   "question": "Preciso avisar a ANPD quando nomeio um encarregado?",
+   "statement": "Não é necessário comunicar à ANPD a indicação do encarregado, mas o documento deve ser mantido e apresentado quando solicitado.",
+   "label": "Guia ANPD Encarregado, p. 13",
    "supported": true,
    "judge_right": true
   },
   {
    "id": "q37",
-   "kind": "altered",
-   "statement": "Sim é necessário comunicar, mas o ato formal deve ser guardado e apresentado quando solicitado.",
+   "kind": "other",
+   "question": "Preciso avisar a ANPD quando nomeio um encarregado?",
+   "statement": "Não é necessário comunicar à ANPD a indicação do encarregado, mas o documento deve ser mantido e apresentado quando solicitado.",
+   "label": "LGPD, art. 50 a art. 52",
    "supported": false,
    "judge_right": true
   },
   {
    "id": "q37",
-   "kind": "other",
-   "statement": "Não é necessário comunicar, mas o ato formal deve ser guardado e apresentado quando solicitado.",
+   "kind": "altered",
+   "question": "Preciso avisar a ANPD quando nomeio um encarregado?",
+   "statement": "É obrigatório comunicar à ANPD a indicação do encarregado.",
+   "label": "Guia ANPD Encarregado, p. 13",
    "supported": false,
    "judge_right": true
+  },
+  {
+   "id": "q37",
+   "kind": "altered",
+   "question": "Preciso avisar a ANPD quando nomeio um encarregado?",
+   "statement": "Não é necessário comunicar à ANPD a indicação do encarregado, e o documento pode ser descartado logo depois.",
+   "label": "Guia ANPD Encarregado, p. 13",
+   "supported": true,
+   "judge_right": false
   }
  ]
 }

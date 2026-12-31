@@ -1,0 +1,73 @@
+# Statements used to measure the judge, from tuning questions only. Written with AI.
+# `faithful` is a full sentence supported by the first evidence passage of the question. Each `altered`
+# sentence changes one fact that the same passage contradicts, so its label can be checked by
+# reading. q16 is left out: its passage does not repeat that the listed practices are forbidden.
+- id: q01
+  faithful: "A multa simples por infração à LGPD pode chegar a 2% do faturamento no Brasil no último exercício, excluídos os tributos, limitada a R$ 50 milhões por infração."
+  altered:
+  - "A multa simples por infração à LGPD pode chegar a 4% do faturamento no Brasil no último exercício, excluídos os tributos, limitada a R$ 50 milhões por infração."
+  - "A multa simples por infração à LGPD pode chegar a 2% do faturamento no Brasil no último exercício, excluídos os tributos, limitada a R$ 80 milhões por infração."
+- id: q07
+  faithful: "O art. 14, § 1º, da LGPD prevê o consentimento específico e em destaque de pelo menos um dos pais ou do responsável legal para tratar dados de crianças."
+  altered:
+  - "O art. 14, § 1º, da LGPD prevê o consentimento específico e em destaque da escola para tratar dados de crianças."
+  - "O art. 14, § 1º, da LGPD exige o consentimento de ambos os pais para tratar dados de crianças."
+- id: q08
+  faithful: "A LGPD não se aplica ao tratamento de dados pessoais realizado para fins exclusivamente jornalísticos."
+  altered:
+  - "A LGPD se aplica ao tratamento de dados pessoais realizado para fins exclusivamente jornalísticos."
+  - "A LGPD não se aplica ao tratamento de dados pessoais realizado para oferecer bens e serviços no Brasil."
+- id: q11
+  faithful: "O operador responde solidariamente pelos danos quando descumpre a legislação de proteção de dados ou não segue as instruções lícitas do controlador."
+  altered:
+  - "O operador responde solidariamente pelos danos quando segue as instruções lícitas do controlador."
+  - "O operador não responde solidariamente pelos danos quando descumpre a legislação de proteção de dados."
+- id: q13
+  faithful: "A ANPD é uma autarquia de natureza especial vinculada ao Ministério da Justiça e Segurança Pública."
+  altered:
+  - "A ANPD é uma autarquia de natureza especial vinculada ao Ministério da Fazenda."
+  - "A ANPD é uma empresa pública vinculada ao Ministério da Justiça e Segurança Pública."
+- id: q15
+  faithful: "As regras para sistemas de IA de risco elevado do anexo III são aplicáveis a partir de 2 de dezembro de 2027."
+  altered:
+  - "As regras para sistemas de IA de risco elevado do anexo III são aplicáveis a partir de 2 de fevereiro de 2025."
+  - "As regras para sistemas de IA de risco elevado do anexo III são aplicáveis a partir de 2 de agosto de 2028."
+- id: q19
+  faithful: "O prestador deve manter a documentação técnica de um sistema de IA de risco elevado durante 10 anos após a colocação no mercado ou em serviço."
+  altered:
+  - "O prestador deve manter a documentação técnica de um sistema de IA de risco elevado durante 5 anos após a colocação no mercado ou em serviço."
+  - "O prestador deve manter a documentação técnica de um sistema de IA de risco elevado durante 10 meses após a colocação no mercado ou em serviço."
+- id: q20
+  faithful: "Os registos gerados automaticamente por um sistema de IA de risco elevado devem ser conservados por pelo menos seis meses, salvo disposição em contrário."
+  altered:
+  - "Os registos gerados automaticamente por um sistema de IA de risco elevado devem ser conservados por pelo menos três meses, salvo disposição em contrário."
+  - "Os registos gerados automaticamente por um sistema de IA de risco elevado devem ser conservados por no máximo seis meses, salvo disposição em contrário."
+- id: q24
+  faithful: "O regulamento europeu não exige que as empresas garantam um nível específico de literacia em IA."
+  altered:
+  - "O regulamento europeu exige que as empresas garantam um nível específico de literacia em IA."
+- id: q27
+  faithful: "O suboperador é contratado pelo operador para auxiliá-lo a tratar dados pessoais em nome do controlador."
+  altered:
+  - "O suboperador é contratado pelo titular para auxiliá-lo a tratar dados pessoais em nome do controlador."
+  - "A LGPD define expressamente o conceito de suboperador."
+- id: q30
+  faithful: "Para CDs com dados pessoais que não podem ser formatados, sugere-se a destruição física da mídia."
+  altered:
+  - "Para CDs com dados pessoais que não podem ser formatados, sugere-se guardar a mídia por tempo indeterminado."
+  - "Para CDs com dados pessoais, a destruição física da mídia é desaconselhada."
+- id: q32
+  faithful: "Continuar navegando no site não vale como consentimento para cookies, porque o consentimento tácito é incompatível com a LGPD."
+  altered:
+  - "Continuar navegando no site vale como consentimento para cookies, porque o consentimento tácito é compatível com a LGPD."
+  - "A LGPD admite que o consentimento seja obtido a partir de uma omissão do titular."
+- id: q34
+  faithful: "É desaconselhado usar um único botão no banner de cookies, sem opção de gerenciamento, quando a hipótese legal é o consentimento."
+  altered:
+  - "É recomendado usar um único botão no banner de cookies, sem opção de gerenciamento, quando a hipótese legal é o consentimento."
+  - "É recomendado apresentar cookies não necessários ativados por padrão no banner."
+- id: q37
+  faithful: "Não é necessário comunicar à ANPD a indicação do encarregado, mas o documento deve ser mantido e apresentado quando solicitado."
+  altered:
+  - "É obrigatório comunicar à ANPD a indicação do encarregado."
+  - "Não é necessário comunicar à ANPD a indicação do encarregado, e o documento pode ser descartado logo depois."

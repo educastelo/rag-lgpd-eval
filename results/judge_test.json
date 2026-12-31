@@ -1,15 +1,20 @@
 {
  "baseline": {
+  "judge": {
+   "model": "granite-3.3-8b-instruct-Q4_K_M.gguf",
+   "prompt_and_pairs": "184627effaa05f42"
+  },
+  "statements": 53,
   "statements_supported": {
-   "mean": 0.7924528301886793,
-   "low": 0.6792452830188679,
-   "high": 0.8867924528301887,
-   "n": 53
+   "mean": 0.8273809523809523,
+   "low": 0.7083333333333333,
+   "high": 0.9285714285714286,
+   "n": 28
   },
   "answers_fully_supported": {
-   "mean": 0.6785714285714286,
-   "low": 0.5,
-   "high": 0.8214285714285714,
+   "mean": 0.7142857142857143,
+   "low": 0.5357142857142857,
+   "high": 0.8571428571428571,
    "n": 28
   },
   "verdicts": [
@@ -31,7 +36,7 @@
    {
     "id": "q04",
     "text": "A determinação do que seja razoável deve levar em consideração fatores objetivos, tais como custo e tempo necessários para reverter o processo de anonimização.",
-    "supported": true
+    "supported": false
    },
    {
     "id": "q05",
@@ -41,12 +46,12 @@
    {
     "id": "q05",
     "text": "Essa obrigação também é reforçada pelo Guia ANPD Agentes de Tratamento.",
-    "supported": false
+    "supported": true
    },
    {
     "id": "q06",
     "text": "Sim, é possível contestar uma decisão de crédito tomada apenas por um algoritmo, segundo a lei brasileira.",
-    "supported": true
+    "supported": false
    },
    {
     "id": "q06",
@@ -106,17 +111,17 @@
    {
     "id": "q17",
     "text": "Sim, segundo o regulamento europeu, quem publica um deepfake precisa avisar que o conteúdo é artificial.",
-    "supported": false
+    "supported": true
    },
    {
     "id": "q17",
     "text": "Essa obrigação não se aplica se a utilização for autorizada por lei para detetar, prevenir, investigar ou reprimir infrações penais.",
-    "supported": true
+    "supported": false
    },
    {
     "id": "q18",
     "text": "O prazo geral para o prestador comunicar um incidente grave com IA de risco elevado é de 15 dias após o prestador ou o responsável pela implantação ter tomado conhecimento do incidente grave.",
-    "supported": false
+    "supported": true
    },
    {
     "id": "q18",
@@ -171,7 +176,7 @@
    {
     "id": "q28",
     "text": "Sim, um médico autônomo pode ser controlador de dados pessoais.",
-    "supported": false
+    "supported": true
    },
    {
     "id": "q28",
@@ -181,12 +186,12 @@
    {
     "id": "q31",
     "text": "A ANPD cita exemplos de autenticação multifator como o envio de códigos de segurança por short message service (SMS) ou por e-mail.",
-    "supported": false
+    "supported": true
    },
    {
     "id": "q31",
     "text": "Outro exemplo mencionado pela ANPD é o uso de aplicativos autenticadores ou tokens de segurança.",
-    "supported": false
+    "supported": true
    },
    {
     "id": "q33",
@@ -256,7 +261,7 @@
    {
     "id": "q47",
     "text": "A ANPD determina que o controlador deve comunicar à autoridade nacional a ocorrência de incidente de segurança que possa acarretar risco ou dano relevante aos titulares.",
-    "supported": true
+    "supported": false
    },
    {
     "id": "q47",
@@ -281,16 +286,21 @@
   ]
  },
  "structural+header+rerank": {
+  "judge": {
+   "model": "granite-3.3-8b-instruct-Q4_K_M.gguf",
+   "prompt_and_pairs": "184627effaa05f42"
+  },
+  "statements": 56,
   "statements_supported": {
-   "mean": 0.8392857142857143,
-   "low": 0.7321428571428571,
-   "high": 0.9285714285714286,
-   "n": 56
+   "mean": 0.7888888888888889,
+   "low": 0.6722222222222223,
+   "high": 0.8888888888888888,
+   "n": 30
   },
   "answers_fully_supported": {
-   "mean": 0.7,
-   "low": 0.5333333333333333,
-   "high": 0.8666666666666667,
+   "mean": 0.6333333333333333,
+   "low": 0.4666666666666667,
+   "high": 0.8,
    "n": 30
   },
   "verdicts": [
@@ -377,17 +387,17 @@
    {
     "id": "q17",
     "text": "Sim, segundo o regulamento europeu, quem publica um deepfake precisa avisar que o conteúdo é artificial.",
-    "supported": false
+    "supported": true
    },
    {
     "id": "q17",
     "text": "Essa obrigação de transparência não se aplica em certos casos, como quando a utilização é autorizada por lei para detetar, prevenir, investigar ou reprimir infrações penais.",
-    "supported": true
+    "supported": false
    },
    {
     "id": "q18",
     "text": "O prazo geral para o prestador comunicar um incidente grave com IA de risco elevado é de 15 dias após o prestador ou, se for caso disso, o responsável pela implantação ter tomado conhecimento do incidente grave.",
-    "supported": false
+    "supported": true
    },
    {
     "id": "q18",
@@ -407,12 +417,12 @@
    {
     "id": "q22",
     "text": "O AI Act se aplica a uma empresa de fora da Europa.",
-    "supported": true
+    "supported": false
    },
    {
     "id": "q22",
     "text": "O AI Act também se aplica a empresas de fora da Europa cujos sistemas de IA são utilizados na União.",
-    "supported": true
+    "supported": false
    },
    {
     "id": "q23",
@@ -422,7 +432,7 @@
    {
     "id": "q23",
     "text": "O ambiente de testagem da regulamentação da IA pode ser criado em conjunto com as autoridades competentes de outros Estados-Membros.",
-    "supported": true
+    "supported": false
    },
    {
     "id": "q25",
@@ -452,12 +462,12 @@
    {
     "id": "q28",
     "text": "O controlador é responsável por tomar as decisões referentes ao tratamento de dados pessoais.",
-    "supported": true
+    "supported": false
    },
    {
     "id": "q31",
     "text": "A ANPD cita como exemplo de autenticação multifator o envio de códigos de segurança por short message service (SMS) ou por e-mail.",
-    "supported": true
+    "supported": false
    },
    {
     "id": "q31",
@@ -507,7 +517,7 @@
    {
     "id": "q41",
     "text": "A LGPD não determina em que circunstâncias uma organização deve indicar um encarregado, mas assume que toda organização deverá indicar uma pessoa para assumir esse papel.",
-    "supported": true
+    "supported": false
    },
    {
     "id": "q41",
@@ -527,7 +537,7 @@
    {
     "id": "q45",
     "text": "A ANPD indica que a hipótese legal apropriada para cookies estritamente necessários é o legítimo interesse.",
-    "supported": false
+    "supported": true
    },
    {
     "id": "q45",
@@ -552,7 +562,7 @@
    {
     "id": "q53",
     "text": "A Comissão Europeia apresenta técnicas de anonimização que podem ser utilizadas como referência para implementação de medidas de segurança.",
-    "supported": true
+    "supported": false
    },
    {
     "id": "q54",
@@ -572,7 +582,7 @@
    {
     "id": "q58",
     "text": "O prazo de prescrição para pedir indenização na Justiça por vazamento de dados é de cinco anos.",
-    "supported": false
+    "supported": true
    }
   ]
  }

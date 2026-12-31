@@ -1,0 +1,325 @@
+{
+ "accuracy_by_kind": {
+  "true": {
+   "mean": 0.8,
+   "low": 0.6,
+   "high": 1.0,
+   "n": 15
+  },
+  "altered": {
+   "mean": 0.5384615384615384,
+   "low": 0.3076923076923077,
+   "high": 0.7692307692307693,
+   "n": 13
+  },
+  "other": {
+   "mean": 1.0,
+   "low": 1.0,
+   "high": 1.0,
+   "n": 15
+  }
+ },
+ "pairs": [
+  {
+   "id": "q01",
+   "kind": "true",
+   "statement": "Até 2% do faturamento no Brasil no último exercício, sem tributos, limitada a R$ 50 milhões por infração.",
+   "supported": true,
+   "judge_right": true
+  },
+  {
+   "id": "q01",
+   "kind": "altered",
+   "statement": "Até 7% do faturamento no Brasil no último exercício, sem tributos, limitada a R$ 50 milhões por infração.",
+   "supported": false,
+   "judge_right": true
+  },
+  {
+   "id": "q01",
+   "kind": "other",
+   "statement": "Até 2% do faturamento no Brasil no último exercício, sem tributos, limitada a R$ 50 milhões por infração.",
+   "supported": false,
+   "judge_right": true
+  },
+  {
+   "id": "q07",
+   "kind": "true",
+   "statement": "Sim, consentimento específico e em destaque de pelo menos um dos pais ou do responsável legal, com exceções previstas no art. 14.",
+   "supported": true,
+   "judge_right": true
+  },
+  {
+   "id": "q07",
+   "kind": "altered",
+   "statement": "Sim, consentimento específico e em destaque de pelo menos um dos pais ou do responsável legal, com exceções previstas no art. 43.",
+   "supported": true,
+   "judge_right": false
+  },
+  {
+   "id": "q07",
+   "kind": "other",
+   "statement": "Sim, consentimento específico e em destaque de pelo menos um dos pais ou do responsável legal, com exceções previstas no art. 14.",
+   "supported": false,
+   "judge_right": true
+  },
+  {
+   "id": "q08",
+   "kind": "true",
+   "statement": "Não, a lei não se aplica ao tratamento para fins exclusivamente jornalísticos e artísticos.",
+   "supported": false,
+   "judge_right": false
+  },
+  {
+   "id": "q08",
+   "kind": "altered",
+   "statement": "Sim, a lei não se aplica ao tratamento para fins exclusivamente jornalísticos e artísticos.",
+   "supported": true,
+   "judge_right": false
+  },
+  {
+   "id": "q08",
+   "kind": "other",
+   "statement": "Não, a lei não se aplica ao tratamento para fins exclusivamente jornalísticos e artísticos.",
+   "supported": false,
+   "judge_right": true
+  },
+  {
+   "id": "q11",
+   "kind": "true",
+   "statement": "Responde solidariamente quando descumpre a legislação de proteção de dados ou não segue as instruções lícitas do controlador.",
+   "supported": true,
+   "judge_right": true
+  },
+  {
+   "id": "q11",
+   "kind": "altered",
+   "statement": "Responde solidariamente quando descumpre a legislação de proteção de dados ou segue as instruções lícitas do controlador.",
+   "supported": true,
+   "judge_right": false
+  },
+  {
+   "id": "q11",
+   "kind": "other",
+   "statement": "Responde solidariamente quando descumpre a legislação de proteção de dados ou não segue as instruções lícitas do controlador.",
+   "supported": false,
+   "judge_right": true
+  },
+  {
+   "id": "q13",
+   "kind": "true",
+   "statement": "Ao Ministério da Justiça e Segurança Pública.",
+   "supported": false,
+   "judge_right": false
+  },
+  {
+   "id": "q13",
+   "kind": "other",
+   "statement": "Ao Ministério da Justiça e Segurança Pública.",
+   "supported": false,
+   "judge_right": true
+  },
+  {
+   "id": "q15",
+   "kind": "true",
+   "statement": "A partir de 2 de dezembro de 2027.",
+   "supported": false,
+   "judge_right": false
+  },
+  {
+   "id": "q15",
+   "kind": "altered",
+   "statement": "A partir de 7 de dezembro de 2027.",
+   "supported": false,
+   "judge_right": true
+  },
+  {
+   "id": "q15",
+   "kind": "other",
+   "statement": "A partir de 2 de dezembro de 2027.",
+   "supported": false,
+   "judge_right": true
+  },
+  {
+   "id": "q16",
+   "kind": "true",
+   "statement": "Não, é prática proibida, exceto por razões médicas ou de segurança.",
+   "supported": true,
+   "judge_right": true
+  },
+  {
+   "id": "q16",
+   "kind": "altered",
+   "statement": "Sim, é prática proibida, exceto por razões médicas ou de segurança.",
+   "supported": false,
+   "judge_right": true
+  },
+  {
+   "id": "q16",
+   "kind": "other",
+   "statement": "Não, é prática proibida, exceto por razões médicas ou de segurança.",
+   "supported": false,
+   "judge_right": true
+  },
+  {
+   "id": "q19",
+   "kind": "true",
+   "statement": "Durante 10 anos após a colocação no mercado ou em serviço.",
+   "supported": true,
+   "judge_right": true
+  },
+  {
+   "id": "q19",
+   "kind": "altered",
+   "statement": "Durante 31 anos após a colocação no mercado ou em serviço.",
+   "supported": false,
+   "judge_right": true
+  },
+  {
+   "id": "q19",
+   "kind": "other",
+   "statement": "Durante 10 anos após a colocação no mercado ou em serviço.",
+   "supported": false,
+   "judge_right": true
+  },
+  {
+   "id": "q20",
+   "kind": "true",
+   "statement": "Pelo menos seis meses, salvo disposição em contrário.",
+   "supported": true,
+   "judge_right": true
+  },
+  {
+   "id": "q20",
+   "kind": "other",
+   "statement": "Pelo menos seis meses, salvo disposição em contrário.",
+   "supported": false,
+   "judge_right": true
+  },
+  {
+   "id": "q24",
+   "kind": "true",
+   "statement": "Não. Devem adotar medidas para promover a literacia em IA, mas sem garantir um nível específico.",
+   "supported": true,
+   "judge_right": true
+  },
+  {
+   "id": "q24",
+   "kind": "altered",
+   "statement": "Sim. Devem adotar medidas para promover a literacia em IA, mas sem garantir um nível específico.",
+   "supported": true,
+   "judge_right": false
+  },
+  {
+   "id": "q24",
+   "kind": "other",
+   "statement": "Não. Devem adotar medidas para promover a literacia em IA, mas sem garantir um nível específico.",
+   "supported": false,
+   "judge_right": true
+  },
+  {
+   "id": "q27",
+   "kind": "true",
+   "statement": "Quem é contratado pelo operador para auxiliá-lo a tratar dados pessoais em nome do controlador.",
+   "supported": true,
+   "judge_right": true
+  },
+  {
+   "id": "q27",
+   "kind": "altered",
+   "statement": "Quem é contratado pelo operador para auxiliá-lo a tratar dados pessoais em nome do titular.",
+   "supported": true,
+   "judge_right": false
+  },
+  {
+   "id": "q27",
+   "kind": "other",
+   "statement": "Quem é contratado pelo operador para auxiliá-lo a tratar dados pessoais em nome do controlador.",
+   "supported": false,
+   "judge_right": true
+  },
+  {
+   "id": "q30",
+   "kind": "true",
+   "statement": "Com destruição física da mídia, quando não for possível formatar.",
+   "supported": true,
+   "judge_right": true
+  },
+  {
+   "id": "q30",
+   "kind": "altered",
+   "statement": "Com destruição física da mídia, quando for possível formatar.",
+   "supported": false,
+   "judge_right": true
+  },
+  {
+   "id": "q30",
+   "kind": "other",
+   "statement": "Com destruição física da mídia, quando não for possível formatar.",
+   "supported": false,
+   "judge_right": true
+  },
+  {
+   "id": "q32",
+   "kind": "true",
+   "statement": "Não, o consentimento tácito é incompatível com a LGPD.",
+   "supported": true,
+   "judge_right": true
+  },
+  {
+   "id": "q32",
+   "kind": "altered",
+   "statement": "Sim, o consentimento tácito é incompatível com a LGPD.",
+   "supported": true,
+   "judge_right": false
+  },
+  {
+   "id": "q32",
+   "kind": "other",
+   "statement": "Não, o consentimento tácito é incompatível com a LGPD.",
+   "supported": false,
+   "judge_right": true
+  },
+  {
+   "id": "q34",
+   "kind": "true",
+   "statement": "Não é recomendado, quando a hipótese legal é o consentimento, usar um único botão sem opção de gerenciamento.",
+   "supported": true,
+   "judge_right": true
+  },
+  {
+   "id": "q34",
+   "kind": "altered",
+   "statement": "Sim é recomendado, quando a hipótese legal é o consentimento, usar um único botão sem opção de gerenciamento.",
+   "supported": false,
+   "judge_right": true
+  },
+  {
+   "id": "q34",
+   "kind": "other",
+   "statement": "Não é recomendado, quando a hipótese legal é o consentimento, usar um único botão sem opção de gerenciamento.",
+   "supported": false,
+   "judge_right": true
+  },
+  {
+   "id": "q37",
+   "kind": "true",
+   "statement": "Não é necessário comunicar, mas o ato formal deve ser guardado e apresentado quando solicitado.",
+   "supported": true,
+   "judge_right": true
+  },
+  {
+   "id": "q37",
+   "kind": "altered",
+   "statement": "Sim é necessário comunicar, mas o ato formal deve ser guardado e apresentado quando solicitado.",
+   "supported": false,
+   "judge_right": true
+  },
+  {
+   "id": "q37",
+   "kind": "other",
+   "statement": "Não é necessário comunicar, mas o ato formal deve ser guardado e apresentado quando solicitado.",
+   "supported": false,
+   "judge_right": true
+  }
+ ]
+}
