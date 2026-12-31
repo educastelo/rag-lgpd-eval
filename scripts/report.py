@@ -11,6 +11,8 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from raglgpd.metrics import bootstrap
+
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results"
 
@@ -19,6 +21,11 @@ LABELS = {
         "config": "Configuration",
         "vs": "Compared with",
         "delta": "Δ recall in context (95% CI)",
+        "answer_delta": "Paired difference",
+        "part": "Seconds, p50 / p95",
+        "retrieval": "Retrieval and reranking",
+        "generation": "Generation",
+        "total": "Total",
         "metric": "Metric",
         "seconds": "Generation time p50 / p95",
         "correct": "Answer contains all expected facts",
@@ -40,6 +47,11 @@ LABELS = {
         "config": "Configuração",
         "vs": "Comparada com",
         "delta": "Δ recall no contexto (IC 95%)",
+        "answer_delta": "Diferença pareada",
+        "part": "Segundos, p50 / p95",
+        "retrieval": "Busca e reordenação",
+        "generation": "Geração",
+        "total": "Total",
         "metric": "Métrica",
         "seconds": "Tempo de geração p50 / p95",
         "correct": "Resposta contém todos os fatos esperados",
@@ -104,23 +116,48 @@ def retrieval_table(split: str, lang: str) -> str:
     return "\n".join(lines)
 
 
+def paired(data: dict[str, Any], names: list[str], metric: str) -> str:
+    """Second configuration minus the first, over questions where both have the metric.
+
+    A refused question has no citation to score, so citation rows can use fewer pairs.
+    """
+    a, b = (data[n]["per_question"] for n in names)
+    d = bootstrap([b[q][metric] - a[q][metric] for q in a if metric in a[q] and metric in b[q]])
+    mean, low, high = (100 * d[k] for k in ("mean", "low", "high"))
+    return f"{mean:+.0f} pp ({low:+.0f}, {high:+.0f}; n={d['n']})"
+
+
+def latency_table(lang: str) -> str:
+    """End-to-end timings of the running application."""
+    t = LABELS[lang]
+    runs = [read(f"latency_{name}.json") for name in ("cpu", "llm-gpu")]
+    heads = [f"{r['hardware']} (n={r['questions']})" for r in runs]
+    lines = [f"| {t['part']} | {' | '.join(heads)} |", "|---|---|---|"]
+    for part in ("retrieval", "generation", "total"):
+        cells = [f"{r['seconds'][part]['p50']:.1f} / {r['seconds'][part]['p95']:.1f}" for r in runs]
+        lines.append(f"| {t[part]} | {' | '.join(cells)} |")
+    return "\n".join(lines)
+
+
 def answers_table(split: str, lang: str) -> str:
     """One column per configuration."""
     t = LABELS[lang]
     data, judged = read(f"answers_{split}.json"), read(f"judge_{split}.json")
     names = list(data)
-    lines = [f"| {t['metric']} | " + " | ".join(names) + " |", "|---" * (len(names) + 1) + "|"]
+    lines = [
+        f"| {t['metric']} | " + " | ".join(names) + f" | {t['answer_delta']} |",
+        "|---" * (len(names) + 2) + "|",
+    ]
     for m in ANSWER_METRICS:
-        lines.append(
-            f"| {t[m]} | " + " | ".join(percent(data[n]["metrics"][m]) for n in names) + " |"
-        )
+        cells = [percent(data[n]["metrics"][m]) for n in names]
+        lines.append(f"| {t[m]} | {' | '.join(cells)} | {paired(data, names, m)} |")
     supported = [percent(judged[n]["statements_supported"]) for n in names]
-    lines.append(f"| {t['statements_supported']} | " + " | ".join(supported) + " |")
+    lines.append(f"| {t['statements_supported']} | " + " | ".join(supported) + " | – |")
     times = [data[n]["generation_seconds"] for n in names]
     lines.append(
         f"| {t['seconds']} | "
         + " | ".join(f"{x['p50']:.1f} s / {x['p95']:.1f} s" for x in times)
-        + " |"
+        + " | – |"
     )
     return "\n".join(lines)
 
@@ -143,6 +180,7 @@ def main() -> int:
             "retrieval-test": retrieval_table("test", lang),
             "answers-test": answers_table("test", lang),
             "judge": judge_table(lang),
+            "latency": latency_table(lang),
         }
         path = ROOT / file
         text = path.read_text(encoding="utf-8")

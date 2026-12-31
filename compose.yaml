@@ -4,7 +4,7 @@
 services:
   model:
     # Downloads the pinned LLM once and verifies its hash.
-    image: curlimages/curl:latest
+    image: curlimages/curl@sha256:7e4453d5b75226300a567e6b7b865d8c0da503d1550bbf5cd57849d69c8d9d4c
     user: "0"
     volumes: ["llm:/models"]
     environment:
@@ -18,7 +18,7 @@ services:
         curl -fL -C - -o $$f.part "$$URL" && echo "$$SHA  $$f.part" | sha256sum -c && mv $$f.part $$f
 
   llm:
-    image: ghcr.io/ggml-org/llama.cpp:server
+    image: ghcr.io/ggml-org/llama.cpp@sha256:78a923e719db95803ffc5d1ab7f2c34e75eaebf12aad0d22e4eeb2ecc6d1c97c
     depends_on:
       model: {condition: service_completed_successfully}
     volumes: ["llm:/models:ro"]
@@ -44,7 +44,7 @@ services:
       QDRANT_URL: http://qdrant:6333
     volumes: ["data:/app/data", "hf:/models/hf"]
     ports: ["127.0.0.1:${PORT:-8000}:8000"]
-    mem_limit: 5g
+    mem_limit: 6g
 
 volumes:
   llm:
