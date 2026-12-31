@@ -1,0 +1,52 @@
+# docker compose up                                          -> CPU only
+# docker compose -f compose.yaml -f compose.gpu.yaml up      -> LLM on an NVIDIA GPU
+services:
+  model:
+    # Downloads the pinned LLM once and verifies its hash.
+    image: curlimages/curl:latest
+    user: "0"
+    volumes: ["llm:/models"]
+    environment:
+      URL: https://huggingface.co/Qwen/Qwen3-8B-GGUF/resolve/7c41481f57cb95916b40956ab2f0b139b296d974/Qwen3-8B-Q4_K_M.gguf
+      SHA: d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785
+    entrypoint: ["sh", "-c"]
+    command:
+      - |
+        f=/models/llm.gguf
+        [ -f $$f ] && exit 0
+        curl -fL -C - -o $$f.part "$$URL" && echo "$$SHA  $$f.part" | sha256sum -c && mv $$f.part $$f
+
+  llm:
+    image: ghcr.io/ggml-org/llama.cpp:server
+    depends_on:
+      model: {condition: service_completed_successfully}
+    volumes: ["llm:/models:ro"]
+    command: ["-m", "/models/llm.gguf", "-c", "6144", "-np", "1", "-t", "6", "--host", "0.0.0.0", "--port", "8080", "--jinja"]
+    mem_limit: 8g
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 10s
+      start_period: 5m
+
+  qdrant:
+    image: qdrant/qdrant:v1.21.0
+    volumes: ["qdrant:/qdrant/storage"]
+    mem_limit: 1g
+
+  app:
+    build: .
+    depends_on:
+      llm: {condition: service_healthy}
+      qdrant: {condition: service_started}
+    environment:
+      LLM_URL: http://llm:8080
+      QDRANT_URL: http://qdrant:6333
+    volumes: ["data:/app/data", "hf:/models/hf"]
+    ports: ["127.0.0.1:${PORT:-8000}:8000"]
+    mem_limit: 5g
+
+volumes:
+  llm:
+  qdrant:
+  data:
+  hf:
