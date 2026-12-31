@@ -1,0 +1,51 @@
+# Sources of the corpus. Only this manifest and the download script are published:
+# the ANPD guides are CC BY-ND, and splitting them into chunks could be read as a
+# derivative work, so nobody but the publisher should be redistributing them.
+documents:
+  - id: lgpd
+    title: "Lei nº 13.709/2018 (LGPD), texto compilado"
+    short: "LGPD"
+    parser: planalto_html
+    file: lgpd.html
+    url: https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm
+  - id: ai_act
+    title: "Regulamento (UE) 2024/1689 (Regulamento da Inteligência Artificial), versão consolidada de 27/07/2026"
+    short: "AI Act"
+    parser: eurlex_html
+    file: ai_act.xhtml
+    # Consolidated text, because Regulation (EU) 2026/1744 changed several deadlines in July 2026
+    # and the 2024 Official Journal version would give outdated answers.
+    # The EUR-Lex website answers scripts with an empty HTTP 202, so the same act is
+    # fetched from the Publications Office (Cellar) through content negotiation.
+    url: http://publications.europa.eu/resource/celex/02024R1689-20260727
+    headers: {Accept: application/xhtml+xml, Accept-Language: por}
+  - id: guia_agentes
+    title: "ANPD, Guia Orientativo para Definições dos Agentes de Tratamento e do Encarregado, v2.0 (abr. 2022)"
+    short: "Guia ANPD Agentes de Tratamento"
+    parser: anpd_pdf
+    file: guia_agentes.pdf
+    url: https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia_agentes_de_tratamento_e_encarregado___defeso_eleitoral.pdf/@@download/file
+  - id: guia_seguranca
+    title: "ANPD, Guia Orientativo sobre Segurança da Informação para Agentes de Tratamento de Pequeno Porte, v1.0 (out. 2021)"
+    short: "Guia ANPD Segurança da Informação"
+    parser: anpd_pdf
+    file: guia_seguranca.pdf
+    url: https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia_seguranca_da_informacao_para_atpps___defeso_eleitoral.pdf/@@download/file
+  - id: guia_cookies
+    title: "ANPD, Guia Orientativo Cookies e Proteção de Dados Pessoais, v1.0 (out. 2022)"
+    short: "Guia ANPD Cookies"
+    parser: anpd_pdf
+    file: guia_cookies.pdf
+    url: https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-cookies-e-protecao-de-dados-pessoais.pdf/@@download/file
+  - id: guia_legitimo_interesse
+    title: "ANPD, Guia Orientativo Hipóteses Legais de Tratamento: Legítimo Interesse, v1.0 (fev. 2024)"
+    short: "Guia ANPD Legítimo Interesse"
+    parser: anpd_pdf
+    file: guia_legitimo_interesse.pdf
+    url: https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/copy_of_guia_legitimo_interesse.pdf/@@download/file
+  - id: guia_encarregado
+    title: "ANPD, Guia Orientativo Atuação do Encarregado pelo Tratamento de Dados Pessoais, v1.0 (dez. 2024)"
+    short: "Guia ANPD Encarregado"
+    parser: anpd_pdf
+    file: guia_encarregado.pdf
+    url: https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia_da_atuacao_do_encarregado_anpd.pdf/@@download/file

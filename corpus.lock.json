@@ -1,0 +1,51 @@
+{
+  "lgpd": {
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm",
+    "sha256": "2be83822b6a19f3e3d7b1a3c629388b39cadcb4507f71a2c86dc954a4026fcf3",
+    "bytes": 230913,
+    "last_modified": "Thu, 23 Apr 2026 23:33:33 GMT",
+    "retrieved_at": "2026-12-31T04:17:36+00:00"
+  },
+  "guia_agentes": {
+    "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia_agentes_de_tratamento_e_encarregado___defeso_eleitoral.pdf/@@download/file",
+    "sha256": "1c765ec859b34f61a009f6faee2657c7f659cc3bdf6b5c56632357a13e681ee4",
+    "bytes": 891664,
+    "last_modified": "",
+    "retrieved_at": "2026-12-31T04:17:41+00:00"
+  },
+  "guia_seguranca": {
+    "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia_seguranca_da_informacao_para_atpps___defeso_eleitoral.pdf/@@download/file",
+    "sha256": "2a5dacbb3c127c61890f8a8a28f318869ce1342643824b9e5ec391a358ce8ee9",
+    "bytes": 251285,
+    "last_modified": "",
+    "retrieved_at": "2026-12-31T04:17:46+00:00"
+  },
+  "guia_cookies": {
+    "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-cookies-e-protecao-de-dados-pessoais.pdf/@@download/file",
+    "sha256": "dad0b5e5df838feb733377205040ab93f63f244f90ce487a09cb0618e36e85e8",
+    "bytes": 670788,
+    "last_modified": "",
+    "retrieved_at": "2026-12-31T04:17:50+00:00"
+  },
+  "guia_legitimo_interesse": {
+    "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/copy_of_guia_legitimo_interesse.pdf/@@download/file",
+    "sha256": "cbc2634f679da0a57376b7710d6a3d11244430a9d90d9dcd7af5154b57b2042c",
+    "bytes": 524487,
+    "last_modified": "",
+    "retrieved_at": "2026-12-31T04:17:51+00:00"
+  },
+  "guia_encarregado": {
+    "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia_da_atuacao_do_encarregado_anpd.pdf/@@download/file",
+    "sha256": "b04b20b294fed7d2c76492eb286fcce4b74d3e7d3b581bd081e58e4f2b03af05",
+    "bytes": 555109,
+    "last_modified": "",
+    "retrieved_at": "2026-12-31T04:17:52+00:00"
+  },
+  "ai_act": {
+    "url": "http://publications.europa.eu/resource/celex/02024R1689-20260727",
+    "sha256": "fdd8f697da164883b1e99b89800171899a5de1476ae6016995b6a54a6ed95e24",
+    "bytes": 945742,
+    "last_modified": "Tue, 11 Aug 2026 19:59:42 GMT",
+    "retrieved_at": "2026-12-31T04:19:55+00:00"
+  }
+}
