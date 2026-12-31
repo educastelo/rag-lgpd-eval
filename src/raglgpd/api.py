@@ -22,18 +22,20 @@ from starlette.middleware.base import RequestResponseEndpoint
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from raglgpd.chunking import Chunk
-from raglgpd.config import CORPUS_FILE, LLM_URL
-from raglgpd.evaluate import BUDGET_WORDS, CONFIGS
-from raglgpd.generate import Statement, answer, weak_support
+from raglgpd.config import CORPUS_FILES, LLM_URL
+from raglgpd.download import verify_corpus
+from raglgpd.generate import Statement, weak_support
 from raglgpd.ingest import Document, load
 from raglgpd.models import Embedder, Reranker
-from raglgpd.retrieve import Retriever, take_budget
+from raglgpd.retrieve import Retriever
+from raglgpd.systems import SYSTEMS, served_model
 
 DISCLAIMER = (
     "Projeto de demonstração. Não é aconselhamento jurídico e pode errar: confira sempre a fonte. "
     "Uma citação que existe não prova que a afirmação esteja certa."
 )
-RETRIEVAL = os.environ.get("RETRIEVAL", "structural+header+rerank")
+# A complete system, not loose settings: what people use must be something that was measured.
+SYSTEM = SYSTEMS[os.environ.get("RAG_SYSTEM", "v2")]
 
 # Room for 500 characters even when every one is escaped in JSON.
 MAX_BODY = 8_192
@@ -47,12 +49,20 @@ state: dict[str, Any] = {}
 @asynccontextmanager
 async def lifespan(_: FastAPI) -> AsyncIterator[None]:
     """Build the index before accepting traffic."""
-    if not CORPUS_FILE.exists():
+    if not CORPUS_FILES[SYSTEM.corpus].exists():
         raise RuntimeError("corpus missing: run `rag download` and `rag ingest` first")
-    config = next(c for c, _ in CONFIGS if c.name == RETRIEVAL)
-    state["corpus"] = load()
+    try:
+        verify_corpus(SYSTEM.corpus)
+    except RuntimeError as error:
+        # A publisher may change a page at any time. That should not stop the page from working, but
+        # whoever runs it must know that the published numbers no longer describe it.
+        log.warning("%s", error)
+    state["corpus"] = load(SYSTEM.corpus)
     state["retriever"] = Retriever(
-        state["corpus"], config, Embedder(), Reranker() if config.rerank else None
+        state["corpus"],
+        SYSTEM.retrieval,
+        Embedder(),
+        Reranker() if SYSTEM.retrieval.rerank else None,
     )
     # Models load on first use. One search here loads them before the app reports itself healthy,
     # so no person waits for a download inside a question.
@@ -168,6 +178,8 @@ class Reply(BaseModel):
     sources: list[Source]
     retrieval_ms: int
     generation_ms: int
+    check_ms: int
+    removed: int
     disclaimer: str = DISCLAIMER
 
 
@@ -182,7 +194,7 @@ async def page() -> FileResponse:
 @app.get("/health")
 async def health() -> dict[str, str]:
     """Readiness of the index; the LLM is checked separately when asked."""
-    return {"status": "ok" if "retriever" in state else "starting", "retrieval": RETRIEVAL}
+    return {"status": "ok" if "retriever" in state else "starting", "system": SYSTEM.name}
 
 
 def alert(statement: Statement, chunk: Chunk, corpus: dict[str, Document]) -> str:
@@ -197,13 +209,24 @@ def alert(statement: Statement, chunk: Chunk, corpus: dict[str, Document]) -> st
     return ""
 
 
+class WrongModel(RuntimeError):
+    """The LLM server runs a model other than the one the system was measured with."""
+
+
 def reply_to(question: str) -> Reply:
-    """Retrieve, generate and check. Runs in a worker thread."""
+    """Retrieve, generate and check, exactly as in the evaluation. Runs in a worker thread."""
     corpus = state["corpus"]
+    # Another model would answer under the name of a system whose numbers it does not have. The
+    # server cannot change its model while it runs, so asking until the first match is enough.
+    if not state.get("model_ok"):
+        served = served_model()
+        if served != SYSTEM.model:
+            raise WrongModel(f"{SYSTEM.name} needs {SYSTEM.model}, but the server has {served}")
+        state["model_ok"] = True
     started = time.perf_counter()
-    sources = take_budget(state["retriever"].search(question), BUDGET_WORDS)
+    sources = SYSTEM.retrieve(state["retriever"], question)
     retrieval_ms = round((time.perf_counter() - started) * 1000)
-    result = answer(question, sources, corpus)
+    result, draft, verdicts = SYSTEM.respond(question, sources, corpus)
     cited = {s.source for s in result.statements}
     return Reply(
         answerable=result.answerable,
@@ -224,7 +247,9 @@ def reply_to(question: str) -> Reply:
             for i, c in enumerate(sources, start=1)
         ],
         retrieval_ms=retrieval_ms,
-        generation_ms=round(result.seconds * 1000),
+        generation_ms=round(draft.seconds * 1000),
+        check_ms=round(verdicts.seconds * 1000) if verdicts else 0,
+        removed=len(draft.statements) - len(result.statements),
     )
 
 
@@ -237,6 +262,9 @@ async def ask(body: Ask) -> Reply:
     try:
         async with state["turn"]:
             return await run_in_threadpool(reply_to, body.question)
+    except WrongModel as error:
+        log.error("%s", error)
+        raise HTTPException(503, "O modelo de linguagem não é o deste sistema.") from error
     except httpx.HTTPStatusError as error:
         if error.response.status_code == 503:  # llama.cpp answers this while it loads the model
             raise HTTPException(503, "O modelo de linguagem ainda está carregando.") from error

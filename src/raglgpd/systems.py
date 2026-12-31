@@ -11,10 +11,12 @@ import json
 from collections.abc import Sequence
 from dataclasses import dataclass, replace
 
+import httpx
 import numpy as np
 
 from raglgpd.check import SYSTEM_CHECK, Check, apply, check_schema, examine
 from raglgpd.chunking import Chunk
+from raglgpd.config import LLM_URL
 from raglgpd.evaluate import BUDGET_WORDS, CONFIGS
 from raglgpd.generate import SYSTEM_V2, Answer, Prompt, answer, schema
 from raglgpd.ingest import Document
@@ -82,6 +84,13 @@ class System:
             return draft, draft, None
         verdicts = examine(question, draft, corpus, self.prompt.suffix)
         return apply(draft, verdicts, self.check), draft, verdicts
+
+
+def served_model() -> str:
+    """File name of the model loaded by the LLM server."""
+    response = httpx.get(f"{LLM_URL}/v1/models", timeout=30)
+    response.raise_for_status()
+    return str(response.json()["data"][0]["id"]).rsplit("/", 1)[-1]
 
 
 def _retrieval(name: str) -> RetrievalConfig:

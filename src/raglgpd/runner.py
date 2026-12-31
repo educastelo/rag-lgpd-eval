@@ -13,11 +13,10 @@ import time
 from pathlib import Path
 from typing import Any
 
-import httpx
 import numpy as np
 import yaml
 
-from raglgpd.config import CORPUS_FILES, LLM_URL
+from raglgpd.config import CORPUS_FILES
 from raglgpd.dataset import load_questions
 from raglgpd.download import verify_corpus
 from raglgpd.evaluate import CachedReranker
@@ -26,7 +25,7 @@ from raglgpd.ingest import load
 from raglgpd.metrics import bootstrap
 from raglgpd.models import Embedder, Reranker
 from raglgpd.retrieve import Retriever
-from raglgpd.systems import SYSTEMS, System
+from raglgpd.systems import SYSTEMS, System, served_model
 
 
 def target_file(questions: Path, system: str, out: Path) -> Path:
@@ -57,8 +56,7 @@ def read_answers(path: Path) -> list[dict[str, Any]]:
 
 def identity(system: System, questions: Path) -> dict[str, str]:
     """Everything that must not change between the first answer of a file and the last."""
-    body = httpx.get(f"{LLM_URL}/v1/models", timeout=30).json()
-    served = str(body["data"][0]["id"]).rsplit("/", 1)[-1]
+    served = served_model()
     if served != system.model:
         raise RuntimeError(f"{system.name} needs {system.model}, but the server has {served}")
     return {

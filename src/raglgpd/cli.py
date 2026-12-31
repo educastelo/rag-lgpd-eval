@@ -56,9 +56,13 @@ def main() -> None:
 
         ingest.build(args.update_lock)
     elif args.command == "check":
-        from raglgpd import dataset, ingest
+        from raglgpd import config, dataset, ingest
 
-        dataset.check(ingest.load())
+        # Both files are measured on both corpora: baseline and v1 use the first, v2 the second.
+        for version in config.CORPUS_FILES:
+            print(f"corpus {version}")
+            for path in (config.QUESTIONS, config.TEST_V2):
+                dataset.check(ingest.load(version), path)
     elif args.command == "review-sheet":
         from raglgpd import dataset, ingest
 

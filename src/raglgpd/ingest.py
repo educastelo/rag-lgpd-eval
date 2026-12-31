@@ -211,8 +211,8 @@ def parse_pdf(path: str, doc: Document) -> None:
             for line in lines
             if line not in running and not re.fullmatch(r"\d{1,3}( de \d+)?", line)
         ]
-        # Covers and tables of contents only add noise. Page 3 of the guides holds the credits and
-        # is still indexed: this was noticed after the test, whose corpus is frozen (see README).
+        # Covers and tables of contents only add noise. The credits on page 3 are indexed too, which
+        # was noticed after the first test: that corpus is frozen, and version 2 leaves them out.
         if number <= 2 or any(re.match(r"^(sum[áa]rio|índice)$", x, re.IGNORECASE) for x in lines):
             continue
         doc.add_unit(f"p. {number}", "", _join_lines(kept))

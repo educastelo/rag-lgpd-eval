@@ -15,6 +15,7 @@ CORPUS_FILES = {"v1": CORPUS_FILE, "v2": ROOT / "data" / "corpus_v2.json"}
 MANIFEST = ROOT / "corpus.yaml"
 LOCKFILE = ROOT / "corpus.lock.json"
 QUESTIONS = ROOT / "eval" / "questions.yaml"
+TEST_V2 = ROOT / "eval" / "test_v2.yaml"
 # Point this elsewhere to reproduce a run without touching the published results.
 RESULTS = Path(os.environ.get("RAG_RESULTS", ROOT / "results"))
 

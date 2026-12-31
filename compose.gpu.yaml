@@ -3,5 +3,5 @@
 services:
   llm:
     image: ghcr.io/ggml-org/llama.cpp@sha256:a59de71babca99f2f7c315d003e62ec13eb9627de139196e6837ebafe3c5fa92
-    command: ["-m", "/models/llm.gguf", "-c", "6144", "-np", "1", "-ngl", "99", "--host", "0.0.0.0", "--port", "8080", "--jinja", "--cache-ram", "0"]
+    command: ["-m", "/models/gemma-4-12b-it-Q4_K_M.gguf", "-c", "6144", "-np", "1", "-ngl", "99", "--host", "0.0.0.0", "--port", "8080", "--jinja", "--cache-ram", "0"]
     gpus: all

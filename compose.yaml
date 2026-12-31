@@ -1,5 +1,7 @@
 # docker compose up                                          -> CPU only
 # docker compose -f compose.yaml -f compose.gpu.yaml up      -> LLM on an NVIDIA GPU
+# --no-repack: the weights stay in the page cache, which the system can take back, instead of a
+# second copy of 7 GB in RAM.
 # --cache-ram 0: llama.cpp otherwise keeps up to 8 GB of old prompts in RAM and gets OOM-killed.
 services:
   model:
@@ -8,12 +10,13 @@ services:
     user: "0"
     volumes: ["llm:/models"]
     environment:
-      URL: https://huggingface.co/Qwen/Qwen3-8B-GGUF/resolve/7c41481f57cb95916b40956ab2f0b139b296d974/Qwen3-8B-Q4_K_M.gguf
-      SHA: d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785
+      URL: https://huggingface.co/unsloth/gemma-4-12b-it-GGUF/resolve/fc034cfff751157913579611efad8462ac1be606/gemma-4-12b-it-Q4_K_M.gguf
+      SHA: 0a270ec9fe6b34f4a0d33992b6135117b484ebc4766ab76b51d4ae8c457e4c42
     entrypoint: ["sh", "-c"]
     command:
       - |
-        f=/models/llm.gguf; p=/models/$$SHA.part
+        rm -f /models/llm.gguf  # the model of version 1, which this file no longer uses
+        f=/models/gemma-4-12b-it-Q4_K_M.gguf; p=/models/$$SHA.part
         ok() { [ -f $$1 ] && echo "$$SHA  $$1" | sha256sum -c -s; }
         ok $$f && exit 0
         [ -f $$f ] && echo "$$f is not the pinned model: replacing it" && rm $$f
@@ -27,8 +30,8 @@ services:
     depends_on:
       model: {condition: service_completed_successfully}
     volumes: ["llm:/models:ro"]
-    command: ["-m", "/models/llm.gguf", "-c", "6144", "-np", "1", "-t", "6", "--host", "0.0.0.0", "--port", "8080", "--jinja", "--cache-ram", "0"]
-    mem_limit: 8g
+    command: ["-m", "/models/gemma-4-12b-it-Q4_K_M.gguf", "-c", "6144", "-np", "1", "-t", "6", "--host", "0.0.0.0", "--port", "8080", "--jinja", "--cache-ram", "0", "--no-repack"]
+    mem_limit: 9g
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
       interval: 10s
@@ -52,7 +55,8 @@ services:
     environment:
       LLM_URL: http://llm:8080
       QDRANT_URL: http://qdrant:6333
-      RETRIEVAL: ${RETRIEVAL:-structural+header+rerank}
+      # Only systems that use the model above work here: v2 or v2-no-rerank.
+      RAG_SYSTEM: ${RAG_SYSTEM:-v2}
     volumes: ["data:/app/data", "hf:/models/hf"]
     ports: ["127.0.0.1:${PORT:-8000}:8000"]
     mem_limit: 6g

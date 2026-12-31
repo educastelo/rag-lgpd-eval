@@ -39,13 +39,14 @@ def main() -> None:
                 "id": q["id"],
                 "retrieval": body["retrieval_ms"] / 1000,
                 "generation": body["generation_ms"] / 1000,
+                "check": body["check_ms"] / 1000,
                 "total": time.perf_counter() - started,
             }
         )
         print(rows[-1], flush=True)
     summary = {
         part: {f"p{p}": float(np.percentile([r[part] for r in rows], p)) for p in (50, 95)}
-        for part in ("retrieval", "generation", "total")
+        for part in ("retrieval", "generation", "check", "total")
     }
     result = {"hardware": hardware, "questions": len(rows), "seconds": summary, "rows": rows}
     target = ROOT / "results" / f"latency_{label}.json"
