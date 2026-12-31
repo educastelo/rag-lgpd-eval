@@ -1,0 +1,49 @@
+# Version 2: protocol, written before the test
+
+Version 1 was tuned on 24 questions and tested once on 36. The gain seen in tuning did not hold: correct
+answers stayed at 70% and correct refusals fell from 6 to 4 of 9. Version 2 addresses the causes found in
+that error analysis and is measured on new questions.
+
+## Data
+
+- **Development:** all 60 questions of version 1. Its test set is no longer a test set: the errors were read.
+- **New test:** about 150 questions, about 100 answerable (at least 25 needing two passages) and about 50
+  unanswerable. Most of the unanswerable ones are close to the topic of the documents.
+- The new questions are written by a model from a different family than the one that builds the system, from
+  the source documents only. The builder does not see them.
+- Three Claude models review every label before the test. A question is corrected or dropped when the
+  majority rejects it. No label changes after the systems have run.
+- The SHA-256 of the test file, the code and the configurations are committed and pushed before the run.
+
+## Systems
+
+1. `baseline`: version 1 baseline.
+2. `v1`: the configuration selected in version 1.
+3. `v2`: one configuration, chosen on development data only.
+
+All three run once on the new test. A run that stops for a technical reason may be resumed, not restarted,
+and this is reported.
+
+## Scoring
+
+Each answer gets one verdict: **handled correctly** or not.
+
+- Answerable: every required fact is present and nothing stated contradicts the sources.
+- Unanswerable: the system refuses, or says that the documents do not contain the answer, and does not
+  assert an answer.
+
+Three Claude models judge each answer against the label and the passages, without knowing which system wrote
+it, in shuffled order. The majority decides. The automatic score of version 1 is reported next to it.
+
+## What counts as an improvement
+
+- **Primary comparison:** share of questions handled correctly, `v2` minus `baseline`.
+- Version 2 is an improvement only if the 95% paired bootstrap interval of that difference is above zero
+  **and** neither correct answers nor correct refusals fall by more than 5 points.
+- `v2` minus `v1`, answers alone, refusals alone, retrieval and latency are secondary.
+- The result is published whether or not the criterion is met.
+
+## Known limits
+
+Questions, labels and verdicts are produced by AI, with no expert review. The reviewers and judges are from
+one company, the same as the model that builds the system.
