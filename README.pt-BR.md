@@ -11,7 +11,8 @@ respostas erram e como são os erros.
 
 ![Uma pergunta respondida com citações](docs/screenshot.png)
 
-*Resposta real. O tempo de busca mostrado inclui o carregamento dos modelos, que ocorre na primeira pergunta.*
+*Resposta real. O tempo de busca mostrado inclui o carregamento dos modelos; agora a aplicação faz isso antes
+de aceitar perguntas. Veja [Latência](#latência) para os tempos típicos.*
 
 > Projeto de demonstração. Não é aconselhamento jurídico e comete erros, alguns descritos abaixo.
 > Uma citação encontrada significa apenas que aquelas palavras existem na fonte. **Não significa que a

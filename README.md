@@ -11,7 +11,8 @@ answers are wrong, and what the wrong ones look like.
 
 ![A question answered with citations](docs/screenshot.png)
 
-*Real answer. The search time shown includes loading the models, which happens on the first question.*
+*Real answer. The search time shown includes loading the models; the application now does that before it
+accepts questions. See [Latency](#latency) for typical times.*
 
 > Demonstration project. It is not legal advice and it makes mistakes, some of them listed below. A citation marked as
 > found only means that the quoted words exist in the source. **It does not mean that the statement is true.**
