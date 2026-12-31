@@ -28,8 +28,10 @@ usando SOMENTE as fontes numeradas fornecidas.
 
 Regras:
 1. Se as fontes não contêm a informação pedida, devolva "answerable": false e "statements": []. \
-Não use conhecimento próprio e não responda a uma pergunta parecida.
-2. Se contêm, devolva "answerable": true e de 1 a 4 afirmações curtas que respondam diretamente.
+Não use conhecimento próprio e não responda a uma pergunta parecida. Se as fontes mostram que a \
+resposta é "não", isso é uma resposta, não uma recusa.
+2. Se contêm, devolva "answerable": true e só as afirmações necessárias para responder, em geral \
+1 ou 2, no máximo 3. A primeira responde à pergunta. Não acrescente temas vizinhos.
 3. Em cada afirmação, "source" é o número da fonte que a sustenta e "quote" é um trecho curto \
 copiado literalmente dessa fonte (até 30 palavras).
 4. Não confunda a lei brasileira com o regulamento europeu; diga a qual norma cada afirmação \
@@ -86,7 +88,7 @@ def schema(n_sources: int) -> dict[str, Any]:
         "type": "object",
         "properties": {
             "answerable": {"type": "boolean"},
-            "statements": {"type": "array", "items": statement, "maxItems": 4},
+            "statements": {"type": "array", "items": statement, "maxItems": 3},
         },
         "required": ["answerable", "statements"],
         "additionalProperties": False,

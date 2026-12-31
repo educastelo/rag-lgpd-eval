@@ -21,7 +21,7 @@ docker run -d --rm --name "$name" $GPU_ARGS --memory 4g --cpus 4 \
   -p 127.0.0.1:8081:8080 -v "$(dirname "$model")":/models:ro \
   "${LLAMA_IMAGE:-ghcr.io/ggml-org/llama.cpp@sha256:a59de71babca99f2f7c315d003e62ec13eb9627de139196e6837ebafe3c5fa92}" \
   -m "/models/$(basename "$model")" -c 6144 -np 1 -ngl 99 -t 4 \
-  --host 0.0.0.0 --port 8080 --jinja > /dev/null
+  --host 0.0.0.0 --port 8080 --jinja --cache-ram 0 > /dev/null
 trap 'docker stop "$name" > /dev/null' EXIT
 for _ in $(seq 120); do
   curl -sf http://127.0.0.1:8081/health > /dev/null && break

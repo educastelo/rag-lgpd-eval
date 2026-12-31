@@ -1,5 +1,6 @@
 # docker compose up                                          -> CPU only
 # docker compose -f compose.yaml -f compose.gpu.yaml up      -> LLM on an NVIDIA GPU
+# --cache-ram 0: llama.cpp otherwise keeps up to 8 GB of old prompts in RAM and gets OOM-killed.
 services:
   model:
     # Downloads the pinned LLM once and verifies its hash.
@@ -21,7 +22,7 @@ services:
     depends_on:
       model: {condition: service_completed_successfully}
     volumes: ["llm:/models:ro"]
-    command: ["-m", "/models/llm.gguf", "-c", "6144", "-np", "1", "-t", "6", "--host", "0.0.0.0", "--port", "8080", "--jinja"]
+    command: ["-m", "/models/llm.gguf", "-c", "6144", "-np", "1", "-t", "6", "--host", "0.0.0.0", "--port", "8080", "--jinja", "--cache-ram", "0"]
     mem_limit: 8g
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
