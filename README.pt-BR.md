@@ -81,12 +81,31 @@ pedaço de texto conta como relevante quando se sobrepõe a esses trechos, entã
 como o texto foi cortado.
 
 **Perguntas, respostas esperadas e gabarito foram redigidos com IA. Os trechos foram checados por
-script. Depois, o gabarito foi revisado por outro modelo de IA (Claude Fable 5.2), não por uma pessoa.**
-Ele leu os documentos de origem e preencheu [`eval/review.csv`](eval/review.csv); todo comentário ali está
-marcado como IA. Aprovou 58 dos 60 itens e apontou dois: a justificativa da q55 está errada (explicada
-abaixo), e o trecho mostrado na q22 sustenta só metade da resposta. O gabarito foi mantido, porque o teste já
-tinha sido executado. Uma IA revisora pode ter os mesmos pontos cegos da IA que escreveu as perguntas,
-então isso não substitui a revisão de alguém da área. `rag review-sheet --refresh` preserva as colunas da revisão.
+script. Depois, o gabarito foi revisado por três modelos de IA, não por uma pessoa:** Claude Fable 5.2, Claude
+Opus 5.6 e Claude Sonnet 5.6 (os dois últimos em esforço high). Cada um leu os documentos de origem sem
+ver as outras revisões. Os 180 votos estão em [`eval/ai_reviews.csv`](eval/ai_reviews.csv), e a maioria
+está em [`eval/review.csv`](eval/review.csv).
+
+| Itens aprovados | Fable 5.2 | Opus 5.6 | Sonnet 5.6 | Maioria |
+|---|---|---|---|---|
+| Pergunta clara | 60 de 60 | 60 de 60 | 60 de 60 | 60 de 60 |
+| Resposta esperada certa | 59 de 60 | 58 de 60 | 56 de 60 | 58 de 60 |
+| Trecho citado suficiente | 44 de 45 | 22 de 45 | 22 de 45 | 23 de 45 |
+
+- **Muitos trechos foram cortados cedo demais.** Em 22 de 45 perguntas, a maioria diz que o trecho não sustenta
+  a resposta inteira. Quase todo o texto que falta está no mesmo artigo ou ao lado. O Fable notou muitos
+  desses cortes, mas os aceitou. Os trechos foram escritos para localizar a passagem, então "evidência
+  chegou ao LLM", abaixo, quer dizer que o lugar certo foi encontrado, não que todos os detalhes da resposta
+  estavam no contexto.
+- **Duas respostas esperadas estão erradas, segundo a maioria.** A q17 trata obras artísticas como exceção ao
+  aviso de deepfake, mas o AI Act só torna o aviso mais leve para elas. A justificativa da q55 está errada
+  (explicada abaixo).
+- **Só o Sonnet reprovou outras duas.** A q14 omite que, para pequenas e médias empresas, vale o valor mais
+  baixo, e a q40 omite condições do artigo 86 do AI Act.
+
+O gabarito e os resultados foram mantidos, porque o teste já tinha sido executado. Os três revisores são da mesma
+empresa e podem ter os mesmos pontos cegos, então isso não substitui a revisão de alguém da área.
+`rag review-sheet --refresh` preserva as colunas da revisão.
 
 Fontes, versões e licenças: [`docs/SOURCES.md`](docs/SOURCES.md) (em inglês).
 

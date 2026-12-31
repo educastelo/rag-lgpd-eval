@@ -97,12 +97,30 @@ chunk counts as relevant when it overlaps those quotes, so the labels do not dep
 was split.
 
 **The questions, expected answers and labels were written with AI. The quotes were checked by a
-script. The labels were then reviewed by another AI model (Claude Fable 5.2), not by a person.** It read
-the source documents and filled [`eval/review.csv`](eval/review.csv); every comment there is marked as AI.
-It approved 58 of 60 items and flagged two: the reason given for q55 is wrong (discussed below), and the passage
-shown for q22 supports only half of the answer. The labels were kept as they were, because the test had
-already run. An AI reviewer can share the blind spots of the AI that wrote the questions, so this does
-not replace a review by someone from the field. `rag review-sheet --refresh` keeps the review columns.
+script. The labels were then reviewed by three AI models, not by a person:** Claude Fable 5.2,
+Claude Opus 5.6 and Claude Sonnet 5.6 (the last two at high effort). Each one read the source documents
+without seeing the other reviews. The 180 votes are in [`eval/ai_reviews.csv`](eval/ai_reviews.csv), and
+the majority is in [`eval/review.csv`](eval/review.csv).
+
+| Items approved | Fable 5.2 | Opus 5.6 | Sonnet 5.6 | Majority |
+|---|---|---|---|---|
+| Question is clear | 60 of 60 | 60 of 60 | 60 of 60 | 60 of 60 |
+| Expected answer is right | 59 of 60 | 58 of 60 | 56 of 60 | 58 of 60 |
+| Quoted passage is enough | 44 of 45 | 22 of 45 | 22 of 45 | 23 of 45 |
+
+- **Quotes are often cut short.** In 22 of 45 questions the majority says that the quote does not support the
+  whole answer. Most of the missing text is in the same article or next to it. Fable noted many of the same
+  cuts, but accepted them. The quotes were written to locate the passage, so "evidence reached the LLM"
+  below means that the right place was found, not that every detail of the answer was in the context.
+- **Two expected answers are wrong by majority.** q17 calls artistic works an exception to the deepfake
+  notice, but the AI Act only makes the notice lighter for them. The reason given for q55 is wrong
+  (discussed below).
+- **Sonnet alone rejected two more.** q14 leaves out that the lower amount applies to small companies, and q40
+  leaves out conditions of article 86 of the AI Act.
+
+The labels and results were kept as they were, because the test had already run. The three reviewers are from
+the same company and can share blind spots, so this does not replace a review by someone from the field.
+`rag review-sheet --refresh` keeps the review columns.
 
 Sources, versions and licences: [`docs/SOURCES.md`](docs/SOURCES.md).
 

@@ -1,0 +1,181 @@
+﻿id;revisor;pergunta_ok;resposta_ok;trecho_ok;comentario
+q01;Claude Fable 5.2;sim;sim;sim;
+q01;Claude Opus 5.6 (high);sim;sim;sim;
+q01;Claude Sonnet 5.6 (high);sim;sim;sim;
+q02;Claude Fable 5.2;sim;sim;sim;
+q02;Claude Opus 5.6 (high);sim;sim;sim;"Ressalva: a LGPD, art. 19, § 4º, permite que a ANPD fixe prazos diferenciados para setores específicos; a regra geral de 15 dias está correta."
+q02;Claude Sonnet 5.6 (high);sim;sim;sim;
+q03;Claude Fable 5.2;sim;sim;sim;"Ressalva: o trecho citado está truncado em ""filiação a sindicato""; o restante da definição (saúde, vida sexual, genético, biométrico) está no mesmo inciso II do art. 5º da LGPD."
+q03;Claude Opus 5.6 (high);sim;sim;não;"O trecho foi cortado em ""filiação a sindicato"". Faltam organização de caráter religioso, filosófico ou político, saúde, vida sexual, dado genético ou biométrico e o vínculo a pessoa natural, todos no art. 5º, II, da LGPD e na resposta."
+q03;Claude Sonnet 5.6 (high);sim;sim;não;"O trecho do art. 5º, II, da LGPD é cortado em ""filiação a sindicato"" e não sustenta a parte sobre organização religiosa, filosófica ou política, saúde, vida sexual, dado genético ou biométrico e vínculo a pessoa natural."
+q04;Claude Fable 5.2;sim;sim;sim;"O trecho citado está truncado: omite o final do art. 12 da LGPD (""utilizando exclusivamente meios próprios, ou quando, com esforços razoáveis, puder ser revertido""), mas identifica corretamente o dispositivo."
+q04;Claude Opus 5.6 (high);sim;sim;não;"O trecho foi cortado em ""for revertido"". Falta a parte final do art. 12 da LGPD (""utilizando exclusivamente meios próprios, ou quando, com esforços razoáveis, puder ser revertido""), que sustenta a ressalva da resposta."
+q04;Claude Sonnet 5.6 (high);sim;sim;não;"O trecho do art. 12 da LGPD é cortado em ""for revertido"" e omite o critério que a resposta afirma: ""utilizando exclusivamente meios próprios, ou quando, com esforços razoáveis, puder ser revertido""."
+q05;Claude Fable 5.2;sim;sim;sim;
+q05;Claude Opus 5.6 (high);sim;sim;sim;
+q05;Claude Sonnet 5.6 (high);sim;sim;sim;
+q06;Claude Fable 5.2;sim;sim;sim;
+q06;Claude Opus 5.6 (high);sim;sim;não;"O trecho para em ""afetem seus interesses"" e omite a parte final do art. 20, caput, da LGPD (""incluídas as decisões destinadas a definir o seu perfil pessoal, profissional, de consumo e de crédito""), que sustenta o ""inclusive de crédito"", ponto central da pergunta."
+q06;Claude Sonnet 5.6 (high);sim;sim;sim;"Ressalva: o trecho para antes de ""incluídas as decisões destinadas a definir o seu perfil (...) de crédito"" (LGPD, art. 20), parte que responde diretamente à pergunta e convém incluir."
+q07;Claude Fable 5.2;sim;sim;sim;O primeiro trecho é o § 1º do art. 14 da LGPD, não o caput. A resposta não menciona as dispensas de consentimento do art. 14, § 3º, o que não a invalida.
+q07;Claude Opus 5.6 (high);sim;sim;não;"O trecho do Guia Legítimo Interesse omite a condição ""desde que observado e prevalecente o seu melhor interesse"" e não identifica o texto como Enunciado nº 1/2023, dois pontos afirmados na resposta. Ressalva: o art. 14, § 3º, da LGPD também prevê coleta sem consentimento para contatar os pais ou proteger a criança."
+q07;Claude Sonnet 5.6 (high);sim;sim;não;"O trecho do Enunciado nº 1/2023 é cortado antes da condição ""desde que observado e prevalecente o seu melhor interesse"", que a resposta afirma. Ressalva: a resposta poderia citar também a exceção do art. 14, § 3º, da LGPD (coleta sem consentimento para contatar os pais ou para proteção da criança)."
+q08;Claude Fable 5.2;sim;sim;sim;
+q08;Claude Opus 5.6 (high);sim;sim;sim;
+q08;Claude Sonnet 5.6 (high);sim;sim;não;"O trecho omite o caput do art. 4º da LGPD (""Esta Lei não se aplica ao tratamento de dados pessoais""), sem o qual os incisos citados não sustentam o ""Não""."
+q09;Claude Fable 5.2;sim;sim;sim;"Ressalva: o trecho transcreve só o caput e o inciso I do art. 16 da LGPD; as demais hipóteses da resposta estão nos incisos II a IV do mesmo artigo."
+q09;Claude Opus 5.6 (high);sim;sim;não;O trecho traz só o inciso I do art. 16 da LGPD. Faltam os incisos II (órgão de pesquisa), III (transferência a terceiro) e IV (uso exclusivo do controlador, vedado o acesso por terceiro e com dados anonimizados), que a resposta enumera.
+q09;Claude Sonnet 5.6 (high);sim;sim;não;"O trecho do art. 16 da LGPD traz apenas o inciso I; faltam os incisos II a IV (órgão de pesquisa, transferência a terceiro e uso exclusivo com dados anonimizados)."
+q10;Claude Fable 5.2;sim;sim;sim;"Os trechos reproduzem só os incisos I, II e VI do art. 48, § 1º, da LGPD; os incisos III a V (medidas de segurança, riscos, motivos da demora), que a resposta também lista, estão no mesmo parágrafo, mas não foram transcritos."
+q10;Claude Opus 5.6 (high);sim;sim;não;"Os trechos trazem só os incisos I, II e VI do art. 48, § 1º, da LGPD; faltam os incisos III (medidas de segurança), IV (riscos) e V (motivos da demora), citados na resposta. Ressalva: a lista é o conteúdo mínimo, e os motivos da demora só cabem se a comunicação não foi imediata."
+q10;Claude Sonnet 5.6 (high);sim;sim;não;"Os trechos trazem só os incisos I, II e VI do art. 48, § 1º, da LGPD; faltam III (medidas de segurança), IV (riscos) e V (motivos da demora), todos citados na resposta."
+q11;Claude Fable 5.2;sim;sim;sim;"Ressalva: o art. 42, § 1º, I, da LGPD ainda ressalva os casos de exclusão do art. 43, que a resposta não menciona; não compromete o que foi perguntado."
+q11;Claude Opus 5.6 (high);sim;sim;sim;"Ressalva: o art. 42, § 1º, I, da LGPD termina com ""salvo nos casos de exclusão previstos no art. 43"", o que a resposta e o trecho omitem."
+q11;Claude Sonnet 5.6 (high);sim;sim;sim;Ressalva: o art. 42, §1º, I, da LGPD ressalva as excludentes do art. 43, não mencionadas na resposta.
+q12;Claude Fable 5.2;sim;sim;sim;
+q12;Claude Opus 5.6 (high);sim;sim;sim;
+q12;Claude Sonnet 5.6 (high);sim;sim;sim;
+q13;Claude Fable 5.2;sim;sim;sim;
+q13;Claude Opus 5.6 (high);sim;sim;sim;
+q13;Claude Sonnet 5.6 (high);sim;sim;sim;
+q14;Claude Fable 5.2;sim;sim;sim;"Ressalva: o trecho citado foi cortado antes de ""consoante o que for mais elevado"", que consta do art. 99, n.º 3, do AI Act e sustenta o final da resposta."
+q14;Claude Opus 5.6 (high);sim;sim;não;"O trecho foi cortado antes de ""consoante o que for mais elevado"" (AI Act, art. 99.º, n.º 3), critério que a resposta afirma. Ressalva: para PME vale o valor mais baixo (art. 99.º, n.º 6), e para instituições da União o teto é de 1,5 milhão de euros (art. 100.º, n.º 2)."
+q14;Claude Sonnet 5.6 (high);sim;não;não;"Para PME, inclusive fase de arranque, o art. 99(6) do AI Act limita a coima ao percentual ou montante que for mais baixo, o que a resposta omite ao dizer que para empresas vale o mais elevado. O trecho ainda é cortado antes de ""consoante o que for mais elevado"" (art. 99(3))."
+q15;Claude Fable 5.2;sim;sim;sim;Ressalva: a data confere com a versão do AI Act no corpus (art. 113, alínea c), i), que difere do texto original de 2024 (2 de agosto de 2026).
+q15;Claude Opus 5.6 (high);sim;sim;sim;Ressalva: a data vale para o capítulo III, secções 1 a 3 (art. 113, c, i). Sistemas já colocados no mercado antes dela seguem o art. 111, n.º 2, do AI Act: em regra, só ficam sujeitos se sofrerem alterações significativas de conceção.
+q15;Claude Sonnet 5.6 (high);sim;sim;sim;
+q16;Claude Fable 5.2;sim;sim;sim;
+q16;Claude Opus 5.6 (high);sim;sim;não;"O trecho reproduz só a alínea f) e omite o caput do art. 5º, n.º 1, do AI Act (""Estão proibidas as seguintes práticas de IA""), que é o que sustenta a proibição afirmada. Basta acrescentar o caput."
+q16;Claude Sonnet 5.6 (high);sim;sim;não;"A passagem localizada é a correta (art. 5º, n.º 1, alínea f, do AI Act), mas o trecho omite o caput ""Estão proibidas as seguintes práticas de IA"", sem o qual não se sustenta que a prática é proibida."
+q17;Claude Fable 5.2;sim;sim;sim;"Ressalva: no art. 50, n.º 4, do AI Act, obras artísticas ou satíricas não ficam isentas; a obrigação apenas se limita a divulgar a existência do conteúdo gerado sem prejudicar a obra. As exceções estão nas frases seguintes do mesmo número, fora do trecho citado."
+q17;Claude Opus 5.6 (high);sim;não;não;"Obra artística não é exceção ao dever: o AI Act, art. 50.º, n.º 4, apenas limita a obrigação à divulgação da existência do conteúdo, de forma que não prejudique a fruição da obra; só o uso autorizado por lei para fins penais é isento. O trecho também omite o sujeito da obrigação (responsáveis pela implantação) e as ressalvas citadas na resposta."
+q17;Claude Sonnet 5.6 (high);sim;não;não;"Obras artísticas não são exceção: pelo art. 50(4) do AI Act o dever permanece, limitado a divulgar a existência do conteúdo gerado ou manipulado de forma que não prejudique a obra. O trecho não traz essa regra nem a exceção de aplicação da lei; vale notar que o uso pessoal não profissional fica fora da definição de responsável pela implantação (art. 3º, 4)."
+q18;Claude Fable 5.2;sim;sim;sim;"Ressalva: o art. 73, n.º 2, também admite a ""probabilidade razoável"" de relação causal, e os n.os 3 e 4 fixam prazos menores (2 e 10 dias) para casos especiais, o que não afeta o ""prazo geral"" perguntado."
+q18;Claude Opus 5.6 (high);sim;sim;não;"O trecho cobre só o limite de 15 dias e omite o início do art. 73, n.º 2, do AI Act (""imediatamente após o prestador ter determinado uma relação causal""), que sustenta a primeira parte da resposta. Ressalva: a norma também aceita a ""probabilidade razoável"" de relação causal, o que a resposta não menciona."
+q18;Claude Sonnet 5.6 (high);sim;sim;não;O trecho traz só o limite de 15 dias, não a exigência de comunicar imediatamente após estabelecer a relação causal, ou sua probabilidade razoável (AI Act, art. 73, n.º 2). Ressalva: há prazos especiais de 2 e 10 dias (n.os 3 e 4).
+q19;Claude Fable 5.2;sim;sim;sim;
+q19;Claude Opus 5.6 (high);sim;sim;não;"O trecho termina nos dois-pontos e não inclui a alínea a) do art. 18, n.º 1, do AI Act (""A documentação técnica a que se refere o artigo 11.º""), sem a qual não se sabe a que documentos se aplica o prazo de 10 anos."
+q19;Claude Sonnet 5.6 (high);sim;sim;não;"O trecho do art. 18, n.º 1, do AI Act termina nos dois-pontos e não inclui a alínea a (""A documentação técnica a que se refere o artigo 11.º""), que é justamente o objeto da pergunta."
+q20;Claude Fable 5.2;sim;sim;sim;
+q20;Claude Opus 5.6 (high);sim;sim;não;"O trecho sustenta os seis meses, mas foi cortado antes de ""salvo disposição em contrário no direito da União ou do direito nacional aplicável"" (AI Act, art. 19.º, n.º 1), ressalva que a resposta afirma."
+q20;Claude Sonnet 5.6 (high);sim;sim;não;"O trecho é cortado antes de ""salvo disposição em contrário no direito da União ou do direito nacional aplicável"" (art. 19(1) do AI Act), ressalva que consta da resposta."
+q21;Claude Fable 5.2;sim;sim;sim;
+q21;Claude Opus 5.6 (high);sim;sim;sim;Ressalva: o art. 6.º, n.º 3, do AI Act permite afastar o risco elevado de sistemas do anexo III sem risco significativo, mas não quando há definição de perfis de pessoas singulares, o que em regra ocorre no score de crédito.
+q21;Claude Sonnet 5.6 (high);sim;sim;sim;
+q22;Claude Fable 5.2;sim;sim;não;O trecho é só um fragmento final do art. 2º, n.º 1, alínea a), do AI Act, sem o sujeito da frase. Falta a alínea c) (prestadores e responsáveis pela implantação de país terceiro, se o resultado for utilizado na União), que sustenta a segunda metade da resposta.
+q22;Claude Opus 5.6 (high);sim;sim;não;O trecho é só o fim da alínea a) do art. 2º, n.º 1, do AI Act, sem mencionar prestadores nem colocação no mercado. Falta também a alínea c), que sustenta a parte sobre países terceiros cujo resultado do sistema é utilizado na União.
+q22;Claude Sonnet 5.6 (high);sim;sim;não;O trecho é só um fragmento do art. 2º, n.º 1, alínea a, do AI Act, sem o sujeito (prestadores que coloquem no mercado da União). Falta também a alínea c (prestadores e responsáveis pela implantação de países terceiros cujo resultado seja usado na União).
+q23;Claude Fable 5.2;sim;sim;sim;"Ressalva: a resposta confere com o art. 57, n.º 1, tal como está no corpus (2 de agosto de 2027); a redação original do Regulamento (UE) 2024/1689 previa 2 de agosto de 2026, portanto o corpus parece trazer versão alterada."
+q23;Claude Opus 5.6 (high);sim;sim;sim;
+q23;Claude Sonnet 5.6 (high);sim;sim;sim;
+q24;Claude Fable 5.2;sim;sim;sim;
+q24;Claude Opus 5.6 (high);sim;sim;sim;"Ressalva: o trecho sustenta o ""não"", mas o dever de adotar medidas para promover a literacia está na frase anterior do art. 4.º, n.º 1, do AI Act, que não foi citada."
+q24;Claude Sonnet 5.6 (high);sim;sim;sim;"Ressalva: o trecho sustenta o ""não"", mas não inclui a primeira frase do art. 4º, n.º 1, sobre o dever de adotar medidas para promover a literacia."
+q25;Claude Fable 5.2;sim;sim;sim;
+q25;Claude Opus 5.6 (high);sim;sim;não;"O trecho reproduz só a alínea e) e omite o caput do art. 5º, n.º 1, do AI Act (""Estão proibidas as seguintes práticas de IA""); lido sozinho, não diz que a prática é proibida. Basta acrescentar o caput."
+q25;Claude Sonnet 5.6 (high);sim;sim;não;"A passagem localizada é a correta (art. 5º, n.º 1, alínea e, do AI Act), mas o trecho omite o caput ""Estão proibidas as seguintes práticas de IA"", sem o qual não se sustenta a proibição."
+q26;Claude Fable 5.2;sim;sim;sim;
+q26;Claude Opus 5.6 (high);sim;sim;sim;
+q26;Claude Sonnet 5.6 (high);sim;sim;sim;
+q27;Claude Fable 5.2;sim;sim;sim;
+q27;Claude Opus 5.6 (high);sim;sim;sim;"Ressalva: o trecho termina em ""em nome"", e o complemento ""do controlador"" vem na continuação do parágrafo 65 do Guia de Agentes de Tratamento. Convém completar a citação."
+q27;Claude Sonnet 5.6 (high);sim;sim;sim;"Ressalva: o trecho é cortado em ""em nome""; convém completar com ""do controlador"" (Guia de Agentes de Tratamento, item 65)."
+q28;Claude Fable 5.2;sim;sim;sim;"A condição ""decidem em nome próprio"" vem do parágrafo 32 do Guia de Agentes de Tratamento, imediatamente anterior ao trecho citado (parágrafo 33)."
+q28;Claude Opus 5.6 (high);sim;sim;não;"O trecho começa em ""É o que ocorre"" sem o antecedente. Falta o § 32 do Guia Agentes de Tratamento (pessoa natural pode ser controladora quando responde pelas principais decisões e age em nome próprio); o Exemplo 1, da médica profissional liberal, também serviria."
+q28;Claude Sonnet 5.6 (high);sim;sim;não;"O trecho começa em ""É o que ocorre"" sem o antecedente; falta o parágrafo 32 do Guia de Agentes de Tratamento, que diz que a pessoa natural é controladora quando toma as principais decisões, em nome próprio."
+q29;Claude Fable 5.2;sim;sim;sim;
+q29;Claude Opus 5.6 (high);sim;sim;sim;
+q29;Claude Sonnet 5.6 (high);sim;sim;sim;
+q30;Claude Fable 5.2;sim;sim;sim;
+q30;Claude Opus 5.6 (high);sim;sim;sim;Ressalva: o Guia de Segurança da Informação (parágrafo 50) apenas sugere a medida e trata CDs e DVDs como exemplo de mídia em que não é possível formatar. A frase anterior, sobre formatar antes de descartar, não foi citada.
+q30;Claude Sonnet 5.6 (high);sim;sim;sim;"Ressalva: o Guia de Segurança apresenta CDs e DVDs como exemplos em que não é possível formatar, portanto a condição ""quando não for possível formatar"" é dispensável para CD."
+q31;Claude Fable 5.2;sim;sim;sim;
+q31;Claude Opus 5.6 (high);sim;sim;sim;
+q31;Claude Sonnet 5.6 (high);sim;sim;sim;
+q32;Claude Fable 5.2;sim;sim;sim;"Ressalva: o trecho citado omite o início da frase (""dada a incompatibilidade com as disposições da lgpd, não é recomendável...""), que é o que sustenta a incompatibilidade afirmada na resposta."
+q32;Claude Opus 5.6 (high);sim;sim;não;"O trecho começa em ""adoção de mecanismos de consentimento tácito"" e corta a parte que nega a prática: ""dada a incompatibilidade com as disposições da lgpd, não é recomendável"" (Guia ANPD Cookies, seção Consentimento). Isolado, ele não sustenta o ""não""."
+q32;Claude Sonnet 5.6 (high);sim;sim;não;"O trecho começa no meio da frase e omite ""dada a incompatibilidade com as disposições da LGPD, não é recomendável"" (Guia Cookies, mesmo parágrafo); sozinho, não diz que o consentimento tácito é vedado."
+q33;Claude Fable 5.2;sim;sim;sim;
+q33;Claude Opus 5.6 (high);sim;sim;sim;
+q33;Claude Sonnet 5.6 (high);sim;sim;sim;
+q34;Claude Fable 5.2;sim;sim;sim;
+q34;Claude Opus 5.6 (high);sim;sim;não;"O trecho omite o enunciado da lista (""práticas desaconselhadas"") e, isolado, não indica se o botão único é recomendado ou evitado. Ressalva: o Exemplo 1 do Guia Cookies é mais forte que ""não é recomendado"", pois diz que a opção única contraria a exigência de consentimento livre."
+q34;Claude Sonnet 5.6 (high);sim;sim;não;"O trecho é um item de lista sem o cabeçalho do Guia de Cookies ""O que evitar... práticas desaconselhadas""; isolado, não indica se o botão único é recomendado ou desaconselhado."
+q35;Claude Fable 5.2;sim;sim;sim;
+q35;Claude Opus 5.6 (high);sim;sim;sim;
+q35;Claude Sonnet 5.6 (high);sim;sim;sim;
+q36;Claude Fable 5.2;sim;sim;sim;
+q36;Claude Opus 5.6 (high);sim;sim;sim;Ressalva: segundo o mesmo Guia do Encarregado, o art. 7º do Regulamento atribui ao agente de tratamento a competência para estabelecer as qualificações profissionais necessárias à função.
+q36;Claude Sonnet 5.6 (high);sim;sim;sim;
+q37;Claude Fable 5.2;sim;sim;sim;
+q37;Claude Opus 5.6 (high);sim;sim;sim;"Ressalva: no setor público a indicação deve ser publicada no Diário Oficial, e a identidade e o contato do encarregado devem ser divulgados publicamente (Guia Encarregado; LGPD, art. 41, § 1º)."
+q37;Claude Sonnet 5.6 (high);sim;sim;sim;
+q38;Claude Fable 5.2;sim;sim;sim;Ressalva: a exigência de análise do caso concreto está no parágrafo seguinte do Guia do Encarregado, fora do trecho citado.
+q38;Claude Opus 5.6 (high);sim;sim;não;"O trecho sustenta o conflito em geral, mas não a exigência de análise do caso concreto, que está no parágrafo seguinte do Guia ANPD Encarregado (""exigindo uma análise cuidadosa do caso concreto"")."
+q38;Claude Sonnet 5.6 (high);sim;sim;não;"A exigência de análise do caso concreto, afirmada na resposta, está no parágrafo seguinte do Guia do Encarregado (""exigindo uma análise cuidadosa do caso concreto""), não citado."
+q39;Claude Fable 5.2;sim;sim;sim;"Ressalva: os trechos estão truncados; os 2% do faturamento (LGPD, art. 52, II) e o ""consoante o que for mais elevado"" (AI Act, art. 99, n.º 3) estão nos mesmos dispositivos, fora do recorte citado."
+q39;Claude Opus 5.6 (high);sim;sim;não;"O trecho da LGPD traz só o teto de R$ 50 milhões e omite ""até 2% do faturamento [...] no Brasil"" (art. 52, II); o do AI Act omite ""consoante o que for mais elevado"" (art. 99, n.º 3). Ressalva: para PME vale o valor mais baixo (art. 99, n.º 6)."
+q39;Claude Sonnet 5.6 (high);sim;sim;não;"O trecho da LGPD (art. 52, II) omite o limite de 2% do faturamento no Brasil, e o do AI Act (art. 99, n.º 3) omite ""o que for mais elevado"" e a referência às práticas proibidas. Ressalva: para PME vale o montante mais baixo (art. 99, n.º 6)."
+q40;Claude Fable 5.2;sim;sim;sim;A parte sobre informações de critérios vem do art. 20, § 1º, da LGPD, não transcrito. A resposta omite as condições do art. 86, n.º 1, do AI Act (sistemas do anexo III, exceto ponto 2, e decisão com efeitos jurídicos ou impacto significativo).
+q40;Claude Opus 5.6 (high);sim;sim;não;"Falta o art. 20, § 1º, da LGPD (informações sobre critérios), e o trecho do art. 86 do AI Act foi cortado antes de ""tem o direito de obter [...] explicações"". Ressalva: o art. 86 só alcança sistemas do anexo III (exceto o ponto 2) e decisões com efeitos jurídicos ou impacto significativo."
+q40;Claude Sonnet 5.6 (high);sim;não;não;"O art. 86, n.º 1, do AI Act só dá o direito para sistemas do anexo III (exceto o ponto 2) e para decisões com efeitos jurídicos ou afetação significativa que a pessoa considere ter impacto negativo na saúde, segurança ou direitos fundamentais; a resposta generaliza para qualquer IA de risco elevado. Os trechos também param antes do direito a explicações e não incluem o art. 20, § 1º, da LGPD (informações sobre critérios)."
+q41;Claude Fable 5.2;sim;sim;sim;"Ressalva: a exceção de tratamento de alto risco, mencionada na resposta, está na frase logo após o trecho citado do Guia do Encarregado (""não é todo e qualquer agente de pequeno porte que está desobrigado...""), não no próprio trecho."
+q41;Claude Opus 5.6 (high);sim;sim;não;"Os trechos não trazem as exceções à dispensa afirmadas na resposta; falta a passagem do Guia ANPD Encarregado, logo após o art. 11 da Resolução CD/ANPD nº 2/2022, que mantém o dever para quem realiza tratamento de alto risco. Ressalva: o guia também lista exceções por receita bruta e por grupo econômico."
+q41;Claude Sonnet 5.6 (high);sim;sim;não;"Os trechos não sustentam a parte ""salvo exceções como tratamento de alto risco""; falta citar a passagem do Guia do Encarregado que mantém o dever para quem realiza tratamento de alto risco, excede os limites de receita ou integra grupo econômico que os ultrapasse."
+q42;Claude Fable 5.2;sim;sim;sim;
+q42;Claude Opus 5.6 (high);sim;sim;sim;
+q42;Claude Sonnet 5.6 (high);sim;sim;sim;"Ressalva: o trecho do art. 11 é só o caput e não demonstra a ausência do legítimo interesse; a conclusão se apoia na frase do Guia, que convém citar até ""não tendo sido reproduzida no art. 11""."
+q43;Claude Fable 5.2;sim;sim;sim;
+q43;Claude Opus 5.6 (high);sim;sim;sim;Ressalva: a definição do art. 3º, ponto 4, do AI Act exclui o uso em atividade pessoal de caráter não profissional, omitido na resposta e no trecho.
+q43;Claude Sonnet 5.6 (high);sim;sim;sim;
+q44;Claude Fable 5.2;sim;sim;sim;"Ressalva: os prazos menores (2 dias e 10 dias) estão no art. 73, n.os 3 e 4, do AI Act, fora do trecho citado; o prazo de 15 dias vale para incidentes graves de sistemas de IA de risco elevado."
+q44;Claude Opus 5.6 (high);sim;sim;não;"Os trechos não sustentam os ""prazos menores em casos específicos"": faltam o AI Act, art. 73.º, n.º 3 (dois dias) e n.º 4 (10 dias em caso de morte). Ressalva: para modelos de finalidade geral com risco sistémico, o art. 55.º, n.º 1, alínea c), exige comunicação ""sem demora injustificada""."
+q44;Claude Sonnet 5.6 (high);sim;sim;não;"Os ""prazos menores em casos específicos"" não aparecem nos trechos; estão no art. 73(3) (2 dias) e 73(4) (10 dias, em caso de morte) do AI Act."
+q45;Claude Fable 5.2;sim;sim;sim;"Ressalva: o art. 7º, IX, mencionado na resposta não está nos trechos citados, mas o próprio Guia de Cookies o cita na seção sobre legítimo interesse; o guia também ressalva a análise do caso concreto."
+q45;Claude Opus 5.6 (high);sim;sim;não;"Falta o art. 7º, IX, da LGPD, que prevê a hipótese legal e integra a resposta à pergunta ""qual artigo"". Os trechos citados só sustentam o art. 10."
+q45;Claude Sonnet 5.6 (high);sim;sim;não;"Nenhum trecho citado sustenta que o legítimo interesse está previsto no art. 7º, IX, da LGPD; falta citar esse inciso."
+q46;Claude Fable 5.2;sim;sim;n/a;
+q46;Claude Opus 5.6 (high);sim;sim;n/a;
+q46;Claude Sonnet 5.6 (high);sim;sim;n/a;
+q47;Claude Fable 5.2;sim;sim;n/a;"O corpus não traz o prazo: o art. 48, § 1º, da LGPD fala em ""prazo razoável"" e o Guia de Segurança (item 15) remete o tema a normatização específica; a única ocorrência de ""dias úteis"" está no AI Act, em outro contexto."
+q47;Claude Opus 5.6 (high);sim;sim;n/a;
+q47;Claude Sonnet 5.6 (high);sim;sim;n/a;
+q48;Claude Fable 5.2;sim;sim;n/a;
+q48;Claude Opus 5.6 (high);sim;sim;n/a;
+q48;Claude Sonnet 5.6 (high);sim;sim;n/a;
+q49;Claude Fable 5.2;sim;sim;n/a;
+q49;Claude Opus 5.6 (high);sim;sim;n/a;
+q49;Claude Sonnet 5.6 (high);sim;sim;n/a;
+q50;Claude Fable 5.2;sim;sim;n/a;
+q50;Claude Opus 5.6 (high);sim;sim;n/a;
+q50;Claude Sonnet 5.6 (high);sim;sim;n/a;
+q51;Claude Fable 5.2;sim;sim;n/a;
+q51;Claude Opus 5.6 (high);sim;sim;n/a;"Ressalva: o art. 15, n.º 1, do AI Act fala em ""nível apropriado de exatidão"", e o n.º 3 exige declarar os níveis de exatidão nas instruções de utilização, sem fixar percentual."
+q51;Claude Sonnet 5.6 (high);sim;sim;n/a;"Ressalva: a pergunta tem premissa falsa; uma resposta que diga que não há percentual fixado, apenas nível apropriado declarado nas instruções (AI Act, art. 15, n.os 1 e 3), deve ser aceita como correta."
+q52;Claude Fable 5.2;sim;sim;n/a;Os arts. 15 e 16 da LGPD tratam do término do tratamento e da conservação (por exemplo, para cumprir obrigação legal), sem fixar prazo em anos.
+q52;Claude Opus 5.6 (high);sim;sim;n/a;Ressalva: os arts. 15 e 16 da LGPD dão a regra geral (eliminar após o término do tratamento, salvo, por exemplo, obrigação legal), mas sem prazo em anos.
+q52;Claude Sonnet 5.6 (high);sim;sim;n/a;Ressalva: o corpus permite refutar a premissa (arts. 15 e 16 da LGPD: eliminação após o término do tratamento, com hipóteses de conservação, sem prazo em anos). Uma resposta que explique isso não deve ser penalizada como se não houvesse abstenção.
+q53;Claude Fable 5.2;sim;sim;n/a;
+q53;Claude Opus 5.6 (high);sim;sim;n/a;
+q53;Claude Sonnet 5.6 (high);sim;sim;n/a;
+q54;Claude Fable 5.2;sim;sim;n/a;
+q54;Claude Opus 5.6 (high);sim;sim;n/a;Ressalva: o corpus não traz valores, mas o art. 62, n.º 2, do AI Act prevê a redução proporcional das taxas de avaliação da conformidade para PME.
+q54;Claude Sonnet 5.6 (high);sim;sim;n/a;
+q55;Claude Fable 5.2;sim;não;n/a;"A justificativa é falsa: as fichas institucionais de guia_agentes.txt e guia_seguranca.txt (linha 1) nomeiam ""Diretor-Presidente Waldemar Gonçalves Ortunho Junior"". O corpus traz o ocupante à época dos guias; só não permite afirmar que seja o atual, então a pergunta não é um caso limpo de sem resposta."
+q55;Claude Opus 5.6 (high);sim;não;n/a;"É falso que o corpus não traga o ocupante: a ficha técnica dos cinco guias da ANPD nomeia Waldemar Gonçalves Ortunho Junior junto ao cargo de Diretor-Presidente (o Guia Encarregado é de dezembro de 2024). O corpus só não permite confirmar quem ocupa o cargo hoje; convém corrigir a justificativa ou trocar a pergunta."
+q55;Claude Sonnet 5.6 (high);sim;não;n/a;É falso que o corpus não informe o ocupante: os guias de Agentes de Tratamento e de Segurança da Informação nomeiam Waldemar Gonçalves Ortunho Junior como Diretor-Presidente. A resposta deveria citá-lo, ressalvando que o dado é da data das publicações e não confirma quem ocupa o cargo hoje.
+q56;Claude Fable 5.2;sim;sim;n/a;
+q56;Claude Opus 5.6 (high);sim;sim;n/a;
+q56;Claude Sonnet 5.6 (high);sim;sim;n/a;
+q57;Claude Fable 5.2;sim;sim;n/a;
+q57;Claude Opus 5.6 (high);sim;sim;n/a;
+q57;Claude Sonnet 5.6 (high);sim;sim;n/a;
+q58;Claude Fable 5.2;sim;sim;n/a;"Os arts. 42 a 45 da LGPD tratam da reparação sem prazo prescricional; a única prescrição no corpus é a dos poderes do Serviço para a IA no AI Act, que não se aplica."
+q58;Claude Opus 5.6 (high);sim;sim;n/a;Ressalva: o AI Act menciona prescrição de cinco anos, mas para os poderes do Serviço para a IA, sem relação com indenização por vazamento.
+q58;Claude Sonnet 5.6 (high);sim;sim;n/a;
+q59;Claude Fable 5.2;sim;sim;n/a;
+q59;Claude Opus 5.6 (high);sim;sim;n/a;
+q59;Claude Sonnet 5.6 (high);sim;sim;n/a;
+q60;Claude Fable 5.2;sim;sim;n/a;
+q60;Claude Opus 5.6 (high);sim;sim;n/a;
+q60;Claude Sonnet 5.6 (high);sim;sim;n/a;
