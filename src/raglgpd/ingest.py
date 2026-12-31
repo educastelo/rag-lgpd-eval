@@ -13,12 +13,13 @@ import re
 import warnings
 from collections import Counter
 from collections.abc import Iterable
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
+from pathlib import Path
 
 import yaml
 from bs4 import BeautifulSoup, Tag, XMLParsedAsHTMLWarning
 
-from raglgpd.config import CORPUS_FILE, LOCKFILE, MANIFEST, RAW_DIR
+from raglgpd.config import CORPUS_FILE, CORPUS_FILES, LOCKFILE, MANIFEST, RAW_DIR
 
 # The EUR-Lex file is XHTML; the HTML parser reads it well and keeps one code path.
 warnings.filterwarnings("ignore", category=XMLParsedAsHTMLWarning)
@@ -217,9 +218,32 @@ def parse_pdf(path: str, doc: Document) -> None:
         doc.add_unit(f"p. {number}", "", _join_lines(kept))
 
 
+def without_pages(doc: Document, pages: Iterable[int]) -> Document:
+    """Return the document without some of its page units.
+
+    The text itself is kept. Structural chunks are made from units, so a page without a unit can
+    be neither retrieved nor cited, while every offset, and with it every label, stays valid.
+    """
+    dropped = {f"p. {page}" for page in pages}
+    unknown = dropped - {u.label for u in doc.units}
+    if unknown:
+        raise ValueError(f"{doc.id}: pages to skip were not indexed: {sorted(unknown)}")
+    return replace(doc, units=[u for u in doc.units if u.label not in dropped])
+
+
+def _write(path: Path, documents: list[Document]) -> str:
+    """Write one corpus file and return its SHA-256."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        json.dumps([asdict(d) for d in documents], ensure_ascii=False), encoding="utf-8"
+    )
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
 def build(update_lock: bool = False) -> list[Document]:
-    """Parse all raw files and write `data/corpus.json`."""
+    """Parse all raw files and write the corpus of version 1 and the one of version 2."""
     documents: list[Document] = []
+    second: list[Document] = []
     for spec in yaml.safe_load(MANIFEST.read_text(encoding="utf-8"))["documents"]:
         doc = Document(spec["id"], spec["title"], spec["short"], spec["url"].split("/@@")[0])
         path = RAW_DIR / spec["file"]
@@ -230,22 +254,22 @@ def build(update_lock: bool = False) -> list[Document]:
         else:
             parse_pdf(str(path), doc)
         documents.append(doc)
+        second.append(without_pages(doc, spec.get("v2_skip_pages", [])))
         print(f"{doc.id}: {len(doc.units)} units, {len(doc.text.split())} words")
-    CORPUS_FILE.parent.mkdir(parents=True, exist_ok=True)
-    CORPUS_FILE.write_text(
-        json.dumps([asdict(d) for d in documents], ensure_ascii=False), encoding="utf-8"
-    )
+    digest = _write(CORPUS_FILE, documents)
+    digest_v2 = _write(CORPUS_FILES["v2"], second)
     if update_lock:
         lock = json.loads(LOCKFILE.read_text())
-        lock["corpus_json"] = {"sha256": hashlib.sha256(CORPUS_FILE.read_bytes()).hexdigest()}
+        lock["corpus_json"] = {"sha256": digest}
+        lock["corpus_v2_json"] = {"sha256": digest_v2}
         LOCKFILE.write_text(json.dumps(lock, indent=2, ensure_ascii=False) + "\n")
     return documents
 
 
-def load() -> dict[str, Document]:
-    """Read the parsed corpus."""
+def load(version: str = "v1") -> dict[str, Document]:
+    """Read a parsed corpus."""
     result = {}
-    for raw in json.loads(CORPUS_FILE.read_text(encoding="utf-8")):
+    for raw in json.loads(CORPUS_FILES[version].read_text(encoding="utf-8")):
         units = [Unit(**u) for u in raw.pop("units")]
         result[raw["id"]] = Document(**raw, units=units)
     return result

@@ -1,6 +1,9 @@
 # Sources of the corpus. Only this manifest and the download script are published:
 # the ANPD guides are CC BY-ND, and splitting them into chunks could be read as a
 # derivative work, so nobody but the publisher should be redistributing them.
+# v2_skip_pages: pages left out of the version 2 corpus because they hold no content: credits,
+#   version history, a list of references, an appendix title and back covers. Contents pages are
+#   already left out of both versions by the parser.
 documents:
   - id: lgpd
     title: "Lei nº 13.709/2018 (LGPD), texto compilado"
@@ -24,28 +27,33 @@ documents:
     short: "Guia ANPD Agentes de Tratamento"
     parser: anpd_pdf
     file: guia_agentes.pdf
+    v2_skip_pages: [3, 4, 25, 26]
     url: https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia_agentes_de_tratamento_e_encarregado___defeso_eleitoral.pdf/@@download/file
   - id: guia_seguranca
     title: "ANPD, Guia Orientativo sobre Segurança da Informação para Agentes de Tratamento de Pequeno Porte, v1.0 (out. 2021)"
     short: "Guia ANPD Segurança da Informação"
     parser: anpd_pdf
     file: guia_seguranca.pdf
+    v2_skip_pages: [3, 20, 21]
     url: https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia_seguranca_da_informacao_para_atpps___defeso_eleitoral.pdf/@@download/file
   - id: guia_cookies
     title: "ANPD, Guia Orientativo Cookies e Proteção de Dados Pessoais, v1.0 (out. 2022)"
     short: "Guia ANPD Cookies"
     parser: anpd_pdf
     file: guia_cookies.pdf
+    v2_skip_pages: [3, 40]
     url: https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-cookies-e-protecao-de-dados-pessoais.pdf/@@download/file
   - id: guia_legitimo_interesse
     title: "ANPD, Guia Orientativo Hipóteses Legais de Tratamento: Legítimo Interesse, v1.0 (fev. 2024)"
     short: "Guia ANPD Legítimo Interesse"
     parser: anpd_pdf
     file: guia_legitimo_interesse.pdf
+    v2_skip_pages: [3, 53]
     url: https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/copy_of_guia_legitimo_interesse.pdf/@@download/file
   - id: guia_encarregado
     title: "ANPD, Guia Orientativo Atuação do Encarregado pelo Tratamento de Dados Pessoais, v1.0 (dez. 2024)"
     short: "Guia ANPD Encarregado"
     parser: anpd_pdf
     file: guia_encarregado.pdf
+    v2_skip_pages: [3, 42]
     url: https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia_da_atuacao_do_encarregado_anpd.pdf/@@download/file

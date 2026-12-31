@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import hashlib
-from collections.abc import Sequence
+from collections.abc import Collection, Sequence
 from dataclasses import dataclass
 
 import numpy as np
@@ -93,25 +93,45 @@ class Retriever:
                 ],
             )
 
-    def _dense(self, vector: np.ndarray, limit: int) -> list[int]:
+    def _dense(
+        self, vector: np.ndarray, limit: int, docs: Collection[str] | None = None
+    ) -> list[int]:
         assert self.client is not None
-        hits = self.client.query_points(self.collection, query=vector.tolist(), limit=limit)
+        only = None
+        if docs is not None:
+            condition = models.FieldCondition(key="doc", match=models.MatchAny(any=sorted(docs)))
+            only = models.Filter(must=[condition])
+        hits = self.client.query_points(
+            self.collection, query=vector.tolist(), limit=limit, query_filter=only
+        )
         return [int(p.id) for p in hits.points]
 
-    def candidates(self, query: str, vector: np.ndarray | None = None) -> list[int]:
-        """First-stage ranking, before any reranking."""
+    def candidates(
+        self,
+        query: str,
+        vector: np.ndarray | None = None,
+        docs: Collection[str] | None = None,
+    ) -> list[int]:
+        """First-stage ranking, before any reranking, optionally limited to some documents."""
+        if docs is not None and self.bm25 is not None:
+            raise ValueError("search limited to some documents is only implemented for vectors")
         rankings = []
         if self.config.mode != "bm25":
             if vector is None:
                 vector = self.embedder.encode([query])[0]
-            rankings.append(self._dense(vector, CANDIDATES))
+            rankings.append(self._dense(vector, CANDIDATES, docs))
         if self.bm25 is not None:
             rankings.append(self.bm25.search(query, CANDIDATES))
         return rankings[0] if len(rankings) == 1 else rrf(rankings)[:CANDIDATES]
 
-    def search(self, query: str, vector: np.ndarray | None = None) -> list[Chunk]:
+    def search(
+        self,
+        query: str,
+        vector: np.ndarray | None = None,
+        docs: Collection[str] | None = None,
+    ) -> list[Chunk]:
         """Ranked chunks for a query."""
-        ids = self.candidates(query, vector)
+        ids = self.candidates(query, vector, docs)
         if self.config.rerank and self.reranker is not None and ids:
             scores = self.reranker.score(query, [self.texts[i] for i in ids])
             ids = [i for _, i in sorted(zip(scores, ids, strict=True), key=lambda p: -p[0])]
