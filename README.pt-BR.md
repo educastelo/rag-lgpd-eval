@@ -46,8 +46,11 @@ flowchart LR
 
 O LLM só consegue emitir JSON com afirmações, o número da fonte e um trecho copiado. Quem confere se o
 trecho existe na passagem citada é código, não um modelo. A página avisa quando o trecho não existe ou
-quando a afirmação tem pouco em comum com ele. Esse segundo aviso compara palavras: erra bastante, não
-entra em nenhuma métrica, e a falta de aviso não significa que a resposta foi verificada.
+quando a afirmação tem pouco em comum com ele. Esse segundo aviso compara palavras. Nas
+respostas salvas do teste, a página avisaria em 8 das 56 afirmações do sistema escolhido, algumas delas certas, e em 10
+das 53 do básico
+([arquivo](results/alerts_test.json)). Ele pega o erro 1 abaixo e não percebe os erros 2 e 3. Não entra em
+nenhuma métrica, e a falta de aviso não significa que a resposta foi verificada.
 
 O Qwen3-8B (Q4_K_M) foi escolhido por ser Apache-2.0, lidar com português e caber com folga no limite de
 8 GB de VRAM. Nenhum outro gerador foi comparado.
@@ -194,7 +197,8 @@ fatos alterados; aquela validação tinha falhas ([correções](docs/CORRECTIONS
 por vazamento de dados?* Os documentos não dizem. O sistema respondeu "cinco anos" citando o art. 75-C do
 AI Act, que limita os poderes do Serviço Europeu para a IA. A citação é literal, então a checagem
 automática passou. É o tipo de erro mais perigoso aqui, porque parece verificado. O prompt manda recusar,
-mas nada confere se o trecho trata do mesmo assunto.
+e o modelo não obedeceu. A página agora avisa nesse caso, com a comparação de palavras descrita acima, que
+foi escrita depois do teste.
 
 **2. Regra invertida (q09).** *Em que situações uma empresa pode guardar dados pessoais depois que o
 tratamento termina?* O sistema disse que os dados podem ser guardados quando a finalidade foi alcançada.
@@ -204,7 +208,7 @@ primeiro lugar e também foi citado; o modelo juntou os dois e omitiu três das 
 **3. Uma afirmação falsa sobre uma norma que o sistema não leu (q47).** *Em quantos dias úteis a resolução da
 ANPD manda comunicar um incidente de segurança?* Os documentos só falam em "prazo razoável". Em vez de
 recusar, o sistema afirmou que "a resolução da ANPD não especifica o número de dias úteis". Ela especifica:
-três, no art. 6º da [Resolução CD/ANPD 15/2024](https://www.normasbrasil.com.br/norma/?id=458235), que não
+três, no art. 6º da [Resolução CD/ANPD 15/2024](https://bibliotecadigital.mj.gov.br/bitstream/1/12879/2/RES_ANPD_2024_15.html), que não
 está entre os documentos. A falta da norma nos documentos virou uma afirmação sobre a norma.
 
 **4. Comparação com metade da evidência (q39).** *Compare a multa máxima por infração na LGPD com a multa

@@ -54,6 +54,9 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
     state["retriever"] = Retriever(
         state["corpus"], config, Embedder(), Reranker() if config.rerank else None
     )
+    # Models load on first use. One search here loads them before the app reports itself healthy,
+    # so no person waits for a download inside a question.
+    state["retriever"].search("dados pessoais")
     # The models are not thread-safe, and one local LLM answers one question at a time anyway.
     state["turn"] = asyncio.Lock()
     state["pending"] = 0
@@ -235,6 +238,8 @@ async def ask(body: Ask) -> Reply:
         async with state["turn"]:
             return await run_in_threadpool(reply_to, body.question)
     except httpx.HTTPStatusError as error:
+        if error.response.status_code == 503:  # llama.cpp answers this while it loads the model
+            raise HTTPException(503, "O modelo de linguagem ainda está carregando.") from error
         log.exception("the LLM server refused the request")
         raise HTTPException(502, "O modelo de linguagem recusou o pedido.") from error
     except httpx.HTTPError as error:

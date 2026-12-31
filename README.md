@@ -45,8 +45,11 @@ flowchart LR
 
 The LLM can only emit JSON with statements, a source number and a copied quote. Code, not a model,
 checks that each quote exists in the cited passage. The page warns when a quote is missing, or when a
-statement has little in common with its passage. That second warning is a word-overlap heuristic: it is
-noisy, it is not part of any metric, and no warning does not mean verified.
+statement has little in common with its passage. That second warning compares words. On the saved test
+answers the page would warn on 8 of 56 statements of the selected system, some of them
+correct, and on 10 of 53 of the baseline
+([file](results/alerts_test.json)). It catches error 1 below and misses errors 2 and 3. It is not part of
+any metric, and no warning does not mean verified.
 
 Qwen3-8B (Q4_K_M) was chosen because it is Apache-2.0, handles Portuguese and leaves room under an
 8 GB VRAM limit. No other generator was compared.
@@ -210,7 +213,8 @@ it noticed only 54% of altered facts; that validation was flawed ([corrections](
 a data leak?* The documents do not say. The system answered "five years", quoting the AI Act
 article 75-C, which limits the powers of the EU AI Office. The quote is literal, so the automatic
 check passed. This is the most dangerous kind of error here: it looks verified. The prompt asks for
-refusal, but nothing checks that the passage is about the same subject.
+refusal, and the model did not follow it. The page now warns in this case, with the heuristic described
+above, which was written after the test.
 
 **2. Rule turned upside down (q09).** *When may a company keep personal data after processing ends?* The
 system said that data may be kept when the purpose has been achieved. Article 15 of the LGPD lists
@@ -220,7 +224,7 @@ cited; the model joined the two and left out three of the four legal exceptions.
 **3. A false statement about a rule it never read (q47).** *Within how many business days does the ANPD
 resolution require an incident to be reported?* The documents only say "reasonable time". Instead of
 refusing, the system stated that "the ANPD resolution does not specify the number of business days". It
-does: three, in [Resolution CD/ANPD 15/2024](https://www.normasbrasil.com.br/norma/?id=458235), article 6,
+does: three, in [Resolution CD/ANPD 15/2024](https://bibliotecadigital.mj.gov.br/bitstream/1/12879/2/RES_ANPD_2024_15.html), article 6,
 which is not among the documents. The absence of a rule in the documents became a claim about the rule.
 
 **4. Comparison with half the evidence (q39).** *Compare the maximum fine in the LGPD and in the AI

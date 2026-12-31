@@ -13,12 +13,14 @@ services:
     entrypoint: ["sh", "-c"]
     command:
       - |
-        f=/models/llm.gguf
-        if [ -f $$f ]; then
-          echo "$$SHA  $$f" | sha256sum -c && exit 0
-          echo "$$f is not the pinned model: remove the llm volume and start again"; exit 1
-        fi
-        curl -fL -C - -o $$f.part "$$URL" && echo "$$SHA  $$f.part" | sha256sum -c && mv $$f.part $$f
+        f=/models/llm.gguf; p=/models/$$SHA.part
+        ok() { [ -f $$1 ] && echo "$$SHA  $$1" | sha256sum -c -s; }
+        ok $$f && exit 0
+        [ -f $$f ] && echo "$$f is not the pinned model: replacing it" && rm $$f
+        # A finished .part is not requested again: the server would answer with an error.
+        ok $$p || curl -fL -C - -o $$p "$$URL" || exit 1
+        ok $$p || { echo "wrong hash: download discarded, start again"; rm $$p; exit 1; }
+        mv $$p $$f
 
   llm:
     image: ghcr.io/ggml-org/llama.cpp@sha256:78a923e719db95803ffc5d1ab7f2c34e75eaebf12aad0d22e4eeb2ecc6d1c97c

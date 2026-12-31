@@ -41,8 +41,9 @@ def verify_corpus() -> None:
     expected = json.loads(LOCKFILE.read_text())["corpus_json"]["sha256"]
     if hashlib.sha256(CORPUS_FILE.read_bytes()).hexdigest() != expected:
         raise RuntimeError(
-            "data/corpus.json differs from corpus.lock.json: a publisher changed a document. "
-            "Run `rag ingest --update-lock` to accept it; the results will not be comparable."
+            "data/corpus.json differs from corpus.lock.json. Run `rag ingest` to rebuild it. If "
+            "the error stays, a publisher changed a document: `rag ingest --update-lock` accepts "
+            "the change, and the results will not be comparable."
         )
 
 

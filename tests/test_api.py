@@ -78,3 +78,30 @@ def test_validation_health_and_page(client):
     assert client.post("/ask", json={"question": " " * 10}).status_code == 422
     assert client.get("/health").json()["status"] == "ok"
     assert "aconselhamento" in client.get("/").text
+
+
+def test_models_are_loaded_before_the_app_is_healthy(monkeypatch, corpus, tmp_path):
+    searches = []
+
+    class Recorder(api.Retriever):
+        def search(self, query, vector=None):
+            searches.append(query)
+            return super().search(query, vector)
+
+    (tmp_path / "corpus.json").write_text("{}")
+    monkeypatch.setattr(api, "CORPUS_FILE", tmp_path / "corpus.json")
+    monkeypatch.setattr(api, "load", lambda: corpus)
+    monkeypatch.setattr(api, "Embedder", FakeEmbedder)
+    monkeypatch.setattr(api, "RETRIEVAL", "structural+header")
+    monkeypatch.setattr(api, "Retriever", Recorder)
+    with TestClient(api.app) as client:
+        assert searches and client.get("/health").json()["status"] == "ok"
+
+
+def test_llm_still_loading_is_503(client, monkeypatch):
+    def loading(url, **kwargs):
+        return httpx.Response(503, request=httpx.Request("POST", url))
+
+    monkeypatch.setattr(generate.httpx, "post", loading)
+    reply = client.post("/ask", json={"question": "Qual a multa?"})
+    assert reply.status_code == 503 and "carregando" in reply.text

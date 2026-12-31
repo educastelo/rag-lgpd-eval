@@ -1,0 +1,32 @@
+{
+ "baseline": {
+  "statements": 53,
+  "warned": 10,
+  "questions": [
+   "q02",
+   "q05",
+   "q05",
+   "q06",
+   "q12",
+   "q17",
+   "q21",
+   "q25",
+   "q38",
+   "q41"
+  ]
+ },
+ "structural+header+rerank": {
+  "statements": 56,
+  "warned": 8,
+  "questions": [
+   "q12",
+   "q17",
+   "q18",
+   "q22",
+   "q36",
+   "q41",
+   "q53",
+   "q58"
+  ]
+ }
+}
