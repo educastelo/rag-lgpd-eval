@@ -104,8 +104,18 @@ def check(corpus: dict[str, Document]) -> None:
     with REVIEW_FILE.open("w", encoding="utf-8-sig", newline="") as handle:
         writer = csv.writer(handle, delimiter=";")
         writer.writerow(
-            ["id", "conjunto", "tipo", "pergunta", "resposta_esperada", "trechos_de_origem"]
-            + ["pergunta_ok", "resposta_ok", "trecho_ok", "comentario"]
+            [
+                "id",
+                "conjunto",
+                "tipo",
+                "pergunta",
+                "resposta_esperada",
+                "trechos_de_origem",
+                "pergunta_ok",
+                "resposta_ok",
+                "trecho_ok",
+                "comentario",
+            ]
         )
         for q in questions:
             quotes = []
@@ -115,7 +125,9 @@ def check(corpus: dict[str, Document]) -> None:
                 quotes.append(f"[{name}, {unit.label}] {' '.join(piece[0]['quote'].split())}")
             answer = q.answer or f"(sem resposta no corpus) {raw[q.id]['why']}"
             part = next(name for name, ids in split.items() if q.id in ids)
-            writer.writerow([q.id, part, q.type, q.question, answer, " | ".join(quotes)] + [""] * 4)
+            writer.writerow(
+                [q.id, part, q.type, q.question, answer, " | ".join(quotes), "", "", "", ""]
+            )
     print(f"{len(questions)} questions, all quotes found; review sheet: {REVIEW_FILE.name}")
 
 

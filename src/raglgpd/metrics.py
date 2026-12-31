@@ -43,7 +43,7 @@ def coverage(span: Span, chunks: Sequence[Chunk]) -> float:
 
 
 def found(evidence: Evidence, chunks: Sequence[Chunk]) -> bool:
-    """True when any alternative span is at least half covered."""
+    """Tell whether any alternative span is at least half covered."""
     return any(coverage(span, chunks) >= MIN_COVERAGE for span in evidence)
 
 
@@ -69,7 +69,7 @@ def reciprocal_rank(evidences: Sequence[Evidence], ranked: Sequence[Chunk]) -> f
 
 
 def ndcg(evidences: Sequence[Evidence], ranked: Sequence[Chunk], k: int = 10) -> float:
-    """nDCG where each piece of evidence gives gain 1 once, at the rank that completes it.
+    """NDCG where each piece of evidence gives gain 1 once, at the rank that completes it.
 
     Overlapping chunks that repeat known evidence earn nothing. The ideal ranking completes one
     piece per rank; a single chunk completing several can exceed it, hence the cap at 1.

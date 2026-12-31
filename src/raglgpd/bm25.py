@@ -13,9 +13,72 @@ from collections import Counter, defaultdict
 import numpy as np
 
 STOPWORDS = frozenset(
-    "a o as os um uma uns umas de do da dos das em no na nos nas por pelo pela pelos pelas para "
-    "com sem e ou que se ao aos à às é ser são foi como mais mas não qual quais quando quem seu "
-    "sua seus suas esse essa este esta isso isto ele ela eles elas entre sobre até há".split()
+    [
+        "a",
+        "o",
+        "as",
+        "os",
+        "um",
+        "uma",
+        "uns",
+        "umas",
+        "de",
+        "do",
+        "da",
+        "dos",
+        "das",
+        "em",
+        "no",
+        "na",
+        "nos",
+        "nas",
+        "por",
+        "pelo",
+        "pela",
+        "pelos",
+        "pelas",
+        "para",
+        "com",
+        "sem",
+        "e",
+        "ou",
+        "que",
+        "se",
+        "ao",
+        "aos",
+        "à",
+        "às",
+        "é",
+        "ser",
+        "são",
+        "foi",
+        "como",
+        "mais",
+        "mas",
+        "não",
+        "qual",
+        "quais",
+        "quando",
+        "quem",
+        "seu",
+        "sua",
+        "seus",
+        "suas",
+        "esse",
+        "essa",
+        "este",
+        "esta",
+        "isso",
+        "isto",
+        "ele",
+        "ela",
+        "eles",
+        "elas",
+        "entre",
+        "sobre",
+        "até",
+        "há",
+    ]
 )
 
 
@@ -36,7 +99,9 @@ def tokenize(text: str) -> list[str]:
     """
     tokens = re.findall(r"[a-z0-9]+", fold(text))
     return [
-        t[:-1] if len(t) > 4 and t.endswith("s") else t for t in tokens if t not in _FOLDED_STOPWORDS
+        t[:-1] if len(t) > 4 and t.endswith("s") else t
+        for t in tokens
+        if t not in _FOLDED_STOPWORDS
     ]
 
 

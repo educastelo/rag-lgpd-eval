@@ -53,9 +53,7 @@ class Retriever:
         self.config = config
         self.embedder = embedder
         self.reranker = reranker
-        self.chunks: list[Chunk] = chunk_corpus(
-            corpus, config.strategy, config.size, config.header
-        )
+        self.chunks: list[Chunk] = chunk_corpus(corpus, config.strategy, config.size, config.header)
         self.texts = [f"{c.header}\n{c.text}" if c.header else c.text for c in self.chunks]
         self.bm25 = BM25(self.texts) if config.mode in ("bm25", "hybrid") else None
         self.client: QdrantClient | None = None

@@ -19,7 +19,6 @@ from bs4 import BeautifulSoup, Tag, XMLParsedAsHTMLWarning
 
 from raglgpd.config import CORPUS_FILE, MANIFEST, RAW_DIR
 
-
 # The EUR-Lex file is XHTML; the HTML parser reads it well and keeps one code path.
 warnings.filterwarnings("ignore", category=XMLParsedAsHTMLWarning)
 
@@ -115,15 +114,15 @@ def _eurlex_paragraphs(node: Tag) -> list[str]:
     result: list[str] = []
     marker = ""
     for tag in node.find_all(["p", "div", "span", "td"]):
-        classes = tag.get("class") or []
+        classes: list[str] = list(tag.get("class") or [])
         if tag.name == "span":
             if "no-parag" in classes:
                 marker = f"{marker} {clean(tag.get_text(''))}".strip()
             continue
-        if tag.name in ("div", "td") and "grid-list-column-1" not in classes:
-            # Some blocks hold their text directly instead of inside a paragraph.
-            if tag.find(["p", "div"]) or tag.find("span", class_="no-parag"):
-                continue
+        has_children = tag.find(["p", "div"]) or tag.find("span", class_="no-parag")
+        # Containers are skipped, but some blocks hold their text directly, without a paragraph.
+        if tag.name != "p" and "grid-list-column-1" not in classes and has_children:
+            continue
         text = clean(tag.get_text(""))
         if "grid-list-column-1" in classes:
             marker = f"{marker} {text}".strip()
@@ -151,7 +150,11 @@ def parse_eurlex(html: str, doc: Document) -> None:
             heading = node.select_one("p.stitle-article-norm")
             title = clean(heading.get_text("")) if heading else ""
             digits, suffix = re.fullmatch(r"(\d+)([a-z]*)", number).groups()  # type: ignore[union-attr]
-            name = digits + ("º" if int(digits) < 10 else "") + (f"-{suffix.upper()}" if suffix else "")
+            name = (
+                digits
+                + ("º" if int(digits) < 10 else "")
+                + (f"-{suffix.upper()}" if suffix else "")
+            )
             for extra in node.select("p.title-article-norm, p.stitle-article-norm"):
                 extra.decompose()
             doc.add_unit(

@@ -109,7 +109,7 @@ def quote_in_source(quote: str, source: str) -> bool:
 
 
 def build_prompt(question: str, chunks: Sequence[Chunk], corpus: dict[str, Document]) -> str:
-    """Number the sources and put the question last, close to where generation starts."""
+    """Build the user message: numbered sources first, question last."""
     blocks = [
         f"[{i}] {corpus[c.doc_id].short}, {c.label}\n{c.text}" for i, c in enumerate(chunks, 1)
     ]

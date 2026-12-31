@@ -38,7 +38,10 @@ class Embedder:
             self._model.max_seq_length = 1024
         return np.asarray(
             self._model.encode(
-                list(texts), batch_size=8, normalize_embeddings=True, show_progress_bar=len(texts) > 99
+                list(texts),
+                batch_size=8,
+                normalize_embeddings=True,
+                show_progress_bar=len(texts) > 99,
             ),
             dtype=np.float32,
         )

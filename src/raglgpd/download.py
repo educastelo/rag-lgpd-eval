@@ -36,10 +36,10 @@ def main(update_lock: bool = False) -> int:
     for doc in documents:
         target = RAW_DIR / doc["file"]
         locked = lock.get(doc["id"])
-        if target.exists() and locked:
-            if hashlib.sha256(target.read_bytes()).hexdigest() == locked["sha256"]:
-                print(f"{doc['id']}: already present")
-                continue
+        present = hashlib.sha256(target.read_bytes()).hexdigest() if target.exists() else ""
+        if locked and present == locked["sha256"]:
+            print(f"{doc['id']}: already present")
+            continue
         body, modified = fetch(doc["url"], doc.get("headers", {}))
         # gov.br serves an HTML page with status 200 when a file moves, so check the content.
         if MAGIC[doc["parser"]] not in body:
