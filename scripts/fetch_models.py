@@ -6,7 +6,9 @@ anonymous clients, and would also fetch a second copy of the weights in ONNX for
 
 from __future__ import annotations
 
+import hashlib
 import time
+from pathlib import Path
 
 from huggingface_hub import hf_hub_download
 from huggingface_hub.errors import HfHubHTTPError
@@ -27,12 +29,31 @@ FILES = {
     (RERANK_MODEL, RERANK_REVISION): [*TOKENIZER, "model.safetensors"],
 }
 
+# Files for llama.cpp go to models/, where scripts/llm.sh expects them.
+GGUF = [
+    (
+        "Qwen/Qwen3-8B-GGUF",
+        "7c41481f57cb95916b40956ab2f0b139b296d974",
+        "Qwen3-8B-Q4_K_M.gguf",
+        "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785",
+    ),
+    (
+        "ibm-granite/granite-3.3-8b-instruct-GGUF",
+        "e40e9dd739c7be00fa965c16ce167088190ce114",
+        "granite-3.3-8b-instruct-Q4_K_M.gguf",
+        "77bcee066a76dcdd10d0d123c87e32c8ec2c74e31b6ffd87ebee49c9ac215dca",
+    ),
+]
+MODELS = Path(__file__).resolve().parents[1] / "models"
 
-def fetch(repo: str, revision: str, name: str, attempts: int = 6) -> None:
+
+def fetch(
+    repo: str, revision: str, name: str, folder: Path | None = None, attempts: int = 6
+) -> None:
     """Download one file, waiting longer after each refusal."""
     for attempt in range(attempts):
         try:
-            hf_hub_download(repo, name, revision=revision)
+            hf_hub_download(repo, name, revision=revision, local_dir=folder)
             print(f"{repo}/{name}", flush=True)
             return
         except HfHubHTTPError as error:
@@ -45,3 +66,10 @@ if __name__ == "__main__":
     for (repo, revision), names in FILES.items():
         for name in names:
             fetch(repo, revision, name)
+    for repo, revision, name, sha256 in GGUF:
+        if not (MODELS / name).exists():
+            fetch(repo, revision, name, MODELS)
+        with (MODELS / name).open("rb") as handle:
+            if hashlib.file_digest(handle, "sha256").hexdigest() != sha256:
+                raise RuntimeError(f"models/{name}: wrong hash; delete it and run again")
+        print(f"models/{name}", flush=True)

@@ -23,10 +23,15 @@ docker run -d --rm --name "$name" $GPU_ARGS --memory 4g --cpus 4 \
   -m "/models/$(basename "$model")" -c 6144 -np 1 -ngl 99 -t 4 \
   --host 0.0.0.0 --port 8080 --jinja --cache-ram 0 > /dev/null
 trap 'docker stop "$name" > /dev/null' EXIT
-for _ in $(seq 120); do
+# Reading 5 GB from a busy disk can take minutes.
+for _ in $(seq 300); do
   curl -sf http://127.0.0.1:8081/health > /dev/null && break
   sleep 1
 done
-curl -sf http://127.0.0.1:8081/health > /dev/null
+if ! curl -sf http://127.0.0.1:8081/health > /dev/null; then
+  echo "the LLM server did not start:" >&2
+  docker logs --tail 20 "$name" >&2
+  exit 1
+fi
 nvidia-smi --query-gpu=memory.used --format=csv,noheader || true
 "$@"

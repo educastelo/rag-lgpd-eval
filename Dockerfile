@@ -4,11 +4,12 @@ ENV PYTHONUNBUFFERED=1 HF_HOME=/models/hf RAG_HOME=/app OMP_NUM_THREADS=6
 WORKDIR /app
 
 # CPU build of torch: the GPU, when present, is used by the LLM container only.
-RUN pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu
+COPY constraints.txt ./
+RUN pip install --no-cache-dir -c constraints.txt torch --index-url https://download.pytorch.org/whl/cpu
 
 COPY pyproject.toml README.md ./
 COPY src ./src
-RUN pip install --no-cache-dir .
+RUN pip install --no-cache-dir -c constraints.txt .
 COPY corpus.yaml corpus.lock.json ./
 COPY eval ./eval
 

@@ -23,7 +23,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "ruff>=0.8", "mypy>=1.13", "types-PyYAML"]
+dev = ["httpx2", "pytest>=8", "ruff>=0.8", "mypy>=1.13", "types-PyYAML"]
 
 [project.scripts]
 rag = "raglgpd.cli:main"
