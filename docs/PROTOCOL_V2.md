@@ -58,3 +58,19 @@ Recorded before any system answered a new question. The systems, scoring and cri
   a difference between authors.
 - **Shared origin.** Version 2 was frozen with Gemma 4 as its language model. Gemma and Gemini both come from
   Google, which could favour version 2 on those 75 questions. Results are also reported by author.
+
+## Frozen before the run
+
+- **Test file:** 157 questions, 105 answerable (33 needing two passages) and 52 unanswerable. SHA-256
+  `1c72cd6f433a83a52a0886efe5f830aff92f0a7d409750a43218a8861f01bd93`. The file is published with the results.
+- **Label review:** Fable 5.2, Opus 5.6 and Sonnet 5.6 reviewed all 165 drafts. The majority rejected 16:
+  8 were dropped and 8 corrected. Two more were corrected after a single vote, because a required fact was
+  not asked for and because a question mentioned "the corpus".
+- **System code and configurations:** commit `1f7938c`. Later commits change only results, documents and
+  the judging script.
+- **Judging:** `scripts/judge.py`, committed with this text. Judges can also search the source documents.
+- **A clarification.** Some unanswerable questions ask whether a rule requires something it never mentions.
+  Saying that the documents do not require it counts as handled correctly. The automatic score only accepts a
+  refusal there, so it is stricter.
+- **Independence.** The agent that coordinates the project corrected the labels and wrote the judging script.
+  It had seen the development results, but no answer to a new question.
