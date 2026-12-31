@@ -11,40 +11,49 @@ import json
 import re
 from typing import Any
 
+import httpx
+
 from raglgpd.chunking import fixed
-from raglgpd.config import RESULTS
+from raglgpd.config import LLM_URL, RESULTS
 from raglgpd.dataset import load_questions, load_split
 from raglgpd.evaluate_answers import load_records
-from raglgpd.generate import chat
 from raglgpd.ingest import load
 from raglgpd.metrics import bootstrap, coverage
 
 PROMPT = """Você verifica se uma AFIRMAÇÃO é sustentada por um TRECHO de documento.
 
-Responda "supported": true somente se tudo o que a afirmação diz pode ser concluído do trecho. \
+Responda true somente se tudo o que a afirmação diz pode ser concluído do trecho. \
 Responda false se algum número, prazo, sujeito, condição ou negação for diferente, ou se a \
 informação não estiver no trecho. Ignore seu conhecimento próprio. Diferenças de redação não \
 importam."""
 
-SCHEMA = {
-    "type": "object",
-    "properties": {"supported": {"type": "boolean"}},
-    "required": ["supported"],
-    "additionalProperties": False,
-}
+# One bare word. With a JSON schema the model returned an empty reply for some passages, and a
+# verdict must never be guessed from a missing one.
+GRAMMAR = 'root ::= "true" | "false"'
 
 
 def judge(statement: str, source: str) -> bool:
     """Ask whether the source supports the statement."""
-    reply, _ = chat(
-        [
-            {"role": "system", "content": PROMPT},
-            {"role": "user", "content": f"TRECHO:\n{source}\n\nAFIRMAÇÃO: {statement}"},
-        ],
-        SCHEMA,
-        max_tokens=30,
+    response = httpx.post(
+        f"{LLM_URL}/v1/chat/completions",
+        timeout=600,
+        json={
+            "messages": [
+                {"role": "system", "content": PROMPT},
+                {"role": "user", "content": f"TRECHO:\n{source}\n\nAFIRMAÇÃO: {statement}"},
+            ],
+            "temperature": 0,
+            "seed": 13,
+            "max_tokens": 10,
+            "grammar": GRAMMAR,
+        },
     )
-    return bool(reply["supported"])
+    response.raise_for_status()
+    body = response.json()
+    content = (body["choices"][0]["message"]["content"] or "").strip()
+    if content not in ("true", "false"):
+        raise ValueError(f"judge gave no verdict: {body}")
+    return bool(content == "true")
 
 
 _SWAPS = [

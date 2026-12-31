@@ -1,0 +1,579 @@
+{
+ "baseline": {
+  "statements_supported": {
+   "mean": 0.7924528301886793,
+   "low": 0.6792452830188679,
+   "high": 0.8867924528301887,
+   "n": 53
+  },
+  "answers_fully_supported": {
+   "mean": 0.6785714285714286,
+   "low": 0.5,
+   "high": 0.8214285714285714,
+   "n": 28
+  },
+  "verdicts": [
+   {
+    "id": "q02",
+    "text": "A empresa precisa entregar a declaração completa em até 15 (quinze) dias, contado da data do requerimento do titular.",
+    "supported": true
+   },
+   {
+    "id": "q03",
+    "text": "A LGPD considera dados sensíveis como aqueles sobre origem racial ou étnica, convicção religiosa, opinião política, filiação a sindicato ou a organização de caráter religioso, filosófico ou político, dado referente à saúde ou à vida sexual, dado genético ou biométrico, quando vinculado a uma pessoa natural.",
+    "supported": true
+   },
+   {
+    "id": "q04",
+    "text": "Dados anonimizados não são considerados dados pessoais para os fins da LGPD, salvo quando o processo de anonimização for revertido.",
+    "supported": true
+   },
+   {
+    "id": "q04",
+    "text": "A determinação do que seja razoável deve levar em consideração fatores objetivos, tais como custo e tempo necessários para reverter o processo de anonimização.",
+    "supported": true
+   },
+   {
+    "id": "q05",
+    "text": "O controlador é responsável por provar que o consentimento foi obtido corretamente.",
+    "supported": true
+   },
+   {
+    "id": "q05",
+    "text": "Essa obrigação também é reforçada pelo Guia ANPD Agentes de Tratamento.",
+    "supported": false
+   },
+   {
+    "id": "q06",
+    "text": "Sim, é possível contestar uma decisão de crédito tomada apenas por um algoritmo, segundo a lei brasileira.",
+    "supported": true
+   },
+   {
+    "id": "q06",
+    "text": "O controlador deve fornecer informações claras e adequadas sobre os critérios e procedimentos utilizados para a decisão automatizada.",
+    "supported": true
+   },
+   {
+    "id": "q09",
+    "text": "A empresa pode guardar dados pessoais após o término do tratamento se for necessário para cumprimento de obrigação legal ou regulatória.",
+    "supported": true
+   },
+   {
+    "id": "q09",
+    "text": "A empresa pode guardar dados pessoais após o término do tratamento se for para estudos por órgão de pesquisa, garantida a anonimização dos dados.",
+    "supported": true
+   },
+   {
+    "id": "q09",
+    "text": "A empresa pode guardar dados pessoais após o término do tratamento se for para transferência a terceiro, respeitados os requisitos de tratamento de dados.",
+    "supported": true
+   },
+   {
+    "id": "q10",
+    "text": "A comunicação de um vazamento de dados à autoridade nacional deve conter a descrição da natureza dos dados pessoais afetados.",
+    "supported": true
+   },
+   {
+    "id": "q10",
+    "text": "A comunicação deve mencionar as informações sobre os titulares envolvidos.",
+    "supported": true
+   },
+   {
+    "id": "q10",
+    "text": "A comunicação deve indicar os riscos relacionados ao incidente.",
+    "supported": true
+   },
+   {
+    "id": "q12",
+    "text": "O titular pode revogar o consentimento a qualquer momento mediante manifestação expressa, por procedimento gratuito e facilitado.",
+    "supported": true
+   },
+   {
+    "id": "q12",
+    "text": "A revogação do consentimento é unilateral e deve ser atendida sempre que requisitada pelo titular.",
+    "supported": true
+   },
+   {
+    "id": "q12",
+    "text": "O controlador deve garantir um procedimento simplificado e gratuito para a revogação do consentimento.",
+    "supported": false
+   },
+   {
+    "id": "q14",
+    "text": "A multa máxima no AI Act para quem usa uma prática de IA proibida é de 1 500 000 EUR.",
+    "supported": true
+   },
+   {
+    "id": "q17",
+    "text": "Sim, segundo o regulamento europeu, quem publica um deepfake precisa avisar que o conteúdo é artificial.",
+    "supported": false
+   },
+   {
+    "id": "q17",
+    "text": "Essa obrigação não se aplica se a utilização for autorizada por lei para detetar, prevenir, investigar ou reprimir infrações penais.",
+    "supported": true
+   },
+   {
+    "id": "q18",
+    "text": "O prazo geral para o prestador comunicar um incidente grave com IA de risco elevado é de 15 dias após o prestador ou o responsável pela implantação ter tomado conhecimento do incidente grave.",
+    "supported": false
+   },
+   {
+    "id": "q18",
+    "text": "Em caso de infração generalizada ou incidente grave na aceção do artigo 3.º, ponto 49, alínea b), a comunicação deve ser apresentada imediatamente e, o mais tardar, dois dias após o prestador ou, se for caso disso, o responsável pela implantação ter tomado conhecimento desse incidente.",
+    "supported": true
+   },
+   {
+    "id": "q21",
+    "text": "Sim, um sistema de IA que calcula score de crédito de pessoas é considerado de risco elevado no AI Act.",
+    "supported": false
+   },
+   {
+    "id": "q21",
+    "text": "A classificação de sistemas de IA de risco elevado inclui sistemas utilizados para avaliações de risco de pessoas singulares.",
+    "supported": false
+   },
+   {
+    "id": "q22",
+    "text": "O AI Act se aplica a empresas fora da Europa.",
+    "supported": true
+   },
+   {
+    "id": "q22",
+    "text": "Empresas fora da Europa podem ser sujeitas ao AI Act se seus sistemas de IA forem utilizados na União.",
+    "supported": true
+   },
+   {
+    "id": "q23",
+    "text": "Até 2 de agosto de 2027, os Estados-Membros asseguram que as respetivas autoridades competentes criem pelo menos um ambiente de testagem da regulamentação da IA a nível nacional.",
+    "supported": true
+   },
+   {
+    "id": "q25",
+    "text": "Não é permitido montar um banco de rostos raspando fotos da internet para treinar reconhecimento facial na Europa.",
+    "supported": true
+   },
+   {
+    "id": "q25",
+    "text": "A utilização de sistemas de identificação biométrica à distância 'em tempo real' em espaços públicos para fins de aplicação da lei exige salvaguardas e condições específicas.",
+    "supported": true
+   },
+   {
+    "id": "q26",
+    "text": "Um funcionário que decide como usar os dados dentro da empresa não é o controlador.",
+    "supported": true
+   },
+   {
+    "id": "q26",
+    "text": "O funcionário atua sob o poder diretivo da empresa e não se caracteriza como agente de tratamento.",
+    "supported": true
+   },
+   {
+    "id": "q28",
+    "text": "Sim, um médico autônomo pode ser controlador de dados pessoais.",
+    "supported": false
+   },
+   {
+    "id": "q28",
+    "text": "O controlador é responsável pelas principais decisões referentes ao tratamento de dados pessoais.",
+    "supported": true
+   },
+   {
+    "id": "q31",
+    "text": "A ANPD cita exemplos de autenticação multifator como o envio de códigos de segurança por short message service (SMS) ou por e-mail.",
+    "supported": false
+   },
+   {
+    "id": "q31",
+    "text": "Outro exemplo mencionado pela ANPD é o uso de aplicativos autenticadores ou tokens de segurança.",
+    "supported": false
+   },
+   {
+    "id": "q33",
+    "text": "Cookies de terceiros são cookies criados por um domínio diferente daquele que o titular está visitando.",
+    "supported": true
+   },
+   {
+    "id": "q33",
+    "text": "Cookies de terceiros podem ser utilizados para coletar informações do titular com a finalidade de exibir anúncios.",
+    "supported": false
+   },
+   {
+    "id": "q35",
+    "text": "As fases do teste de balanceamento do legítimo interesse sugerido pela ANPD são: finalidade, necessidade e balanceamento e salvaguardas.",
+    "supported": true
+   },
+   {
+    "id": "q35",
+    "text": "O teste de balanceamento é dividido nas fases: finalidade, necessidade e balanceamento e salvaguardas.",
+    "supported": true
+   },
+   {
+    "id": "q36",
+    "text": "O encarregado não precisa ter certificação ou registro profissional.",
+    "supported": true
+   },
+   {
+    "id": "q38",
+    "text": "O gerente de TI não pode acumular a função de encarregado, pois isso pode resultar em conflito de interesse.",
+    "supported": true
+   },
+   {
+    "id": "q38",
+    "text": "A acumulação de cargos de chefia, gerência ou direção pode interferir na objetividade e autonomia técnica necessárias para o exercício das atribuições do encarregado.",
+    "supported": true
+   },
+   {
+    "id": "q39",
+    "text": "A multa máxima por infração na LGPD é de até R$ 50.000.000,00 (cinquenta milhões de reais) por infração.",
+    "supported": true
+   },
+   {
+    "id": "q39",
+    "text": "A multa máxima do AI Act por práticas proibidas é de até 1.500.000 EUR.",
+    "supported": true
+   },
+   {
+    "id": "q41",
+    "text": "Não todas as empresas são obrigadas a ter encarregado, pequenas empresas podem ser dispensadas conforme determinado pela Resolução CD/ANPD nº 2, de 27 de janeiro de 2022.",
+    "supported": true
+   },
+   {
+    "id": "q41",
+    "text": "Agentes de tratamento de pequeno porte podem estar dispensados da indicação do encarregado se atenderem a certos critérios de receita ou realizarem tratamento de alto risco.",
+    "supported": true
+   },
+   {
+    "id": "q45",
+    "text": "A ANPD indica que o legítimo interesse pode ser a hipótese legal apropriada para cookies estritamente necessários.",
+    "supported": true
+   },
+   {
+    "id": "q45",
+    "text": "O artigo 10, incisos i e ii, da LGPD trata do legítimo interesse.",
+    "supported": true
+   },
+   {
+    "id": "q47",
+    "text": "A ANPD determina que o controlador deve comunicar à autoridade nacional a ocorrência de incidente de segurança que possa acarretar risco ou dano relevante aos titulares.",
+    "supported": true
+   },
+   {
+    "id": "q47",
+    "text": "A comunicação deve ser feita em prazo razoável, conforme definido pela autoridade nacional.",
+    "supported": true
+   },
+   {
+    "id": "q54",
+    "text": "O prestador de um sistema de IA de risco elevado que solicite à Comissão uma avaliação da conformidade por um terceiro deve pagar as taxas relativas às atividades de testagem e avaliação.",
+    "supported": true
+   },
+   {
+    "id": "q54",
+    "text": "O prestador paga os custos relacionados com os serviços confiados pela Comissão aos organismos notificados diretamente ao organismo notificado.",
+    "supported": true
+   },
+   {
+    "id": "q55",
+    "text": "O diretor-presidente da ANPD é Waldemar Gonçalves Ortunho Junior.",
+    "supported": false
+   }
+  ]
+ },
+ "structural+header+rerank": {
+  "statements_supported": {
+   "mean": 0.8392857142857143,
+   "low": 0.7321428571428571,
+   "high": 0.9285714285714286,
+   "n": 56
+  },
+  "answers_fully_supported": {
+   "mean": 0.7,
+   "low": 0.5333333333333333,
+   "high": 0.8666666666666667,
+   "n": 30
+  },
+  "verdicts": [
+   {
+    "id": "q02",
+    "text": "A empresa precisa entregar a declaração completa em até 15 (quinze) dias, contado da data do requerimento do titular.",
+    "supported": true
+   },
+   {
+    "id": "q03",
+    "text": "A LGPD considera dado pessoal sensível o dado sobre origem racial ou étnica, convicção religiosa, opinião política, filiação a sindicato ou a organização de caráter religioso, filosófico ou político, dado referente à saúde ou à vida sexual, dado genético ou biométrico, quando vinculado a uma pessoa natural.",
+    "supported": true
+   },
+   {
+    "id": "q04",
+    "text": "Dados anonimizados não são considerados dados pessoais pela LGPD, salvo quando o processo de anonimização for revertido.",
+    "supported": true
+   },
+   {
+    "id": "q04",
+    "text": "A LGPD define dados anonimizados como aqueles que não podem ser identificados com meios técnicos razoáveis e disponíveis na ocasião de seu tratamento.",
+    "supported": true
+   },
+   {
+    "id": "q05",
+    "text": "O controlador é responsável por comprovar que o consentimento foi obtido em conformidade com a LGPD.",
+    "supported": true
+   },
+   {
+    "id": "q05",
+    "text": "O controlador também tem o ônus da prova de que o consentimento foi obtido conforme previsto no art. 8º, § 2º da LGPD.",
+    "supported": true
+   },
+   {
+    "id": "q06",
+    "text": "Sim, o titular dos dados pode solicitar a revisão de decisões tomadas unicamente com base em tratamento automatizado de dados pessoais que afetem seus interesses, incluídas as decisões destinadas a definir o seu perfil pessoal, profissional, de consumo e de crédito.",
+    "supported": true
+   },
+   {
+    "id": "q09",
+    "text": "A empresa pode guardar dados pessoais após o término do tratamento se a finalidade for alcançada ou os dados deixaram de ser necessários ou pertinentes ao alcance da finalidade específica almejada.",
+    "supported": true
+   },
+   {
+    "id": "q09",
+    "text": "A empresa pode guardar dados pessoais após o término do tratamento se houver obrigação legal ou regulatória que exija a sua conservação.",
+    "supported": true
+   },
+   {
+    "id": "q10",
+    "text": "A comunicação de um incidente de segurança deve conter a descrição da natureza dos dados pessoais afetados.",
+    "supported": true
+   },
+   {
+    "id": "q10",
+    "text": "A comunicação deve mencionar os riscos relacionados ao incidente.",
+    "supported": true
+   },
+   {
+    "id": "q10",
+    "text": "A comunicação deve indicar as medidas técnicas e de segurança utilizadas para a proteção dos dados.",
+    "supported": true
+   },
+   {
+    "id": "q12",
+    "text": "A pessoa pode retirar o consentimento mediante manifestação expressa, por procedimento gratuito e facilitado.",
+    "supported": true
+   },
+   {
+    "id": "q12",
+    "text": "A revogação do consentimento não afeta as atividades já realizadas.",
+    "supported": false
+   },
+   {
+    "id": "q12",
+    "text": "O titular pode retirar o consentimento informando sua vontade e solicitando o apagamento imediato e permanente dos seus dados pessoais.",
+    "supported": true
+   },
+   {
+    "id": "q14",
+    "text": "A multa máxima no AI Act para quem usa uma prática de IA proibida é de 35 000 000 EUR ou, se o infrator for uma empresa, até 7 % do seu volume de negócios anual a nível mundial no exercício anterior, consoante o que for mais elevado.",
+    "supported": true
+   },
+   {
+    "id": "q17",
+    "text": "Sim, segundo o regulamento europeu, quem publica um deepfake precisa avisar que o conteúdo é artificial.",
+    "supported": false
+   },
+   {
+    "id": "q17",
+    "text": "Essa obrigação de transparência não se aplica em certos casos, como quando a utilização é autorizada por lei para detetar, prevenir, investigar ou reprimir infrações penais.",
+    "supported": true
+   },
+   {
+    "id": "q18",
+    "text": "O prazo geral para o prestador comunicar um incidente grave com IA de risco elevado é de 15 dias após o prestador ou, se for caso disso, o responsável pela implantação ter tomado conhecimento do incidente grave.",
+    "supported": false
+   },
+   {
+    "id": "q18",
+    "text": "Em caso de infração generalizada ou incidente grave na aceção do artigo 3.º, ponto 49, alínea b), a comunicação é apresentada imediatamente e, o mais tardar, dois dias após o prestador ou, se for caso disso, o responsável pela implantação ter tomado conhecimento desse incidente.",
+    "supported": true
+   },
+   {
+    "id": "q21",
+    "text": "Sim, um sistema de IA que calcula score de crédito de pessoas é de risco elevado no AI Act.",
+    "supported": false
+   },
+   {
+    "id": "q21",
+    "text": "A avaliação de impacto nos direitos fundamentais é obrigatória para sistemas de IA de risco elevado.",
+    "supported": true
+   },
+   {
+    "id": "q22",
+    "text": "O AI Act se aplica a uma empresa de fora da Europa.",
+    "supported": true
+   },
+   {
+    "id": "q22",
+    "text": "O AI Act também se aplica a empresas de fora da Europa cujos sistemas de IA são utilizados na União.",
+    "supported": true
+   },
+   {
+    "id": "q23",
+    "text": "Até 2 de agosto de 2027, os Estados-Membros asseguram que as respetivas autoridades competentes criem pelo menos um ambiente de testagem da regulamentação da IA a nível nacional.",
+    "supported": true
+   },
+   {
+    "id": "q23",
+    "text": "O ambiente de testagem da regulamentação da IA pode ser criado em conjunto com as autoridades competentes de outros Estados-Membros.",
+    "supported": true
+   },
+   {
+    "id": "q25",
+    "text": "A colocação no mercado, a colocação em serviço para esta finalidade específica ou a utilização de sistemas de IA que criam ou expandem bases de dados de reconhecimento facial através da recolha aleatória de imagens faciais a partir da Internet é proibida.",
+    "supported": true
+   },
+   {
+    "id": "q25",
+    "text": "A utilização de sistemas de identificação biométrica à distância «em tempo real» em espaços acessíveis ao público para efeitos de aplicação da lei deve observar salvaguardas e condições necessárias e proporcionadas em conformidade com o direito nacional que autoriza tal utilização.",
+    "supported": true
+   },
+   {
+    "id": "q26",
+    "text": "Um funcionário que decide como usar os dados dentro da empresa não é o controlador.",
+    "supported": true
+   },
+   {
+    "id": "q26",
+    "text": "O controlador é o responsável por tomar as principais decisões referentes ao tratamento de dados pessoais.",
+    "supported": true
+   },
+   {
+    "id": "q28",
+    "text": "Sim, um médico autônomo pode ser controlador de dados pessoais.",
+    "supported": true
+   },
+   {
+    "id": "q28",
+    "text": "O controlador é responsável por tomar as decisões referentes ao tratamento de dados pessoais.",
+    "supported": true
+   },
+   {
+    "id": "q31",
+    "text": "A ANPD cita como exemplo de autenticação multifator o envio de códigos de segurança por short message service (SMS) ou por e-mail.",
+    "supported": true
+   },
+   {
+    "id": "q31",
+    "text": "A ANPD também menciona o uso de aplicativos autenticadores como exemplo de autenticação multifator.",
+    "supported": false
+   },
+   {
+    "id": "q33",
+    "text": "Cookies de terceiros são cookies criados por um domínio diferente daquele que o titular está visitando.",
+    "supported": true
+   },
+   {
+    "id": "q35",
+    "text": "As fases do teste de balanceamento do legítimo interesse sugerido pela ANPD são: finalidade, necessidade e balanceamento e salvaguardas.",
+    "supported": true
+   },
+   {
+    "id": "q35",
+    "text": "A fase de finalidade envolve a análise do contexto do tratamento e a identificação das finalidades pretendidas.",
+    "supported": true
+   },
+   {
+    "id": "q35",
+    "text": "A fase de necessidade exige que o tratamento seja limitado ao mínimo necessário para a realização das finalidades.",
+    "supported": true
+   },
+   {
+    "id": "q36",
+    "text": "O encarregado não precisa ter certificação ou registro profissional específico.",
+    "supported": true
+   },
+   {
+    "id": "q36",
+    "text": "A LGPD não prevê qualificações profissionais específicas para o encarregado.",
+    "supported": true
+   },
+   {
+    "id": "q38",
+    "text": "O gerente de TI pode acumular a função de encarregado, desde que não haja conflito de interesse.",
+    "supported": false
+   },
+   {
+    "id": "q38",
+    "text": "Não há impedimento para que um mesmo encarregado acumule funções e exerça suas atividades para mais de uma organização.",
+    "supported": true
+   },
+   {
+    "id": "q41",
+    "text": "A LGPD não determina em que circunstâncias uma organização deve indicar um encarregado, mas assume que toda organização deverá indicar uma pessoa para assumir esse papel.",
+    "supported": true
+   },
+   {
+    "id": "q41",
+    "text": "Agentes de tratamento de pequeno porte podem ser dispensados da indicação de encarregado, conforme previsto na Resolução CD/ANPD nº 2, de 27 de janeiro de 2022.",
+    "supported": true
+   },
+   {
+    "id": "q43",
+    "text": "O operador da LGPD é uma pessoa natural ou jurídica que realiza o tratamento de dados pessoais em nome do controlador, seguindo suas instruções, enquanto o responsável pela implantação do AI Act é uma entidade que implementa sistemas de inteligência artificial e é obrigada a garantir transparência nas interações com pessoas singulares.",
+    "supported": false
+   },
+   {
+    "id": "q43",
+    "text": "O responsável pela implantação do AI Act tem a obrigação de assegurar que os sistemas de IA sejam concebidos e desenvolvidos de maneira a informar as pessoas singulares sobre a interação com um sistema de IA, exceto em casos específicos.",
+    "supported": true
+   },
+   {
+    "id": "q45",
+    "text": "A ANPD indica que a hipótese legal apropriada para cookies estritamente necessários é o legítimo interesse.",
+    "supported": false
+   },
+   {
+    "id": "q45",
+    "text": "O artigo 10, incisos i e ii, da LGPD trata da hipótese legal do legítimo interesse.",
+    "supported": true
+   },
+   {
+    "id": "q47",
+    "text": "A resolução da ANPD não especifica o número de dias úteis para comunicar um incidente de segurança.",
+    "supported": true
+   },
+   {
+    "id": "q47",
+    "text": "O art. 48 da LGPD estabelece que a comunicação deve ser feita em prazo razoável, conforme definido pela autoridade nacional.",
+    "supported": true
+   },
+   {
+    "id": "q53",
+    "text": "A ANPD não recomenda especificamente um software de anonimização, mas menciona técnicas de pseudonimização e criptografia como medidas de segurança.",
+    "supported": true
+   },
+   {
+    "id": "q53",
+    "text": "A Comissão Europeia apresenta técnicas de anonimização que podem ser utilizadas como referência para implementação de medidas de segurança.",
+    "supported": true
+   },
+   {
+    "id": "q54",
+    "text": "O prestador de um sistema de IA de risco elevado que solicite à Comissão uma avaliação da conformidade por um terceiro deve pagar as taxas relativas às atividades de testagem e avaliação.",
+    "supported": true
+   },
+   {
+    "id": "q54",
+    "text": "Os custos relacionados com os serviços confiados pela Comissão aos organismos notificados são pagos diretamente ao organismo notificado.",
+    "supported": true
+   },
+   {
+    "id": "q55",
+    "text": "O diretor-presidente da ANPD é Waldemar Gonçalves Ortunho Junior.",
+    "supported": true
+   },
+   {
+    "id": "q58",
+    "text": "O prazo de prescrição para pedir indenização na Justiça por vazamento de dados é de cinco anos.",
+    "supported": false
+   }
+  ]
+ }
+}
