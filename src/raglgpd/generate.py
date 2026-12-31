@@ -1,0 +1,175 @@
+"""Answer generation with a local LLM: every statement carries a source and a literal quote.
+
+The JSON schema is turned into a grammar by llama.cpp, so the model cannot produce a statement
+without a source number, nor cite a source that was not given to it. What the grammar cannot
+guarantee (that the source supports the statement) is what the evaluation measures.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import time
+from collections.abc import Sequence
+from dataclasses import dataclass, field
+from typing import Any
+
+import httpx
+
+from raglgpd.bm25 import fold
+from raglgpd.chunking import Chunk
+from raglgpd.config import LLM_URL
+from raglgpd.ingest import Document
+
+REFUSAL = "Não encontrei resposta para essa pergunta nos documentos consultados."
+
+SYSTEM = """Você responde perguntas sobre a LGPD, guias da ANPD e o Regulamento Europeu de IA \
+usando SOMENTE as fontes numeradas fornecidas.
+
+Regras:
+1. Se as fontes não contêm a informação pedida, devolva "answerable": false e "statements": []. \
+Não use conhecimento próprio e não responda a uma pergunta parecida.
+2. Se contêm, devolva "answerable": true e de 1 a 4 afirmações curtas que respondam diretamente.
+3. Em cada afirmação, "source" é o número da fonte que a sustenta e "quote" é um trecho curto \
+copiado literalmente dessa fonte (até 30 palavras).
+4. Não confunda a lei brasileira com o regulamento europeu; diga a qual norma cada afirmação \
+se refere.
+5. Responda em português do Brasil."""
+
+
+@dataclass
+class Statement:
+    """One claim of the answer. `quote_ok` tells whether the quote is really in the source."""
+
+    text: str
+    source: int
+    quote: str
+    quote_ok: bool = False
+
+
+@dataclass
+class Answer:
+    """Structured answer. `sources` are the chunks shown to the model, numbered from 1."""
+
+    answerable: bool
+    statements: list[Statement]
+    sources: list[Chunk]
+    seconds: float = 0.0
+    usage: dict[str, int] = field(default_factory=dict)
+
+    @property
+    def text(self) -> str:
+        """Readable answer with inline source numbers."""
+        if not self.answerable:
+            return REFUSAL
+        return " ".join(f"{s.text} [{s.source}]" for s in self.statements)
+
+    @property
+    def cited(self) -> list[Chunk]:
+        """Chunks cited at least once."""
+        return [self.sources[i - 1] for i in sorted({s.source for s in self.statements})]
+
+
+def schema(n_sources: int) -> dict[str, Any]:
+    """JSON schema limiting citations to the sources in the prompt."""
+    statement = {
+        "type": "object",
+        "properties": {
+            "text": {"type": "string", "maxLength": 600},
+            "source": {"type": "integer", "enum": list(range(1, n_sources + 1))},
+            "quote": {"type": "string", "maxLength": 400},
+        },
+        "required": ["text", "source", "quote"],
+        "additionalProperties": False,
+    }
+    return {
+        "type": "object",
+        "properties": {
+            "answerable": {"type": "boolean"},
+            "statements": {"type": "array", "items": statement, "maxItems": 4},
+        },
+        "required": ["answerable", "statements"],
+        "additionalProperties": False,
+    }
+
+
+def _letters(text: str) -> str:
+    return " ".join(re.findall(r"[a-z0-9]+", fold(text)))
+
+
+def quote_in_source(quote: str, source: str) -> bool:
+    """Literal check that ignores case, accents and punctuation.
+
+    An ellipsis splits the quote into parts that must all be present.
+    """
+    parts = [_letters(p) for p in re.split(r"\(?\.\.\.\)?|…|\[\.\.\.\]", quote)]
+    parts = [p for p in parts if p]
+    haystack = f" {_letters(source)} "
+    return bool(parts) and all(f" {p} " in haystack for p in parts)
+
+
+def build_prompt(question: str, chunks: Sequence[Chunk], corpus: dict[str, Document]) -> str:
+    """Number the sources and put the question last, close to where generation starts."""
+    blocks = [
+        f"[{i}] {corpus[c.doc_id].short}, {c.label}\n{c.text}" for i, c in enumerate(chunks, 1)
+    ]
+    return "FONTES\n\n" + "\n\n".join(blocks) + f"\n\nPERGUNTA: {question} /no_think"
+
+
+def chat(
+    messages: list[dict[str, str]],
+    json_schema: dict[str, Any],
+    max_tokens: int = 900,
+    url: str = LLM_URL,
+    timeout: float = 600,
+) -> tuple[dict[str, Any], dict[str, int]]:
+    """Call the llama.cpp OpenAI-compatible endpoint with greedy decoding."""
+    response = httpx.post(
+        f"{url}/v1/chat/completions",
+        timeout=timeout,
+        json={
+            "messages": messages,
+            "temperature": 0,
+            "seed": 13,
+            "max_tokens": max_tokens,
+            "chat_template_kwargs": {"enable_thinking": False},
+            "response_format": {
+                "type": "json_schema",
+                "json_schema": {"name": "reply", "strict": True, "schema": json_schema},
+            },
+        },
+    )
+    response.raise_for_status()
+    body = response.json()
+    return json.loads(body["choices"][0]["message"]["content"]), body.get("usage", {})
+
+
+def answer(question: str, chunks: Sequence[Chunk], corpus: dict[str, Document]) -> Answer:
+    """Generate a cited answer, or a refusal."""
+    sources = list(chunks)
+    if not sources:
+        return Answer(False, [], [])
+    started = time.perf_counter()
+    try:
+        reply, usage = chat(
+            [
+                {"role": "system", "content": SYSTEM},
+                {"role": "user", "content": build_prompt(question, sources, corpus)},
+            ],
+            schema(len(sources)),
+        )
+    except json.JSONDecodeError:
+        # The token limit can cut the JSON. An answer that cannot be checked is not shown.
+        reply, usage = {"answerable": False, "statements": []}, {"truncated": 1}
+    statements = [Statement(s["text"], s["source"], s["quote"]) for s in reply["statements"]]
+    for s in statements:
+        s.quote_ok = quote_in_source(s.quote, sources[s.source - 1].text)
+    # "Answerable" with nothing stated has no citation, so it is treated as a refusal.
+    answerable = bool(reply["answerable"] and statements)
+    return Answer(
+        answerable,
+        statements if answerable else [],
+        sources,
+        time.perf_counter() - started,
+        usage,
+    )
