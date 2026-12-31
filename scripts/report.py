@@ -38,7 +38,10 @@ LABELS = {
         "numbers_supported": "Answers whose numbers all appear in the cited source",
         "statements_supported": "Statements supported, according to the LLM judge",
         "judge": "Judge test pairs",
-        "right": "Judge was right",
+        "right": "Judge was right (per question)",
+        "pairs": "pairs",
+        "cpu": "LLM on CPU",
+        "gpu": "LLM on RTX 3060",
         "true": "True statement, right passage",
         "altered": "One fact altered",
         "other": "Passage from another question",
@@ -64,7 +67,10 @@ LABELS = {
         "numbers_supported": "Respostas com todos os números presentes na fonte citada",
         "statements_supported": "Afirmações sustentadas, segundo o LLM juiz",
         "judge": "Pares de teste do juiz",
-        "right": "Juiz acertou",
+        "right": "Juiz acertou (por pergunta)",
+        "pairs": "pares",
+        "cpu": "LLM na CPU",
+        "gpu": "LLM na RTX 3060",
         "true": "Afirmação verdadeira, trecho certo",
         "altered": "Um fato alterado",
         "other": "Trecho de outra pergunta",
@@ -131,7 +137,7 @@ def latency_table(lang: str) -> str:
     """End-to-end timings of the running application."""
     t = LABELS[lang]
     runs = [read(f"latency_{name}.json") for name in ("cpu", "llm-gpu")]
-    heads = [f"{r['hardware']} (n={r['questions']})" for r in runs]
+    heads = [f"{t[k]} (n={r['questions']})" for k, r in zip(("cpu", "gpu"), runs, strict=True)]
     lines = [f"| {t['part']} | {' | '.join(heads)} |", "|---|---|---|"]
     for part in ("retrieval", "generation", "total"):
         cells = [f"{r['seconds'][part]['p50']:.1f} / {r['seconds'][part]['p95']:.1f}" for r in runs]
@@ -167,21 +173,68 @@ def judge_table(lang: str) -> str:
     t = LABELS[lang]
     lines = [f"| {t['judge']} | {t['right']} |", "|---|---|"]
     for kind, value in read("judge_validation.json")["accuracy_by_kind"].items():
-        lines.append(f"| {t[kind]} | {percent(value)} |")
+        lines.append(f"| {t[kind]} | {percent(value)}, {value['pairs']} {t['pairs']} |")
+    return "\n".join(lines)
+
+
+def corrections_table() -> str:
+    """Every published number that a correction changed, old and new."""
+    lines = ["| Result | Before | After |", "|---|---|---|"]
+    for name in ("judge_validation", "judge_test"):
+        old, new = read(f"round1/{name}.json"), read(f"{name}.json")
+        if name == "judge_validation":
+            for kind, value in new["accuracy_by_kind"].items():
+                before = percent(old["accuracy_by_kind"][kind])
+                lines.append(f"| Judge right, {kind} pairs | {before} | {percent(value)} |")
+            continue
+        for config in new:
+            for metric in ("statements_supported", "answers_fully_supported"):
+                cells = [percent(x[config][metric]) for x in (old, new)]
+                lines.append(f"| Judge, test, {config}, {metric} | {' | '.join(cells)} |")
+    for split in ("tune", "test"):
+        old, new = read(f"round1/answers_{split}.json"), read(f"answers_{split}.json")
+        changed = 0
+        for config in new:
+            for metric, value in new[config]["metrics"].items():
+                if value != old[config]["metrics"][metric]:
+                    changed += 1
+                    before = percent(old[config]["metrics"][metric])
+                    lines.append(
+                        f"| Answers, {split}, {config}, {metric} | {before} | {percent(value)} |"
+                    )
+        if not changed:
+            lines.append(f"| Answers, {split}, all metrics | no change | no change |")
+    old, new = read("round1/retrieval_tune.json")["rows"], read("retrieval_tune.json")["rows"]
+    for config, row in new.items():
+        pairs = [
+            (m, old[config]["summary"][m]["mean"], row["summary"][m]["mean"])
+            for m in ("recall@budget", "recall@5", "ndcg@10")
+        ]
+        lines += [
+            f"| Retrieval, tune, {config}, {m} | {a:.3f} | {b:.3f} |" for m, a, b in pairs if a != b
+        ]
     return "\n".join(lines)
 
 
 def main() -> int:
-    """Rewrite or check both READMEs."""
+    """Rewrite or check the documents with generated tables."""
     stale = 0
-    for file, lang in (("README.md", "en"), ("README.pt-BR.md", "pt")):
-        blocks = {
-            "retrieval-tune": retrieval_table("tune", lang),
-            "retrieval-test": retrieval_table("test", lang),
-            "answers-test": answers_table("test", lang),
-            "judge": judge_table(lang),
-            "latency": latency_table(lang),
-        }
+    for file, lang in (
+        ("README.md", "en"),
+        ("README.pt-BR.md", "pt"),
+        ("docs/CORRECTIONS.md", ""),
+    ):
+        blocks = (
+            {"corrections": corrections_table()}
+            if not lang
+            else {
+                "retrieval-tune": retrieval_table("tune", lang),
+                "retrieval-test": retrieval_table("test", lang),
+                "answers-test": answers_table("test", lang),
+                "judge": judge_table(lang),
+                "latency": latency_table(lang),
+            }
+        )
         path = ROOT / file
         text = path.read_text(encoding="utf-8")
         for name, table in blocks.items():
