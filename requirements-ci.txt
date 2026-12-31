@@ -1,0 +1,14 @@
+beautifulsoup4
+fastapi
+httpx
+httpx2
+lxml
+mypy
+numpy
+pypdfium2
+pytest
+pyyaml
+qdrant-client
+ruff
+types-PyYAML
+uvicorn
