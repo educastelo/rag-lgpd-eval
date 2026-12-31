@@ -29,7 +29,7 @@ a { color:var(--accent) }
 <body>
 <main>
 <h1>LGPD, guias da ANPD e AI Act</h1>
-<p class="note">Respostas geradas por um modelo local, sempre com a fonte. Não é aconselhamento jurídico e pode errar: confira o trecho citado.</p>
+<p class="note">Respostas geradas por um modelo local, sempre com a fonte. Não é aconselhamento jurídico e pode errar. A conferência automática só diz que o trecho citado existe, não que a afirmação esteja certa: leia o trecho.</p>
 <form id="form"><input id="q" aria-label="Pergunta" minlength="5" maxlength="500" required placeholder="Ex.: Qual é o teto da multa por infração à LGPD?"><button>Perguntar</button></form>
 <div id="out" aria-live="polite"></div>
 </main>
@@ -38,10 +38,15 @@ const out = document.getElementById("out"), form = document.getElementById("form
 // Everything from the server is inserted as text, never as HTML: model output is untrusted.
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
 function highlighted(text, quotes) {
-  const box = el("div", "text"); let rest = text;
-  for (const q of quotes) { const i = rest.indexOf(q); if (i < 0) continue;
-    box.append(rest.slice(0, i), el("mark", "", q)); rest = rest.slice(i + q.length); }
-  box.append(rest); return box;
+  // Positions first, then one pass in text order: quotes may come in any order and overlap.
+  const lower = text.toLowerCase(), spans = [];
+  for (const q of quotes) for (const part of q.split(/\(?\.\.\.\)?|…/)) {
+    const p = part.trim().toLowerCase(), i = p ? lower.indexOf(p) : -1; if (i >= 0) spans.push([i, i + p.length]); }
+  spans.sort((a, b) => a[0] - b[0]);
+  const box = el("div", "text"); let at = 0;
+  for (const [i, j] of spans) { if (j <= at) continue; const from = Math.max(i, at);
+    box.append(text.slice(at, from), el("mark", "", text.slice(from, j))); at = j; }
+  box.append(text.slice(at)); return box;
 }
 form.addEventListener("submit", async (ev) => {
   ev.preventDefault(); const button = form.querySelector("button"); button.disabled = true;
@@ -53,7 +58,7 @@ form.addEventListener("submit", async (ev) => {
     if (!data.answerable) card.append(el("p", "claim", data.answer));
     for (const s of data.statements) {
       const src = data.sources[s.source - 1], p = el("p", "claim", `${s.text} [${s.source}]`);
-      p.append(el("span", s.quote_ok ? "quote" : "quote bad", (s.quote_ok ? "" : "Atenção: trecho não encontrado literalmente na fonte. ") + `"${s.quote}" (${src.document}, ${src.label})`));
+      p.append(el("span", s.alert ? "quote bad" : "quote", (s.alert ? `Atenção: ${s.alert} ` : "") + `"${s.quote}" (${src.document}, ${src.label})`));
       card.append(p);
     }
     const list = el("div", "card");
@@ -67,9 +72,10 @@ form.addEventListener("submit", async (ev) => {
   } catch (e) { out.replaceChildren(el("p", "bad", `Erro: ${e.message}`)); }
   button.disabled = false;
 });
-// A link such as /?q=... asks right away, so a question can be shared.
+// /?q=... only fills the field. Asking takes a click, so a link cannot make the page show an answer
+// its author planted in the question.
 const shared = new URLSearchParams(location.search).get("q");
-if (shared) { document.getElementById("q").value = shared; form.requestSubmit(); }
+if (shared) document.getElementById("q").value = shared.slice(0, 500);
 </script>
 </body>
 </html>

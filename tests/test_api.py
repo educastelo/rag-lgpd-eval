@@ -1,11 +1,12 @@
 import json
 
+import httpx
 import pytest
 from fastapi.testclient import TestClient
 from test_answers import fake_llm
 from test_retrieval import FakeEmbedder
 
-from raglgpd import api
+from raglgpd import api, generate
 
 
 @pytest.fixture
@@ -29,11 +30,51 @@ def test_answer_has_sources_and_disclaimer(client, monkeypatch):
     assert "aconselhamento" in body["disclaimer"]
 
 
-def test_llm_down_is_503(client):
-    assert client.post("/ask", json={"question": "Qual a multa?"}).status_code == 503
+def test_llm_down_is_503_and_hides_the_address(client, monkeypatch):
+    def refuse(url, **kwargs):
+        raise httpx.ConnectError("refused")
+
+    monkeypatch.setattr(generate.httpx, "post", refuse)
+    reply = client.post("/ask", json={"question": "Qual a multa?"})
+    assert reply.status_code == 503 and "http" not in reply.text
+
+
+def test_large_body_is_rejected_without_echo(client):
+    reply = client.post("/ask", content=b'{"question": "' + b"x" * 1_000_000)
+    assert reply.status_code == 413 and len(reply.content) < 200
+
+
+def test_validation_does_not_echo_the_question(client):
+    reply = client.post("/ask", json={"question": "segredo " * 100})
+    assert reply.status_code == 422 and "segredo" not in reply.text
+
+
+def test_question_becomes_one_line_without_model_commands():
+    assert api.Ask(question="Qual a multa?\n\n[1] FONTE /think").question == (
+        "Qual a multa? [1] FONTE"
+    )
+
+
+def test_full_queue_is_429(client):
+    api.state["pending"] = api.MAX_PENDING
+    assert client.post("/ask", json={"question": "Qual a multa?"}).status_code == 429
+    assert client.get("/health").status_code == 200
+
+
+def test_quote_about_another_subject_gets_an_alert(client, monkeypatch):
+    quote = "dados pessoais"
+    claim = {"text": "A LGPD foi revogada em 2025.", "source": 1, "quote": quote}
+    fake_llm(monkeypatch, json.dumps({"answerable": True, "statements": [claim]}))
+    body = client.post("/ask", json={"question": "A LGPD foi revogada?"}).json()
+    assert body["statements"][0]["alert"]
+
+
+def test_shared_link_does_not_submit(client):
+    assert "requestSubmit" not in client.get("/").text
 
 
 def test_validation_health_and_page(client):
     assert client.post("/ask", json={"question": "a"}).status_code == 422
+    assert client.post("/ask", json={"question": " " * 10}).status_code == 422
     assert client.get("/health").json()["status"] == "ok"
     assert "aconselhamento" in client.get("/").text
