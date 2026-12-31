@@ -25,7 +25,7 @@ from raglgpd.retrieve import Retriever, take_budget
 DISCLAIMER = (
     "Projeto de demonstração. Não é aconselhamento jurídico e pode errar: confira sempre a fonte."
 )
-RETRIEVAL = os.environ.get("RETRIEVAL", "structural+header+hybrid")
+RETRIEVAL = os.environ.get("RETRIEVAL", "structural+header+rerank")
 
 state: dict[str, Any] = {}
 # The models are not thread-safe, and one local LLM answers one question at a time anyway.

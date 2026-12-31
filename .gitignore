@@ -8,3 +8,4 @@ data/
 models/
 logs/
 .env
+.venv-gpu/

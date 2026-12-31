@@ -22,4 +22,5 @@ RERANK_REVISION = "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e"
 
 LLM_URL = os.environ.get("LLM_URL", "http://127.0.0.1:8081")
 QDRANT_URL = os.environ.get("QDRANT_URL", "")
+DEVICE = os.environ.get("RAG_DEVICE", "cpu")
 THREADS = int(os.environ.get("OMP_NUM_THREADS", "6"))

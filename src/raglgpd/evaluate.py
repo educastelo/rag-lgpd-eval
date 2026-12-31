@@ -20,7 +20,9 @@ from raglgpd.metrics import bootstrap, ndcg, recall, reciprocal_rank
 from raglgpd.models import Embedder, Reranker
 from raglgpd.retrieve import RetrievalConfig, Retriever, take_budget
 
-BUDGET_WORDS = 1000
+# A multiple of every fixed size tested (100, 200, 400). With 1000, 400-word chunks could only use
+# 800 words and looked worse than they are.
+BUDGET_WORDS = 1200
 BASELINE = "baseline"
 
 # Each group changes one thing. Every row states what it is compared with, because "hybrid on

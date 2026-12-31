@@ -15,6 +15,7 @@ def client(monkeypatch, corpus, tmp_path):
     monkeypatch.setattr(api, "CORPUS_FILE", present)
     monkeypatch.setattr(api, "load", lambda: corpus)
     monkeypatch.setattr(api, "Embedder", FakeEmbedder)
+    monkeypatch.setattr(api, "RETRIEVAL", "structural+header")
     with TestClient(api.app) as test_client:
         yield test_client
 

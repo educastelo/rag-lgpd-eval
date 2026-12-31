@@ -12,6 +12,7 @@ import numpy as np
 
 from raglgpd.config import (
     CACHE_DIR,
+    DEVICE,
     EMBED_MODEL,
     EMBED_REVISION,
     RERANK_MODEL,
@@ -33,7 +34,7 @@ class Embedder:
             from sentence_transformers import SentenceTransformer
 
             torch.set_num_threads(THREADS)
-            self._model = SentenceTransformer(EMBED_MODEL, revision=EMBED_REVISION, device="cpu")
+            self._model = SentenceTransformer(EMBED_MODEL, revision=EMBED_REVISION, device=DEVICE)
             # Longer inputs cost quadratic time; the largest chunk tested is far below this.
             self._model.max_seq_length = 1024
         return np.asarray(
@@ -80,7 +81,7 @@ class Reranker:
 
             torch.set_num_threads(THREADS)
             self._model = CrossEncoder(
-                RERANK_MODEL, revision=RERANK_REVISION, device="cpu", max_length=1024
+                RERANK_MODEL, revision=RERANK_REVISION, device=DEVICE, max_length=1024
             )
         scores = self._model.predict([(query, t) for t in texts], batch_size=8)
         return [float(s) for s in scores]
