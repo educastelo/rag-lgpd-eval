@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 import csv
+import io
 import json
 import random
 import re
 from collections import defaultdict
 from dataclasses import dataclass
+from pathlib import Path
 
 import yaml
 
@@ -94,29 +96,54 @@ def facts_present(facts: list[str], text: str) -> float:
 
 
 def check(corpus: dict[str, Document]) -> None:
-    """Validate quotes and regular expressions, and write the review spreadsheet."""
+    """Validate quotes and regular expressions. Reads only: it never touches the review sheet."""
     questions = load_questions(corpus)
-    raw = {q["id"]: q for q in yaml.safe_load(QUESTIONS.read_text("utf-8"))["questions"]}
     for q in questions:
         if q.answerable and facts_present(q.facts, q.answer) < 1:
             raise ValueError(f"{q.id}: the expected answer does not satisfy its own facts")
+    print(f"{len(questions)} questions, all quotes found")
+
+
+GENERATED = ["id", "conjunto", "tipo", "pergunta", "resposta_esperada", "trechos_de_origem"]
+HUMAN = ["pergunta_ok", "resposta_ok", "trecho_ok", "comentario"]
+CHANGED = "[gabarito alterado depois desta revisão]"
+
+
+def read_review(path: Path) -> dict[str, dict[str, str]]:
+    """Read a sheet, also after a spreadsheet program changed its encoding or separator."""
+    data = path.read_bytes()
+    try:
+        text = data.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        text = data.decode("cp1252")
+    header = text.split("\n", 1)[0]
+    delimiter = max(";,\t", key=header.count)
+    rows = list(csv.DictReader(io.StringIO(text, newline=""), delimiter=delimiter))
+    if not rows or set(rows[0]) < {"id", *HUMAN}:
+        raise ValueError(f"{path.name}: unexpected columns; nothing was changed")
+    return {row["id"]: {k: v or "" for k, v in row.items() if k} for row in rows}
+
+
+def write_review(corpus: dict[str, Document], refresh: bool = False) -> None:
+    """Write the sheet for human review, never losing what a person typed.
+
+    An existing sheet is only updated with `refresh`, which keeps the human columns. When the
+    expected answer changed after a review, the old marks stay and the comment says so.
+    """
+    if REVIEW_FILE.exists() and not refresh:
+        raise FileExistsError(f"{REVIEW_FILE.name} exists; use --refresh to update and keep marks")
+    old = read_review(REVIEW_FILE) if REVIEW_FILE.exists() else {}
+    questions = load_questions(corpus)
+    orphans = {i for i, r in old.items() if any(r[c].strip() for c in HUMAN)}
+    orphans -= {q.id for q in questions}
+    if orphans:
+        raise ValueError(f"reviewed questions no longer exist: {sorted(orphans)}")
+    raw = {q["id"]: q for q in yaml.safe_load(QUESTIONS.read_text("utf-8"))["questions"]}
     split = load_split()
-    with REVIEW_FILE.open("w", encoding="utf-8-sig", newline="") as handle:
+    temporary = REVIEW_FILE.with_suffix(".tmp")
+    with temporary.open("w", encoding="utf-8-sig", newline="") as handle:
         writer = csv.writer(handle, delimiter=";")
-        writer.writerow(
-            [
-                "id",
-                "conjunto",
-                "tipo",
-                "pergunta",
-                "resposta_esperada",
-                "trechos_de_origem",
-                "pergunta_ok",
-                "resposta_ok",
-                "trecho_ok",
-                "comentario",
-            ]
-        )
+        writer.writerow(GENERATED + HUMAN)
         for q in questions:
             quotes = []
             for piece, spans in zip(raw[q.id].get("evidence", []), q.evidence, strict=True):
@@ -125,10 +152,18 @@ def check(corpus: dict[str, Document]) -> None:
                 quotes.append(f"[{name}, {unit.label}] {' '.join(piece[0]['quote'].split())}")
             answer = q.answer or f"(sem resposta no corpus) {raw[q.id]['why']}"
             part = next(name for name, ids in split.items() if q.id in ids)
-            writer.writerow(
-                [q.id, part, q.type, q.question, answer, " | ".join(quotes), "", "", "", ""]
+            new = [q.id, part, q.type, q.question, answer, " | ".join(quotes)]
+            before = old.get(q.id, {})
+            human = [before.get(c, "") for c in HUMAN]
+            # Line endings are ignored because spreadsheet programs rewrite them.
+            same = all(
+                before.get(c, "").split() == v.split() for c, v in zip(GENERATED, new, strict=True)
             )
-    print(f"{len(questions)} questions, all quotes found; review sheet: {REVIEW_FILE.name}")
+            if any(h.strip() for h in human) and not same and CHANGED not in human[-1]:
+                human[-1] = f"{CHANGED} {human[-1]}".strip()
+            writer.writerow(new + human)
+    temporary.replace(REVIEW_FILE)
+    print(f"review sheet: {REVIEW_FILE.name}")
 
 
 def make_split(questions: list[Question]) -> dict[str, list[str]]:

@@ -14,7 +14,7 @@ questions:
   type: single
   question: Qual é o teto da multa simples que a ANPD pode aplicar por infração à LGPD?
   answer: Até 2% do faturamento no Brasil no último exercício, sem tributos, limitada a R$ 50 milhões por infração.
-  facts: ['2 ?%|dois por cento', '50\.000\.000|50 milhoes|cinquenta milhoes']
+  facts: ['\b2 ?%|dois por cento', '50\.000\.000|50 milhoes|cinquenta milhoes']
   evidence:
   - [{doc: lgpd, quote: "II - multa simples, de até 2% (dois por cento) do faturamento da pessoa jurídica de direito privado, grupo ou conglomerado no Brasil no seu último exercício, excluídos os tributos, limitada, no total, a R$ 50.000.000,00 (cinquenta milhões de reais) por infração;"}]
 - id: q02
@@ -56,10 +56,13 @@ questions:
 - id: q07
   type: single
   question: É preciso autorização dos pais para tratar dados de crianças?
-  answer: Sim, consentimento específico e em destaque de pelo menos um dos pais ou do responsável legal, com exceções previstas no art. 14.
-  facts: ['consentimento', 'pais|responsavel']
+  # Corrected after the test run (this is a tuning question). The first version said "yes" from
+  # art. 14 alone and ignored ANPD Statement 1/2023, reproduced in the guide.
+  answer: Nem sempre. O art. 14, § 1º, da LGPD prevê o consentimento de um dos pais ou do responsável, mas o Enunciado ANPD nº 1/2023 admite qualquer hipótese legal dos arts. 7º ou 11, desde que prevaleça o melhor interesse da criança.
+  facts: ['pais|responsavel', 'hipotese', 'melhor interesse']
   evidence:
   - [{doc: lgpd, quote: "O tratamento de dados pessoais de crianças deverá ser realizado com o consentimento específico e em destaque dado por pelo menos um dos pais ou pelo responsável legal."}]
+  - [{doc: guia_legitimo_interesse, quote: "O tratamento de dados pessoais de crianças e adolescentes poderá ser realizado com base nas hipóteses legais previstas no art. 7º ou no art. 11 da Lei Geral de Proteção de Dados Pessoais"}]
 - id: q08
   type: single
   question: A LGPD vale para uso de dados com finalidade só jornalística?
@@ -108,7 +111,7 @@ questions:
   type: single
   question: Qual é a multa máxima no AI Act para quem usa uma prática de IA proibida?
   answer: Até 35 milhões de euros ou, para empresas, até 7% do volume de negócios anual mundial, o que for mais elevado.
-  facts: ['35 ?000 ?000|35\.000\.000|35 milhoes', '7 ?%']
+  facts: ['35 ?000 ?000|35\.000\.000|35 milhoes', '\b7 ?%']
   evidence:
   - [{doc: ai_act, quote: "O incumprimento da proibição das práticas de IA a que se refere o artigo 5.º fica sujeito a coimas num montante que pode ir até 35 000 000 EUR ou, se o infrator for uma empresa, até 7 % do seu volume de negócios anual a nível mundial"}]
 - id: q15
@@ -288,7 +291,7 @@ questions:
   type: cross
   question: Compare a multa máxima por infração na LGPD com a multa máxima do AI Act por práticas proibidas.
   answer: LGPD, até 2% do faturamento no Brasil, limitada a R$ 50 milhões por infração. AI Act, até 35 milhões de euros ou 7% do volume de negócios mundial, o que for maior.
-  facts: ['50\.000\.000|50 milhoes|cinquenta milhoes', '35 ?000 ?000|35\.000\.000|35 milhoes', '7 ?%']
+  facts: ['50\.000\.000|50 milhoes|cinquenta milhoes', '35 ?000 ?000|35\.000\.000|35 milhoes', '\b7 ?%']
   evidence:
   - [{doc: lgpd, quote: "limitada, no total, a R$ 50.000.000,00 (cinquenta milhões de reais) por infração;"}]
   - [{doc: ai_act, quote: "pode ir até 35 000 000 EUR ou, se o infrator for uma empresa, até 7 % do seu volume de negócios anual a nível mundial"}]
