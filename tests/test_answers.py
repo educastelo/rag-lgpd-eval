@@ -6,12 +6,19 @@ import pytest
 from raglgpd import generate
 from raglgpd.chunking import chunk_corpus
 from raglgpd.dataset import facts_present, locate
-from raglgpd.evaluate_answers import unsupported_numbers
-from raglgpd.generate import REFUSAL, answer, quote_in_source, schema
-from raglgpd.judge import corrupt
+from raglgpd.generate import (
+    REFUSAL,
+    UNREADABLE,
+    answer,
+    quote_in_source,
+    schema,
+    unsupported_numbers,
+    weak_support,
+)
+from raglgpd.judge import by_question
 
 
-def fake_llm(monkeypatch, content: str) -> None:
+def fake_llm(monkeypatch, content: str | None) -> None:
     def post(url, **kwargs):
         body = {"choices": [{"message": {"content": content}}], "usage": {}}
         return httpx.Response(200, json=body, request=httpx.Request("POST", url))
@@ -43,7 +50,7 @@ def test_cited_answer(monkeypatch, corpus):
 
 @pytest.mark.parametrize(
     "content",
-    ['{"answerable": false, "statements": []}', '{"answerable": true, "statements": []}', '{"ans'],
+    ['{"answerable": false, "statements": []}', '{"answerable": true, "statements": []}'],
 )
 def test_refusals(monkeypatch, corpus, content):
     fake_llm(monkeypatch, content)
@@ -68,6 +75,45 @@ def test_locate_is_literal_but_whitespace_tolerant(corpus):
     assert locate("dados sensíveis", corpus, "law") == []
 
 
-def test_corrupt_changes_the_meaning():
-    assert corrupt("Em até 15 dias.") == "Em até 46 dias."
-    assert corrupt("Não, é proibido.") == "Sim, é proibido."
+def test_judge_interval_counts_questions_not_statements():
+    rows = [{"id": "a", "ok": 1}, {"id": "a", "ok": 1}, {"id": "a", "ok": 1}, {"id": "b", "ok": 0}]
+    result = by_question(rows, "ok")
+    assert result["n"] == 2 and result["mean"] == 0.5
+
+
+@pytest.mark.parametrize(
+    ("quote", "source", "expected"),
+    [
+        ("serão considerados dados pessoais", "não serão considerados dados pessoais", False),
+        ("não serão considerados dados pessoais", "não serão considerados dados pessoais", True),
+        ("dados", "dados pessoais", False),
+        ("nos termos do artigo 5º", "nos termos do artigo 5.º, n.º 1", True),
+        ("não ... pode tratar dados", "pode tratar dados, caso não haja lei", False),
+    ],
+)
+def test_quote_check_rejects_misleading_cuts(quote, source, expected):
+    assert quote_in_source(quote, source) is expected
+
+
+def test_numbers_need_their_scale():
+    assert unsupported_numbers("em 50 dias", "R$ 50.000.000,00") == ["50"]
+    assert unsupported_numbers("50.000.000", "50 milhões") == []
+    assert unsupported_numbers("2,5%", "2,50%") == []
+
+
+def test_weak_support_notices_another_subject_only():
+    veto = "LGPD, art. 59 Art. 59. (VETADO)."
+    assert weak_support("A LGPD foi revogada em 2025", veto)
+    rule = "O operador responde solidariamente pelos danos causados pelo tratamento"
+    assert not weak_support("O operador responde solidariamente pelos danos", rule)
+
+
+def test_null_content_is_not_reported_as_a_refusal(monkeypatch, corpus):
+    fake_llm(monkeypatch, None)
+    result = answer("Pergunta", chunk_corpus(corpus, "structural", 100), corpus)
+    assert not result.answerable and result.text == UNREADABLE
+
+
+@pytest.mark.parametrize(("text", "expected"), [("até 2%", 1), ("até 12%", 0)])
+def test_number_patterns_need_a_boundary(text, expected):
+    assert facts_present([r"\b2 ?%"], text) == expected

@@ -7,6 +7,7 @@ passages are offsets too, so they do not depend on how the text was split.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import warnings
@@ -17,7 +18,7 @@ from dataclasses import asdict, dataclass, field
 import yaml
 from bs4 import BeautifulSoup, Tag, XMLParsedAsHTMLWarning
 
-from raglgpd.config import CORPUS_FILE, MANIFEST, RAW_DIR
+from raglgpd.config import CORPUS_FILE, LOCKFILE, MANIFEST, RAW_DIR
 
 # The EUR-Lex file is XHTML; the HTML parser reads it well and keeps one code path.
 warnings.filterwarnings("ignore", category=XMLParsedAsHTMLWarning)
@@ -209,13 +210,14 @@ def parse_pdf(path: str, doc: Document) -> None:
             for line in lines
             if line not in running and not re.fullmatch(r"\d{1,3}( de \d+)?", line)
         ]
-        # Covers, credits and tables of contents would only add noise to retrieval.
+        # Covers and tables of contents only add noise. Page 3 of the guides holds the credits and
+        # is still indexed: this was noticed after the test, whose corpus is frozen (see README).
         if number <= 2 or any(re.match(r"^(sum[áa]rio|índice)$", x, re.IGNORECASE) for x in lines):
             continue
         doc.add_unit(f"p. {number}", "", _join_lines(kept))
 
 
-def build() -> list[Document]:
+def build(update_lock: bool = False) -> list[Document]:
     """Parse all raw files and write `data/corpus.json`."""
     documents: list[Document] = []
     for spec in yaml.safe_load(MANIFEST.read_text(encoding="utf-8"))["documents"]:
@@ -233,6 +235,10 @@ def build() -> list[Document]:
     CORPUS_FILE.write_text(
         json.dumps([asdict(d) for d in documents], ensure_ascii=False), encoding="utf-8"
     )
+    if update_lock:
+        lock = json.loads(LOCKFILE.read_text())
+        lock["corpus_json"] = {"sha256": hashlib.sha256(CORPUS_FILE.read_bytes()).hexdigest()}
+        LOCKFILE.write_text(json.dumps(lock, indent=2, ensure_ascii=False) + "\n")
     return documents
 
 

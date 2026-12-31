@@ -11,7 +11,7 @@ from qdrant_client import QdrantClient, models
 
 from raglgpd.bm25 import BM25
 from raglgpd.chunking import Chunk, chunk_corpus
-from raglgpd.config import QDRANT_URL
+from raglgpd.config import EMBED_REVISION, QDRANT_URL
 from raglgpd.ingest import Document
 from raglgpd.models import Embedder, Reranker
 
@@ -64,8 +64,10 @@ class Retriever:
         # The in-process client scans exactly, and so does a server at this size (its HNSW index
         # only starts above 10k vectors), so evaluation and app return the same ranking.
         self.client = QdrantClient(url=QDRANT_URL) if QDRANT_URL else QdrantClient(":memory:")
-        # The name depends on the content, so a changed corpus can never hit a stale index.
-        digest = hashlib.sha256("\x00".join(self.texts).encode()).hexdigest()[:12]
+        # The name depends on the content, and the model, so neither can hit a stale index.
+        digest = hashlib.sha256("\x00".join([EMBED_REVISION, *self.texts]).encode()).hexdigest()[
+            :12
+        ]
         self.collection = f"chunks_{digest}"
         if self.client.collection_exists(self.collection):
             if self.client.count(self.collection).count == len(self.texts):

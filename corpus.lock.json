@@ -42,10 +42,13 @@
     "retrieved_at": "2026-12-31T04:17:52+00:00"
   },
   "ai_act": {
-    "url": "http://publications.europa.eu/resource/celex/02024R1689-20260727",
+    "url": "https://publications.europa.eu/resource/celex/02024R1689-20260727",
     "sha256": "fdd8f697da164883b1e99b89800171899a5de1476ae6016995b6a54a6ed95e24",
     "bytes": 945742,
     "last_modified": "Tue, 11 Aug 2026 19:59:42 GMT",
     "retrieved_at": "2026-12-31T04:19:55+00:00"
+  },
+  "corpus_json": {
+    "sha256": "e814b9a49a4ddc95c8689fb32e4aa3461a5810534afd079147d8d4deab9501c0"
   }
 }

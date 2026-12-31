@@ -14,7 +14,7 @@ import urllib.request
 
 import yaml
 
-from raglgpd.config import LOCKFILE, MANIFEST, RAW_DIR
+from raglgpd.config import CORPUS_FILE, LOCKFILE, MANIFEST, RAW_DIR
 
 USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64) rag-lgpd-eval corpus downloader"
 MAGIC = {"anpd_pdf": b"%PDF", "planalto_html": b"Art. 5", "eurlex_html": b'id="art_5"'}
@@ -36,8 +36,18 @@ def stable(body: bytes, parser: str) -> bytes:
     return body[: end + len(b"</html>")] if parser == "planalto_html" and end >= 0 else body
 
 
-def main(update_lock: bool = False) -> int:
-    """Download every document; return the number that differ from the lock file."""
+def verify_corpus() -> None:
+    """Refuse to evaluate on a corpus different from the one behind the published numbers."""
+    expected = json.loads(LOCKFILE.read_text())["corpus_json"]["sha256"]
+    if hashlib.sha256(CORPUS_FILE.read_bytes()).hexdigest() != expected:
+        raise RuntimeError(
+            "data/corpus.json differs from corpus.lock.json: a publisher changed a document. "
+            "Run `rag ingest --update-lock` to accept it; the results will not be comparable."
+        )
+
+
+def main(update_lock: bool = False, refresh: bool = False) -> int:
+    """Download every missing document; return the number that differ from the lock file."""
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     documents = yaml.safe_load(MANIFEST.read_text(encoding="utf-8"))["documents"]
     lock = json.loads(LOCKFILE.read_text()) if LOCKFILE.exists() else {}
@@ -49,12 +59,19 @@ def main(update_lock: bool = False) -> int:
         if locked and present == locked["sha256"]:
             print(f"{doc['id']}: already present")
             continue
+        if present and not refresh:
+            # Fetching again would not bring the old version back, and would fail offline.
+            changed += 1
+            print(f"{doc['id']}: WARNING local copy differs from the lock; kept", file=sys.stderr)
+            continue
         body, modified = fetch(doc["url"], doc.get("headers", {}))
         # gov.br serves an HTML page with status 200 when a file moves, so check the content.
         if MAGIC[doc["parser"]] not in body:
             raise RuntimeError(f"{doc['id']}: unexpected content at {doc['url']}")
         body = stable(body, doc["parser"])
-        target.write_bytes(body)
+        temporary = target.with_suffix(".tmp")
+        temporary.write_bytes(body)
+        temporary.replace(target)
         digest = hashlib.sha256(body).hexdigest()
         if locked and locked["sha256"] != digest:
             changed += 1

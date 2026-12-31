@@ -12,7 +12,8 @@ CORPUS_FILE = ROOT / "data" / "corpus.json"
 MANIFEST = ROOT / "corpus.yaml"
 LOCKFILE = ROOT / "corpus.lock.json"
 QUESTIONS = ROOT / "eval" / "questions.yaml"
-RESULTS = ROOT / "results"
+# Point this elsewhere to reproduce a run without touching the published results.
+RESULTS = Path(os.environ.get("RAG_RESULTS", ROOT / "results"))
 
 # Revisions are pinned because a silent model update would change every number in the README.
 EMBED_MODEL = "BAAI/bge-m3"

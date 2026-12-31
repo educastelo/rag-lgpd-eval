@@ -2,9 +2,9 @@
  "baseline": {
   "metrics": {
    "citation_precision": {
-    "mean": 0.5666666666666667,
-    "low": 0.36666666666666664,
-    "high": 0.7666666666666667,
+    "mean": 0.6,
+    "low": 0.4,
+    "high": 0.8,
     "n": 15
    },
    "citation_recall": {
@@ -64,7 +64,7 @@
     "wrong_refusal": 0.0,
     "evidence_in_context": 1.0,
     "correct": 1.0,
-    "citation_precision": 0.5,
+    "citation_precision": 1.0,
     "citation_recall": 1.0,
     "quote_literal": 0.5,
     "numbers_supported": 1.0
@@ -234,8 +234,8 @@
     "n": 18
    },
    "citation_recall": {
-    "mean": 0.9722222222222222,
-    "low": 0.9166666666666666,
+    "mean": 0.9444444444444444,
+    "low": 0.8611111111111112,
     "high": 1.0,
     "n": 18
    },
@@ -295,7 +295,7 @@
     "evidence_in_context": 1.0,
     "correct": 0.0,
     "citation_precision": 1.0,
-    "citation_recall": 1.0,
+    "citation_recall": 0.5,
     "quote_literal": 1.0,
     "numbers_supported": 1.0
    },

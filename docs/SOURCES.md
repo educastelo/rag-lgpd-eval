@@ -8,7 +8,7 @@ the publisher's own page on 2026-12-31.
 | Document | Version | Origin | Licence or legal status | In this repository |
 |---|---|---|---|---|
 | LGPD, Law 13.709/2018 | Compiled text, already including the 2026 amendments (Law 15.352/2026) | [planalto.gov.br](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm) | Texts of laws are not protected by copyright: [Law 9.610/1998, art. 8](https://www.planalto.gov.br/ccivil_03/leis/l9610.htm) | Script and short quotes |
-| EU AI Act, Regulation (EU) 2024/1689, Portuguese | Consolidated text of 2026-07-27, CELEX 02024R1689-20260727 | [Publications Office](http://publications.europa.eu/resource/celex/02024R1689-20260727) | Commercial and non-commercial reuse allowed: [EUR-Lex legal notice](https://eur-lex.europa.eu/content/legal-notice/legal-notice.html) and Decision 2011/833/EU. © European Union, 1998-2026 | Script and short quotes |
+| EU AI Act, Regulation (EU) 2024/1689, Portuguese | Consolidated text of 2026-07-27, CELEX 02024R1689-20260727 | [Publications Office](https://publications.europa.eu/resource/celex/02024R1689-20260727) | Commercial and non-commercial reuse allowed: [EUR-Lex legal notice](https://eur-lex.europa.eu/content/legal-notice/legal-notice.html) and Decision 2011/833/EU. © European Union, 1998-2026 | Script and short quotes |
 | ANPD guide, processing agents and DPO | v2.0, Apr 2022 | [gov.br/anpd](https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes) | Site notice: CC BY-ND 3.0. No licence printed in the PDF | Script and short quotes |
 | ANPD guide, information security for small agents | v1.0, Oct 2021 | same page | same | same |
 | ANPD guide, cookies | v1.0, Oct 2022 | same page | same | same |

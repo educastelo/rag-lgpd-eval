@@ -22,6 +22,8 @@ from raglgpd.config import LLM_URL
 from raglgpd.ingest import Document
 
 REFUSAL = "Não encontrei resposta para essa pergunta nos documentos consultados."
+# Different from a refusal: here nobody knows whether the documents have the answer.
+UNREADABLE = "O modelo não conseguiu concluir a resposta. Tente reformular a pergunta."
 
 SYSTEM = """Você responde perguntas sobre a LGPD, guias da ANPD e o Regulamento Europeu de IA \
 usando SOMENTE as fontes numeradas fornecidas.
@@ -62,6 +64,8 @@ class Answer:
     @property
     def text(self) -> str:
         """Readable answer with inline source numbers."""
+        if self.usage.get("truncated"):
+            return UNREADABLE
         if not self.answerable:
             return REFUSAL
         return " ".join(f"{s.text} [{s.source}]" for s in self.statements)
@@ -95,19 +99,76 @@ def schema(n_sources: int) -> dict[str, Any]:
     }
 
 
+# A quote shorter than this proves nothing: almost any passage contains the word "dados".
+MIN_QUOTE_WORDS = 3
+NEGATIONS = {"nao", "nem", "sem", "nunca", "jamais"}
+
+
 def _letters(text: str) -> str:
-    return " ".join(re.findall(r"[a-z0-9]+", fold(text)))
+    # "5º" and "5.º" are the same article in Brazilian and European spelling.
+    folded = re.sub(r"(\d)\.?o\b", r"\1", fold(text))
+    return " ".join(re.findall(r"[a-z0-9]+", folded))
 
 
 def quote_in_source(quote: str, source: str) -> bool:
     """Literal check that ignores case, accents and punctuation.
 
-    An ellipsis splits the quote into parts that must all be present.
+    An ellipsis splits the quote into parts that must appear in the same order. A part that starts
+    right after a negation is rejected, because dropping the "não" reverses the rule.
     """
     parts = [_letters(p) for p in re.split(r"\(?\.\.\.\)?|…|\[\.\.\.\]", quote)]
     parts = [p for p in parts if p]
+    if sum(len(p.split()) for p in parts) < MIN_QUOTE_WORDS:
+        return False
     haystack = f" {_letters(source)} "
-    return bool(parts) and all(f" {p} " in haystack for p in parts)
+    position = 0
+    for part in parts:
+        while True:
+            found = haystack.find(f" {part} ", position)
+            if found < 0:
+                return False
+            position = found + len(part) + 1
+            before = haystack[:found].split()
+            if not before or before[-1] not in NEGATIONS:
+                break
+    return True
+
+
+# Function words shorter than this carry no subject; longer words are compared by their beginning
+# so that "comunicar" matches "comunicação".
+STEM = 5
+
+
+def weak_support(statement: str, source: str) -> bool:
+    """Warn when a statement shares few content words, or a number is missing from its source.
+
+    A cheap alert for the page, not a metric and not a proof: it notices a quote about another
+    subject, and cannot notice a rule turned upside down with the same words.
+    """
+    stems = {w[:STEM] for w in _letters(statement).split() if len(w) >= STEM}
+    available = {w[:STEM] for w in _letters(source).split()}
+    if not stems:
+        return True
+    return len(stems & available) / len(stems) < 0.5 or bool(unsupported_numbers(statement, source))
+
+
+def numbers(text: str) -> set[str]:
+    """Numbers in a canonical form: "R$ 50.000.000,00", "50 milhões", "35 000 000" and "7 %"."""
+    joined = re.sub(r"(?<=\d)[. ](?=\d{3}\b)", "", text)
+    found = set()
+    for number, scale in re.findall(r"(\d+(?:,\d+)?)(?:\s+(milh[ãa]o|milh[õo]es|mil)\b)?", joined):
+        value = float(number.replace(",", "."))
+        value *= 1_000 if scale == "mil" else 1_000_000 if scale else 1
+        found.add(f"{value:.6f}".rstrip("0").rstrip("."))
+    return found
+
+
+def unsupported_numbers(statement: str, source: str) -> list[str]:
+    """Numbers stated but absent from the cited source.
+
+    Article numbers count too: a wrong one is exactly the error a reader would not notice.
+    """
+    return sorted(numbers(statement) - numbers(source))
 
 
 def build_prompt(question: str, chunks: Sequence[Chunk], corpus: dict[str, Document]) -> str:
@@ -143,7 +204,9 @@ def chat(
     )
     response.raise_for_status()
     body = response.json()
-    return json.loads(body["choices"][0]["message"]["content"]), body.get("usage", {})
+    # llama.cpp can return a null content; it is handled like any other unreadable reply.
+    content = body["choices"][0]["message"].get("content") or ""
+    return json.loads(content), body.get("usage", {})
 
 
 def answer(question: str, chunks: Sequence[Chunk], corpus: dict[str, Document]) -> Answer:

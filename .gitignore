@@ -9,3 +9,5 @@ models/
 logs/
 .env
 .venv-gpu/
+results-*/
+build/

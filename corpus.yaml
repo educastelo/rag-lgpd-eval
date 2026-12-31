@@ -17,7 +17,7 @@ documents:
     # and the 2024 Official Journal version would give outdated answers.
     # The EUR-Lex website answers scripts with an empty HTTP 202, so the same act is
     # fetched from the Publications Office (Cellar) through content negotiation.
-    url: http://publications.europa.eu/resource/celex/02024R1689-20260727
+    url: https://publications.europa.eu/resource/celex/02024R1689-20260727
     headers: {Accept: application/xhtml+xml, Accept-Language: por}
   - id: guia_agentes
     title: "ANPD, Guia Orientativo para Definições dos Agentes de Tratamento e do Encarregado, v2.0 (abr. 2022)"

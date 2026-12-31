@@ -6,7 +6,6 @@ Answers are appended one by one to a JSONL file, so an interrupted run resumes.
 from __future__ import annotations
 
 import json
-import re
 import time
 from pathlib import Path
 from typing import Any
@@ -15,29 +14,13 @@ import numpy as np
 
 from raglgpd.config import RESULTS
 from raglgpd.dataset import Question, facts_present, load_questions, load_split
+from raglgpd.download import verify_corpus
 from raglgpd.evaluate import BUDGET_WORDS, CONFIGS, CachedReranker
-from raglgpd.generate import answer
+from raglgpd.generate import answer, quote_in_source, unsupported_numbers
 from raglgpd.ingest import load
 from raglgpd.metrics import bootstrap, coverage, found, recall
 from raglgpd.models import Embedder
 from raglgpd.retrieve import Retriever, take_budget
-
-
-def numbers(text: str) -> set[str]:
-    """Numbers in a canonical form: "R$ 50.000.000,00", "35 000 000" and "7 %"."""
-    joined = re.sub(r"(?<=\d)[. ](?=\d{3}\b)", "", text)
-    return {re.sub(r",0+$", "", n) for n in re.findall(r"\d+(?:,\d+)?", joined)}
-
-
-def unsupported_numbers(statement: str, source: str) -> list[str]:
-    """Numbers stated but absent from the cited source.
-
-    "50 milhões" is accepted when the source writes 50000000. Ordinals of articles count as
-    numbers: a wrong article number is exactly the error a reader would not notice.
-    """
-    available = numbers(source)
-    millions = {n[:-6] for n in available if n.endswith("000000")}
-    return sorted(numbers(statement) - available - millions)
 
 
 def generate_answers(split: str, name: str) -> Path:
@@ -48,11 +31,14 @@ def generate_answers(split: str, name: str) -> Path:
         if target.exists()
         else set()
     )
+    if done:
+        print(f"{name}: reusing {len(done)} saved answers from {target}")
     corpus = load()
     wanted = set(load_split()[split])
     questions = [q for q in load_questions(corpus) if q.id in wanted and q.id not in done]
     if not questions:
         return target
+    verify_corpus()
     config = next(c for c, _ in CONFIGS if c.name == name)
     embedder = Embedder()
     vectors = embedder.encode_cached([q.question for q in questions])
@@ -117,7 +103,13 @@ def summarize(split: str, name: str) -> dict[str, Any]:
             row["citation_precision"] = float(np.mean(gold))
             row["citation_recall"] = sum(found(e, cited) for e in q.evidence) / len(q.evidence)
         if record["answerable"]:
-            row["quote_literal"] = float(np.mean([s["quote_ok"] for s in statements]))
+            row["quote_literal"] = float(
+                # Checked again here, not read from the file, so a fix in the check reaches the
+                # saved answers without generating them again.
+                np.mean(
+                    [quote_in_source(s["quote"], chunks[s["source"] - 1].text) for s in statements]
+                )
+            )
             row["numbers_supported"] = float(
                 all(
                     not unsupported_numbers(
@@ -153,14 +145,21 @@ def run(split: str, names: list[str]) -> None:
     if split == "test" and target.exists():
         raise FileExistsError("the test split was already used; refusing to run it again")
     started = time.perf_counter()
-    summary = {}
     for name in names:
         generate_answers(split, name)
+    rescore(split, names)
+    print(f"done in {time.perf_counter() - started:.0f}s")
+
+
+def rescore(split: str, names: list[str]) -> None:
+    """Recompute the metrics of saved answers; nothing is generated.
+
+    Used when a metric or a label is corrected. Configurations not named keep their entry.
+    """
+    target = RESULTS / f"answers_{split}.json"
+    summary = json.loads(target.read_text(encoding="utf-8")) if target.exists() else {}
+    for name in names:
         summary[name] = summarize(split, name)
         for metric, value in summary[name]["metrics"].items():
             print(f"{name:28s} {metric:22s} {value['mean']:.3f} (n={value['n']})")
     target.write_text(json.dumps(summary, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"done in {time.perf_counter() - started:.0f}s")
-
-
-__all__ = ["generate_answers", "numbers", "run", "summarize", "unsupported_numbers"]

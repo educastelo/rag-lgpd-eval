@@ -13,8 +13,9 @@ from typing import Any
 
 import numpy as np
 
-from raglgpd.config import CACHE_DIR, RESULTS
+from raglgpd.config import CACHE_DIR, RERANK_REVISION, RESULTS
 from raglgpd.dataset import Question, load_questions, load_split
+from raglgpd.download import verify_corpus
 from raglgpd.ingest import load
 from raglgpd.metrics import bootstrap, ndcg, recall, reciprocal_rank
 from raglgpd.models import Embedder, Reranker
@@ -58,7 +59,7 @@ class CachedReranker(Reranker):
 
     def __init__(self) -> None:
         super().__init__()
-        self._path = CACHE_DIR / "rerank.json"
+        self._path = CACHE_DIR / f"rerank-{RERANK_REVISION[:12]}.json"
         self._cache: dict[str, float] = (
             json.loads(self._path.read_text()) if self._path.exists() else {}
         )
@@ -74,14 +75,18 @@ class CachedReranker(Reranker):
                 self._cache[keys[i]] = s
             if len(new) == len(texts):
                 self.seconds.append(time.perf_counter() - started)
-            self._path.write_text(json.dumps(self._cache, ensure_ascii=False))
+            # Written aside and renamed: an interruption must not leave half a file.
+            self._path.parent.mkdir(parents=True, exist_ok=True)
+            temporary = self._path.with_suffix(".tmp")
+            temporary.write_text(json.dumps(self._cache, ensure_ascii=False))
+            temporary.replace(self._path)
         return [self._cache[k] for k in keys]
 
 
-def score_question(q: Question, ranked: list[Any]) -> dict[str, float]:
+def score_question(q: Question, ranked: list[Any], budget: int = BUDGET_WORDS) -> dict[str, float]:
     """All retrieval metrics for one answerable question."""
     return {
-        "recall@budget": recall(q.evidence, take_budget(ranked, BUDGET_WORDS)),
+        "recall@budget": recall(q.evidence, take_budget(ranked, budget)),
         "recall@5": recall(q.evidence, ranked[:5]),
         "recall@10": recall(q.evidence, ranked[:10]),
         "mrr": reciprocal_rank(q.evidence, ranked),
@@ -89,11 +94,15 @@ def score_question(q: Question, ranked: list[Any]) -> dict[str, float]:
     }
 
 
-def run(split: str) -> None:
+def run(split: str, budget: int = BUDGET_WORDS) -> None:
     """Run every configuration on one split and save per-question scores."""
-    target = RESULTS / f"retrieval_{split}.json"
+    if split == "test" and budget != BUDGET_WORDS:
+        raise ValueError("other budgets are for the tuning split only")
+    suffix = "" if budget == BUDGET_WORDS else f"_budget{budget}"
+    target = RESULTS / f"retrieval_{split}{suffix}.json"
     if split == "test" and target.exists():
         raise FileExistsError("the test split was already used; refusing to run it again")
+    verify_corpus()
     corpus = load()
     wanted = set(load_split()[split])
     questions = [q for q in load_questions(corpus) if q.id in wanted and q.answerable]
@@ -106,7 +115,7 @@ def run(split: str) -> None:
     rows: dict[str, Any] = {}
     for retriever, (config, reference) in zip(retrievers, CONFIGS, strict=True):
         scores = {
-            q.id: score_question(q, retriever.search(q.question, vectors[i]))
+            q.id: score_question(q, retriever.search(q.question, vectors[i]), budget)
             for i, q in enumerate(questions)
         }
         rows[config.name] = {
@@ -129,7 +138,7 @@ def run(split: str) -> None:
     result = {
         "split": split,
         "questions": len(questions),
-        "budget_words": BUDGET_WORDS,
+        "budget_words": budget,
         "rerank_seconds_p50": float(np.median(reranker.seconds)) if reranker.seconds else None,
         "rows": rows,
     }
