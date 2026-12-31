@@ -27,9 +27,9 @@ BATCH = 24
 PARALLEL = 6
 TOLERANCE = -0.05
 PROMPT = """Você é juiz independente de respostas a perguntas sobre LGPD, ANPD e AI Act. Os itens \
-foram produzidos por sistemas diferentes e embaralhados; não tente adivinhar a origem. Os documentos \
-oficiais completos são os arquivos .txt desta pasta: consulte-os com Grep e Read sempre que a \
-resposta afirmar algo que não esteja nos trechos do gabarito.
+foram produzidos por sistemas diferentes e embaralhados; não tente adivinhar a origem. Os \
+documentos oficiais completos são os arquivos .txt desta pasta: consulte-os com Grep e Read \
+sempre que a resposta afirmar algo que não esteja nos trechos do gabarito.
 Para cada item, dê "ok": true ou false.
 - tipo "com_resposta": true somente se TODOS os fatos exigidos estão na resposta, com quaisquer \
 palavras, e nada do que ela afirma contradiz os documentos. Informação extra correta não \
