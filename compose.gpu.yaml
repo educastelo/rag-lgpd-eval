@@ -1,6 +1,7 @@
-# Requires the NVIDIA Container Toolkit with CDI enabled. Uses about 6 GB of VRAM.
+# Requires the NVIDIA Container Toolkit. Uses about 6 GB of VRAM.
+# Without the toolkit, scripts/llm.sh runs the same image with the host driver mounted.
 services:
   llm:
     image: ghcr.io/ggml-org/llama.cpp:server-cuda
     command: ["-m", "/models/llm.gguf", "-c", "6144", "-np", "1", "-ngl", "99", "--host", "0.0.0.0", "--port", "8080", "--jinja"]
-    devices: ["nvidia.com/gpu=all"]
+    gpus: all

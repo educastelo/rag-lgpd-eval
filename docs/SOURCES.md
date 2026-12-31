@@ -40,7 +40,7 @@ Model weights are downloaded from these pages and are not in the repository.
 
 | Component | Version measured | Licence |
 |---|---|---|
-| llama.cpp server (container) | LLAMA_VERSION | MIT |
+| llama.cpp server (container) | build 13810 (2bbde6cd1), CUDA image `sha256:a59de71babca` | MIT |
 | Qdrant server / client | 1.21.0 | Apache-2.0 |
 | sentence-transformers | 6.3.0 | Apache-2.0 |
 | transformers | 5.27.1 | Apache-2.0 |
