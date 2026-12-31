@@ -47,3 +47,14 @@ it, in shuffled order. The majority decides. The automatic score of version 1 is
 
 Questions, labels and verdicts are produced by AI, with no expert review. The reviewers and judges are from
 one company, the same as the model that builds the system.
+
+## Changes made before the test
+
+Recorded before any system answered a new question. The systems, scoring and criterion did not change.
+
+- **Two authors instead of one.** Gemini 4 wrote the first 75 questions, all answerable from one passage, and
+  then reached its usage limit. Kimi K3.1 Pro writes the rest: the questions that need two passages and the
+  unanswerable ones. Question type and author are therefore tied, so a difference between types may partly be
+  a difference between authors.
+- **Shared origin.** Version 2 was frozen with Gemma 4 as its language model. Gemma and Gemini both come from
+  Google, which could favour version 2 on those 75 questions. Results are also reported by author.
