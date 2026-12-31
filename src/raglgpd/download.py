@@ -27,6 +27,15 @@ def fetch(url: str, headers: dict[str, str]) -> tuple[bytes, str]:
         return response.read(), response.headers.get("Last-Modified", "")
 
 
+def stable(body: bytes, parser: str) -> bytes:
+    """Drop what the Planalto firewall appends after `</html>`: a new token on every request.
+
+    Without this the hash would differ on every download although the law did not change.
+    """
+    end = body.rfind(b"</html>")
+    return body[: end + len(b"</html>")] if parser == "planalto_html" and end >= 0 else body
+
+
 def main(update_lock: bool = False) -> int:
     """Download every document; return the number that differ from the lock file."""
     RAW_DIR.mkdir(parents=True, exist_ok=True)
@@ -44,6 +53,7 @@ def main(update_lock: bool = False) -> int:
         # gov.br serves an HTML page with status 200 when a file moves, so check the content.
         if MAGIC[doc["parser"]] not in body:
             raise RuntimeError(f"{doc['id']}: unexpected content at {doc['url']}")
+        body = stable(body, doc["parser"])
         target.write_bytes(body)
         digest = hashlib.sha256(body).hexdigest()
         if locked and locked["sha256"] != digest:

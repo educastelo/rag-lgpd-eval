@@ -1,3 +1,4 @@
+from raglgpd.download import stable
 from raglgpd.ingest import Document, _join_lines, parse_eurlex, parse_planalto
 
 
@@ -38,3 +39,10 @@ def test_eurlex_glues_markers_to_their_text():
 def test_pdf_lines_are_rejoined():
     lines = ["O contro\u00ad", "lador decide.", "2.", "Outro parágrafo que", "continua aqui."]
     assert _join_lines(lines) == ["O controlador decide.", "2. Outro parágrafo que continua aqui."]
+
+
+def test_download_ignores_the_firewall_token() -> None:
+    """The hash must depend on the law, not on the script appended to each response."""
+    page = b"<html>Art. 5</html>"
+    assert stable(page + b"<script>token-1</script>", "planalto_html") == page
+    assert stable(b"%PDF </html> x", "anpd_pdf") == b"%PDF </html> x"
