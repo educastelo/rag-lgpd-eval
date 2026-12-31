@@ -18,4 +18,4 @@ USER app
 EXPOSE 8000
 HEALTHCHECK --interval=15s --timeout=5s --start-period=30m \
   CMD python -c "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/health')"
-CMD ["sh", "-c", "rag download && rag ingest && rag serve"]
+CMD ["sh", "-c", "rag download && rag ingest && rag serve --host 0.0.0.0"]

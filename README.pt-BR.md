@@ -271,6 +271,11 @@ dela é a reordenação, cujo ganho o teste não confirmou. Para desligar:
   considerandos.
 - Os guias da ANPD são de 2021 a 2024 e podem ser anteriores a regras mais novas. As resoluções da ANPD
   não estão nos documentos.
+- As métricas de citação não ligam cada afirmação à sua própria evidência: dois trechos certos citados um no
+  lugar do outro ainda somam 100%.
+- O juiz pode ser rodado de novo sobre as respostas do teste, ao contrário do sistema. E foi: uma vez porque
+  a primeira tentativa falhou, e outra para corrigir a validação dele. Ele é identificado pelo nome do
+  arquivo e pelo prompt, não pelo hash dos pesos.
 - A precisão das citações conta como errado qualquer trecho diferente do gabarito, mesmo quando ele
   também sustenta a afirmação.
 

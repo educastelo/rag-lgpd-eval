@@ -54,6 +54,7 @@
    "p50": 3.69,
    "p95": 5.79945
   },
+  "unreadable": 0,
   "per_question": {
    "q01": {
     "wrong_refusal": 1.0,
@@ -280,6 +281,7 @@
    "p50": 4.3515,
    "p95": 6.732600000000001
   },
+  "unreadable": 0,
   "per_question": {
    "q01": {
     "wrong_refusal": 0.0,

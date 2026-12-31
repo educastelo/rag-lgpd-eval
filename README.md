@@ -286,6 +286,11 @@ reranker, whose benefit the test did not confirm. To turn it off:
 - The AI Act text is the consolidated version of 27 July 2026. It has no legal value and no recitals.
 - The ANPD guides date from 2021 to 2024 and may predate later rules. ANPD resolutions are not in
   the documents.
+- Citation metrics do not link each statement to its own evidence: two correct passages cited for each
+  other's statement still score 100%.
+- The judge can be run again on the test answers, unlike the system. It was: once because the first
+  attempt crashed, and once to fix its validation. It is identified by file name and prompt, not by the
+  hash of its weights.
 - Citation precision counts any passage other than the labelled one as wrong, even when it also
   supports the statement.
 

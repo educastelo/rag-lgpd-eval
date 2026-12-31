@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import argparse
 
+from raglgpd.lock import exclusive
+
 
 def main() -> None:
     """Dispatch to a step. Imports are local so light commands start without torch."""
@@ -30,7 +32,9 @@ def main() -> None:
         step.add_argument("--configs", nargs="+", required=True)
         if name == "judge":
             step.add_argument("--force", action="store_true", help="replace saved verdicts")
-    commands.add_parser("serve", help="start the API and web page")
+    serve = commands.add_parser("serve", help="start the API and web page")
+    # The API has no authentication, so reaching it from outside must be an explicit choice.
+    serve.add_argument("--host", default="127.0.0.1")
     args = parser.parse_args()
 
     if args.command == "download":
@@ -52,23 +56,27 @@ def main() -> None:
     elif args.command == "eval-retrieval":
         from raglgpd import evaluate
 
-        evaluate.run(args.split, args.budget)
+        with exclusive():
+            evaluate.run(args.split, args.budget)
     elif args.command == "eval-answers":
         from raglgpd import evaluate_answers
 
-        evaluate_answers.run(args.split, args.configs)
+        with exclusive():
+            evaluate_answers.run(args.split, args.configs)
     elif args.command == "rescore":
         from raglgpd import evaluate_answers
 
-        evaluate_answers.rescore(args.split, args.configs)
+        with exclusive():
+            evaluate_answers.rescore(args.split, args.configs)
     elif args.command == "judge":
         from raglgpd import judge
 
-        judge.run(args.split, args.configs, args.force)
+        with exclusive():
+            judge.run(args.split, args.configs, args.force)
     elif args.command == "serve":
         import uvicorn
 
-        uvicorn.run("raglgpd.api:app", host="0.0.0.0", port=8000)
+        uvicorn.run("raglgpd.api:app", host=args.host, port=8000)
 
 
 if __name__ == "__main__":

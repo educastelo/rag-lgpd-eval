@@ -1,0 +1,6 @@
+{
+ "model": "Qwen3-8B-Q4_K_M.gguf",
+ "prompt": "359c1e4e478191f4",
+ "corpus": "e814b9a49a4ddc95",
+ "note": "Written after the run. Prompt and schema were compared with commit a64edab; the model is the one passed to scripts/llm.sh."
+}

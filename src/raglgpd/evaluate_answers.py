@@ -5,22 +5,47 @@ Answers are appended one by one to a JSONL file, so an interrupted run resumes.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import time
 from pathlib import Path
 from typing import Any
 
+import httpx
 import numpy as np
 
-from raglgpd.config import RESULTS
+from raglgpd.config import CORPUS_FILE, LLM_URL, RESULTS
 from raglgpd.dataset import Question, facts_present, load_questions, load_split
 from raglgpd.download import verify_corpus
 from raglgpd.evaluate import BUDGET_WORDS, CONFIGS, CachedReranker
-from raglgpd.generate import answer, quote_in_source, unsupported_numbers
+from raglgpd.generate import SYSTEM, answer, quote_in_source, schema, unsupported_numbers
 from raglgpd.ingest import load
 from raglgpd.metrics import bootstrap, coverage, found, recall
 from raglgpd.models import Embedder
 from raglgpd.retrieve import Retriever, take_budget
+
+
+def fingerprint(name: str) -> dict[str, str]:
+    """Identify everything that shapes an answer."""
+    config = next(c for c, _ in CONFIGS if c.name == name)
+    prompt = json.dumps([SYSTEM, schema(1), BUDGET_WORDS, repr(config)], ensure_ascii=False)
+    body = httpx.get(f"{LLM_URL}/v1/models", timeout=30).json()
+    return {
+        "model": str(body["data"][0]["id"]).rsplit("/", 1)[-1],
+        "prompt": hashlib.sha256(prompt.encode()).hexdigest()[:16],
+        "corpus": hashlib.sha256(CORPUS_FILE.read_bytes()).hexdigest()[:16],
+    }
+
+
+def check_resume(target: Path, started: bool, current: dict[str, str]) -> None:
+    """Refuse to finish a file with a system different from the one that started it."""
+    path = target.with_suffix(".meta.json")
+    if not started:
+        path.write_text(json.dumps(current, indent=1) + "\n", encoding="utf-8")
+        return
+    saved = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    if {k: saved.get(k) for k in current} != current:
+        raise RuntimeError(f"{target.name} was started with another model, prompt or corpus")
 
 
 def generate_answers(split: str, name: str) -> Path:
@@ -38,7 +63,7 @@ def generate_answers(split: str, name: str) -> Path:
     questions = [q for q in load_questions(corpus) if q.id in wanted and q.id not in done]
     if not questions:
         return target
-    verify_corpus()
+    check_resume(target, bool(done), fingerprint(name))
     config = next(c for c, _ in CONFIGS if c.name == name)
     embedder = Embedder()
     vectors = embedder.encode_cached([q.question for q in questions])
@@ -66,9 +91,12 @@ def generate_answers(split: str, name: str) -> Path:
 
 
 def load_records(split: str, name: str) -> list[dict[str, Any]]:
-    """Read the answers saved for one configuration."""
+    """Read the answers saved for one configuration; partial files are not measured."""
     path = RESULTS / f"answers_{split}_{name}.jsonl"
-    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
+    records = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
+    if sorted(r["id"] for r in records) != sorted(load_split()[split]):
+        raise ValueError(f"{path.name}: expected each question of the {split} split exactly once")
+    return records
 
 
 def summarize(split: str, name: str) -> dict[str, Any]:
@@ -79,6 +107,7 @@ def summarize(split: str, name: str) -> dict[str, Any]:
     questions: dict[str, Question] = {q.id: q for q in load_questions(corpus)}
     per: dict[str, dict[str, float]] = {}
     latencies = []
+    unreadable_count = 0
     for record in load_records(split, name):
         q = questions[record["id"]]
         latencies.append(record["seconds"])
@@ -88,10 +117,13 @@ def summarize(split: str, name: str) -> dict[str, Any]:
         ]
         statements = record["statements"]
         row: dict[str, float] = {}
+        # A reply cut by the token limit is a failure, not a decision to refuse.
+        unreadable = bool(record["usage"].get("truncated"))
+        unreadable_count += unreadable
         if not q.answerable:
-            row["correct_refusal"] = float(not record["answerable"])
+            row["correct_refusal"] = float(not record["answerable"] and not unreadable)
         else:
-            row["wrong_refusal"] = float(not record["answerable"])
+            row["wrong_refusal"] = float(not record["answerable"] and not unreadable)
             row["evidence_in_context"] = recall(q.evidence, chunks)
             text = " ".join(s["text"] for s in statements)
             row["correct"] = float(facts_present(q.facts, text) == 1)
@@ -134,6 +166,7 @@ def summarize(split: str, name: str) -> dict[str, Any]:
             "p50": float(np.percentile(latencies, 50)),
             "p95": float(np.percentile(latencies, 95)),
         },
+        "unreadable": unreadable_count,
         "per_question": per,
     }
 
@@ -144,6 +177,7 @@ def run(split: str, names: list[str]) -> None:
     target = RESULTS / f"answers_{split}.json"
     if split == "test" and target.exists():
         raise FileExistsError("the test split was already used; refusing to run it again")
+    verify_corpus()
     started = time.perf_counter()
     for name in names:
         generate_answers(split, name)
@@ -156,6 +190,7 @@ def rescore(split: str, names: list[str]) -> None:
 
     Used when a metric or a label is corrected. Configurations not named keep their entry.
     """
+    verify_corpus()
     target = RESULTS / f"answers_{split}.json"
     summary = json.loads(target.read_text(encoding="utf-8")) if target.exists() else {}
     for name in names:

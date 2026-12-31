@@ -21,6 +21,7 @@ import yaml
 from raglgpd.chunking import Chunk, fixed
 from raglgpd.config import LLM_URL, RESULTS, ROOT
 from raglgpd.dataset import Question, load_questions, load_split
+from raglgpd.download import verify_corpus
 from raglgpd.evaluate_answers import load_records
 from raglgpd.ingest import Document, load
 from raglgpd.metrics import bootstrap, coverage
@@ -152,6 +153,7 @@ def validate() -> dict[str, Any]:
 
 def run(split: str, names: list[str], force: bool = False) -> None:
     """Validate the judge if needed, then judge every statement of the saved answers."""
+    verify_corpus()
     target = RESULTS / f"judge_{split}.json"
     result: dict[str, Any] = json.loads(target.read_text()) if target.exists() else {}
     if not force and set(names) & set(result):
