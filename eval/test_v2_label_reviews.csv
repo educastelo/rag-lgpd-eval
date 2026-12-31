@@ -1,0 +1,496 @@
+﻿id;revisor;pergunta_ok;resposta_ok;trecho_ok;comentario;decisao;motivo_da_decisao
+n001;fable-5-2;sim;sim;sim;;kept;
+n001;opus-5-6;sim;sim;sim;;kept;
+n001;sonnet-5-6;sim;sim;sim;;kept;
+n002;fable-5-2;sim;sim;sim;;kept;
+n002;opus-5-6;sim;sim;sim;Ressalva: a exclusão só alcança o tratamento para fins exclusivamente acadêmicos (LGPD, art. 4º, II, b), e estudos em saúde pública por órgãos de pesquisa têm regras próprias no art. 13. O trecho remete aos arts. 7º e 11 sem transcrevê-los.;kept;
+n002;sonnet-5-6;sim;sim;sim;;kept;
+n003;fable-5-2;sim;sim;sim;;kept;
+n003;opus-5-6;sim;sim;sim;;kept;
+n003;sonnet-5-6;sim;sim;sim;Ressalva: o art. 7º, § 7º, da LGPD também exige observar os fundamentos e princípios da lei no novo tratamento. A dispensa do § 4º não tem equivalente no art. 11, para dados sensíveis.;kept;
+n004;fable-5-2;sim;sim;sim;;kept;
+n004;opus-5-6;sim;sim;sim;;kept;
+n004;sonnet-5-6;sim;sim;sim;;kept;
+n005;fable-5-2;sim;sim;sim;;dropped;omite a exigência de novo consentimento
+n005;opus-5-6;sim;não;não;"Incompleta: reproduz o art. 9º, § 2º, da LGPD, mas dá a entender que basta informar o titular. O guia_cookies (seção 'consentimento') diz que qualquer alteração das premissas do consentimento macula a hipótese legal e exige novo consentimento ou outra hipótese legal; falta esse ponto na resposta e no trecho.";dropped;omite a exigência de novo consentimento
+n005;sonnet-5-6;sim;não;sim;"Incompleta: informar e permitir a revogação (LGPD art. 9º, §2º) não basta para autorizar o uso incompatível. O guia_cookies (seção sobre consentimento) exige novo consentimento ou outra hipótese legal quando mudam as premissas, em linha com os arts. 6º, I, e 8º, §4º, da LGPD; esse trecho não foi citado.";dropped;omite a exigência de novo consentimento
+n006;fable-5-2;sim;sim;sim;;kept;
+n006;opus-5-6;sim;sim;sim;;kept;
+n006;sonnet-5-6;sim;sim;sim;;kept;
+n007;fable-5-2;sim;sim;sim;;kept;
+n007;opus-5-6;sim;sim;sim;;kept;
+n007;sonnet-5-6;sim;sim;sim;;kept;
+n008;fable-5-2;sim;sim;sim;;dropped;omite o Enunciado ANPD 1/2023
+n008;opus-5-6;sim;não;não;"Incompleta: apresenta só as duas exceções do art. 14, § 3º, da LGPD. O Enunciado ANPD nº 1/2023, transcrito no guia_legitimo_interesse, admite tratar dados de crianças com base em qualquer hipótese dos arts. 7º ou 11 (inclusive legítimo interesse, como no exemplo do wi-fi da escola), desde que prevaleça o melhor interesse; falta também esse trecho.";dropped;omite o Enunciado ANPD 1/2023
+n008;sonnet-5-6;sim;não;sim;Apresenta o art. 14, §3º, como as únicas situações sem autorização dos pais, mas o Enunciado ANPD nº 1/2023 (guia_legitimo_interesse, seção sobre crianças e adolescentes) admite também as demais hipóteses dos arts. 7º e 11, desde que prevaleça o melhor interesse da criança. O gabarito omite essa ressalva essencial, e o trecho citado não a inclui.;dropped;omite o Enunciado ANPD 1/2023
+n009;fable-5-2;sim;sim;sim;;kept;
+n009;opus-5-6;sim;sim;sim;;kept;
+n009;sonnet-5-6;sim;sim;sim;;kept;
+n010;fable-5-2;sim;sim;sim;;kept;
+n010;opus-5-6;sim;sim;sim;;kept;
+n010;sonnet-5-6;sim;sim;sim;;kept;
+n011;fable-5-2;sim;sim;sim;;kept;
+n011;opus-5-6;sim;sim;sim;Ressalva: na hipótese de prevenção a fraudes ou proteção do titular, a lei ainda veda o tratamento para outras finalidades (LGPD, art. 26, § 1º, V), condição omitida na resposta, mas presente no trecho.;kept;
+n011;sonnet-5-6;sim;sim;sim;;kept;
+n012;fable-5-2;sim;sim;sim;;kept;
+n012;opus-5-6;sim;sim;sim;;kept;
+n012;sonnet-5-6;sim;sim;sim;;kept;
+n013;fable-5-2;sim;sim;sim;;kept;
+n013;opus-5-6;sim;sim;sim;;kept;
+n013;sonnet-5-6;sim;sim;sim;;kept;
+n014;fable-5-2;sim;sim;sim;;kept;
+n014;opus-5-6;sim;sim;sim;;kept;
+n014;sonnet-5-6;sim;sim;sim;;kept;
+n015;fable-5-2;sim;sim;sim;;kept;
+n015;opus-5-6;sim;sim;sim;;kept;
+n015;sonnet-5-6;sim;sim;sim;;kept;
+n016;fable-5-2;sim;sim;sim;;kept;
+n016;opus-5-6;sim;sim;sim;;kept;
+n016;sonnet-5-6;sim;sim;sim;;kept;
+n017;fable-5-2;sim;sim;sim;;kept;
+n017;opus-5-6;sim;sim;sim;;kept;
+n017;sonnet-5-6;sim;sim;sim;;kept;
+n018;fable-5-2;sim;sim;sim;;kept;
+n018;opus-5-6;sim;sim;sim;;kept;
+n018;sonnet-5-6;sim;sim;sim;;kept;
+n019;fable-5-2;sim;sim;sim;;kept;
+n019;opus-5-6;sim;sim;sim;"Ressalva: segundo o ai_act, art. 113.º, alínea c), o capítulo III, secção 3 (que inclui o art. 26.º, n.º 7) só se aplica a partir de 2/12/2027 (anexo III) ou 2/8/2028 (anexo I); a resposta não menciona essa data.";kept;
+n019;sonnet-5-6;sim;sim;sim;;kept;
+n020;fable-5-2;sim;sim;sim;;kept;
+n020;opus-5-6;sim;sim;sim;"Ressalva: a resposta funde duas exceções que o art. 50.º, n.º 2, do AI Act trata como alternativas (função de apoio à edição normalizada OU não alteração substancial dos dados de entrada); a redação deveria separá-las.";kept;
+n020;sonnet-5-6;sim;sim;sim;"Ressalva: no art. 50.º, n.º 2, do AI Act, o apoio à edição normalizada e a não alteração substancial dos dados de entrada são exceções alternativas. A redação ""edição padronizada sem alteração substancial"" as funde, embora os fatos obrigatórios as separem.";kept;
+n021;fable-5-2;sim;sim;sim;;kept;
+n021;opus-5-6;sim;sim;sim;Ressalva: a resposta não menciona que o uso só cabe para os fins taxativos do art. 5.º, n.º 1, al. h), do AI Act e se o Estado-Membro o tiver previsto na lei nacional (art. 5.º, n.º 5). A regra de urgência e o prazo de 24 horas estão corretos.;kept;
+n021;sonnet-5-6;sim;sim;sim;;kept;
+n022;fable-5-2;sim;sim;sim;;kept;
+n022;opus-5-6;sim;sim;sim;Ressalva: a resposta esperada não menciona a ausência de influência significativa no resultado da tomada de decisões, que consta do ai_act, art. 6.º, n.º 3, e do próprio required_facts.;kept;
+n022;sonnet-5-6;sim;sim;sim;;kept;
+n023;fable-5-2;sim;sim;sim;;kept;
+n023;opus-5-6;sim;sim;sim;;kept;
+n023;sonnet-5-6;sim;sim;sim;;kept;
+n024;fable-5-2;sim;sim;sim;"Ressalva: a pergunta fala em ""quem coloca o chatbot no ar"" (o que sugere o responsável pela implantação), mas o art. 50.º, n.º 1, do AI Act impõe o dever ao prestador; a resposta esclarece isso corretamente.";kept;
+n024;opus-5-6;sim;não;sim;"A pergunta é sobre quem coloca o chatbot no ar, que pode ser só o responsável pela implantação, mas a resposta fala apenas dos prestadores e não esclarece a diferença. No AI Act, art. 50.º, n.º 1, o dever recai sobre o prestador; os deveres do responsável pela implantação no art. 50.º, n.os 3 e 4, tratam de outros casos (reconhecimento de emoções, categorização biométrica, falsificações profundas e textos de interesse público).";kept;
+n024;sonnet-5-6;sim;sim;sim;Ressalva: o art. 50, n.º 1, do AI Act impõe o dever ao prestador. Quem apenas implanta chatbot de terceiro não é, em princípio, o destinatário direto, e a resposta poderia dizer isso expressamente.;kept;
+n025;fable-5-2;sim;sim;sim;;kept;
+n025;opus-5-6;sim;sim;sim;;kept;
+n025;sonnet-5-6;sim;sim;sim;;kept;
+n026;fable-5-2;sim;sim;sim;;kept;
+n026;opus-5-6;sim;sim;sim;;kept;
+n026;sonnet-5-6;sim;sim;sim;;kept;
+n027;fable-5-2;sim;sim;sim;;kept;
+n027;opus-5-6;sim;sim;sim;;kept;
+n027;sonnet-5-6;sim;sim;sim;;kept;
+n028;fable-5-2;sim;sim;sim;;corrected;fato exigido que a pergunta não pede (voto de um revisor, conferido pelo Maestro)
+n028;opus-5-6;sim;sim;sim;"Ressalva: o segundo required_fact (nome/marca ou modificação substancial, ai_act, art. 25.º, n.º 1, alíneas a e b) não foi perguntado nem consta da resposta esperada; não deveria ser exigido na correção.";corrected;fato exigido que a pergunta não pede (voto de um revisor, conferido pelo Maestro)
+n028;sonnet-5-6;sim;não;sim;O segundo required_fact (nome/marca ou modificação substancial, AI Act art. 25.º, n.º 1, alíneas a e b) não foi perguntado nem consta da resposta esperada. A pergunta trata só da mudança de finalidade (alínea c), e exigir esse fato penalizaria respostas corretas.;corrected;fato exigido que a pergunta não pede (voto de um revisor, conferido pelo Maestro)
+n029;fable-5-2;sim;sim;sim;;kept;
+n029;opus-5-6;sim;sim;sim;;kept;
+n029;sonnet-5-6;sim;sim;sim;;kept;
+n030;fable-5-2;sim;sim;não;"O trecho do art. 27.º, n.º 1, só remete ao ""anexo III, ponto 5, alíneas b) e c)""; a resposta afirma que se trata de solvabilidade/crédito e de seguros de vida e saúde, o que só consta do Anexo III, ponto 5, alíneas b) e c), do AI Act, não citado. Ressalva: essa segunda hipótese vale para qualquer responsável pela implantação, não apenas entidades privadas.";corrected;trecho não mostrava crédito e seguros
+n030;opus-5-6;sim;sim;não;O trecho do art. 27.º, n.º 1, só remete ao anexo III, ponto 5, alíneas b) e c), sem dizer que tratam de solvabilidade/crédito e de seguros de vida e saúde. Falta citar o anexo III, ponto 5, b) e c), do AI Act, que sustenta essa parte da resposta (e que excetua a deteção de fraude financeira).;corrected;trecho não mostrava crédito e seguros
+n030;sonnet-5-6;sim;sim;sim;;corrected;trecho não mostrava crédito e seguros
+n031;fable-5-2;sim;sim;não;"A resposta está correta, mas o trecho (AI Act, art. 43.º, n.º 2) só fala em ""anexo III, pontos 2 a 8"" e não mostra que recrutamento e crédito estão nesses pontos. Falta citar o Anexo III, ponto 4, alínea a) e ponto 5, alínea b).";corrected;trecho não mostrava recrutamento e crédito
+n031;opus-5-6;sim;sim;não;"O trecho cita só o art. 43.º, n.º 2, e não mostra que recrutamento e crédito estão nos pontos 2 a 8; falta citar o ai_act, anexo III, ponto 4, alínea a), e ponto 5, alínea b).";corrected;trecho não mostrava recrutamento e crédito
+n031;sonnet-5-6;sim;sim;sim;;corrected;trecho não mostrava recrutamento e crédito
+n032;fable-5-2;sim;sim;sim;;kept;
+n032;opus-5-6;sim;sim;sim;;kept;
+n032;sonnet-5-6;sim;sim;sim;;kept;
+n033;fable-5-2;sim;sim;sim;;kept;
+n033;opus-5-6;sim;sim;sim;;kept;
+n033;sonnet-5-6;sim;sim;sim;;kept;
+n034;fable-5-2;sim;sim;sim;Ressalva: o AI Act, art. 54.º, n.º 6, também dispensa esses modelos (salvo risco sistémico) da obrigação de designar mandatário na União, o que a resposta não menciona.;corrected;faltava a dispensa de mandatário (art. 54.º, n.º 6)
+n034;opus-5-6;sim;não;sim;Resposta incompleta: omite a dispensa de designar mandatário na União para prestadores de países terceiros, prevista no ai_act, art. 54.º, n.º 6, para os mesmos modelos abertos sem risco sistémico. O trecho sustenta apenas as dispensas do art. 53.º, n.º 2.;corrected;faltava a dispensa de mandatário (art. 54.º, n.º 6)
+n034;sonnet-5-6;sim;não;não;Incompleta: o AI Act art. 54.º, n.º 6, também dispensa os prestadores de países terceiros de modelos de código aberto sem risco sistêmico de designar mandatário na União. A resposta e o trecho cobrem apenas o art. 53.º, n.º 2.;corrected;faltava a dispensa de mandatário (art. 54.º, n.º 6)
+n035;fable-5-2;sim;sim;sim;;kept;
+n035;opus-5-6;sim;sim;sim;Ressalva: a resposta cobre as obrigações do art. 55.º do AI Act, mas o art. 52.º, n.º 1, também exige que o prestador notifique a Comissão em até duas semanas quando o modelo atinge a condição de risco sistêmico do art. 51.º, n.º 1, alínea a).;kept;
+n035;sonnet-5-6;sim;sim;sim;;kept;
+n036;fable-5-2;sim;sim;sim;;kept;
+n036;opus-5-6;sim;sim;sim;;kept;
+n036;sonnet-5-6;sim;sim;sim;;kept;
+n037;fable-5-2;sim;sim;não;"A resposta está correta, mas o trecho (AI Act, art. 73.º, n.os 3 e 4) apenas remete ao ""artigo 3.º, ponto 49, alínea b)"" sem dizer que se trata de perturbação grave e irreversível de infraestrutura crítica. Falta citar essa definição (art. 3.º, ponto 49, alínea b).";corrected;trecho não definia infraestrutura crítica
+n037;opus-5-6;sim;sim;não;"O trecho só remete ao art. 3.º, ponto 49, alínea b), sem mostrar que ela trata de perturbação grave e irreversível de infraestrutura crítica; falta citar essa definição e o prazo geral de 15 dias do ai_act, art. 73.º, n.º 2.";corrected;trecho não definia infraestrutura crítica
+n037;sonnet-5-6;sim;sim;sim;;corrected;trecho não definia infraestrutura crítica
+n038;fable-5-2;sim;sim;sim;;kept;
+n038;opus-5-6;sim;sim;sim;;kept;
+n038;sonnet-5-6;sim;sim;sim;;kept;
+n039;fable-5-2;sim;sim;sim;;kept;
+n039;opus-5-6;sim;sim;sim;Ressalva: a menção a órgão despersonalizado e à desconcentração administrativa não está no parágrafo 27 citado, mas nos parágrafos 21 a 24 e 30 do guia_agentes. O núcleo da resposta está sustentado.;kept;
+n039;sonnet-5-6;sim;sim;sim;;kept;
+n040;fable-5-2;sim;sim;sim;;kept;
+n040;opus-5-6;sim;sim;sim;;kept;
+n040;sonnet-5-6;sim;sim;sim;;kept;
+n041;fable-5-2;sim;sim;sim;;kept;
+n041;opus-5-6;sim;sim;sim;;kept;
+n041;sonnet-5-6;sim;sim;sim;;kept;
+n042;fable-5-2;sim;sim;sim;;kept;
+n042;opus-5-6;sim;sim;sim;;kept;
+n042;sonnet-5-6;sim;sim;sim;;kept;
+n043;fable-5-2;sim;sim;sim;;kept;
+n043;opus-5-6;sim;sim;sim;;kept;
+n043;sonnet-5-6;sim;sim;sim;;kept;
+n044;fable-5-2;sim;sim;sim;;kept;
+n044;opus-5-6;sim;sim;sim;Ressalva: o parágrafo 54 do guia_agentes lista 'firmar contratos' entre as obrigações do operador, em tensão com o parágrafo 55, que responde diretamente à pergunta e sustenta o gabarito.;kept;
+n044;sonnet-5-6;sim;sim;sim;;kept;
+n045;fable-5-2;sim;não;não;"O guia_agentes, §54, lista ""dar ciência ao controlador em caso de contrato com suboperador"" entre as obrigações do operador, e não como mera recomendação (recomendável, no §67, é a autorização formal); além disso, ""responsabilidade solidária exclusiva do controlador"" é formulação incorreta, pois o §67 fala em atrair para o operador responsabilidades normalmente exclusivas do controlador. O trecho citado (§67) não traz o dever de ciência (§54) nem a responsabilidade solidária/equiparação ao controlador (art. 42, §1º, I, da LGPD, transcrito logo após o §67).";corrected;"ciência ao controlador é obrigação; responsabilidade estava invertida"
+n045;opus-5-6;sim;não;não;"O guia_agentes, parágrafo 54, (iii), lista dar ciência ao controlador sobre o suboperador como obrigação do operador; só a autorização formal é recomendação (parágrafo 67), e falta citar o parágrafo 54. Além disso, ""responsabilidade solidária exclusiva do controlador"" é contraditório: o risco é o operador responder solidariamente, equiparado ao controlador (LGPD, art. 42, § 1º, I).";corrected;"ciência ao controlador é obrigação; responsabilidade estava invertida"
+n045;sonnet-5-6;sim;não;sim;"A expressão ""atraia responsabilidade solidária exclusiva do controlador"" é contraditória e inverte o sentido do item 67 do guia_agentes: o risco é atrair para o operador responsabilidades normalmente exclusivas do controlador. A solidariedade citada nos fatos exigidos vem do art. 42, § 1º, I, da LGPD.";corrected;"ciência ao controlador é obrigação; responsabilidade estava invertida"
+n046;fable-5-2;sim;sim;sim;;kept;
+n046;opus-5-6;sim;sim;sim;;kept;
+n046;sonnet-5-6;sim;sim;sim;;kept;
+n047;fable-5-2;sim;sim;sim;;kept;
+n047;opus-5-6;sim;sim;sim;;kept;
+n047;sonnet-5-6;sim;sim;sim;;kept;
+n048;fable-5-2;sim;sim;sim;;kept;
+n048;opus-5-6;sim;sim;sim;;kept;
+n048;sonnet-5-6;sim;sim;sim;;kept;
+n049;fable-5-2;sim;sim;sim;;kept;
+n049;opus-5-6;sim;sim;sim;;kept;
+n049;sonnet-5-6;sim;sim;sim;;kept;
+n050;fable-5-2;sim;sim;sim;"Ressalva: o terceiro required_fact (cookies de publicidade classificados como ""não necessários"") vem da frase seguinte do guia_cookies, que não está no trecho citado; a resposta em si está sustentada pelo trecho.";kept;
+n050;opus-5-6;sim;sim;sim;"Ressalva: o fato exigido de que cookies de publicidade são 'não necessários' não aparece no trecho citado; está na frase seguinte do guia_cookies ('Essa conclusão é reforçada...'), que convém incluir.";kept;
+n050;sonnet-5-6;sim;sim;sim;;kept;
+n051;fable-5-2;sim;sim;sim;;kept;
+n051;opus-5-6;sim;sim;sim;;kept;
+n051;sonnet-5-6;sim;sim;sim;;kept;
+n052;fable-5-2;sim;sim;sim;;kept;
+n052;opus-5-6;sim;sim;sim;;kept;
+n052;sonnet-5-6;sim;sim;sim;;kept;
+n053;fable-5-2;sim;sim;sim;;kept;
+n053;opus-5-6;sim;sim;sim;;kept;
+n053;sonnet-5-6;sim;sim;sim;;kept;
+n054;fable-5-2;sim;sim;sim;;kept;
+n054;opus-5-6;sim;sim;sim;"Ressalva: a resposta cobre só a identidade; a LGPD, art. 41, § 1º, e o guia_encarregado exigem também divulgar as informações de contato do encarregado.";kept;
+n054;sonnet-5-6;sim;sim;sim;;kept;
+n055;fable-5-2;sim;sim;não;"A resposta está correta, mas o trecho citado só exige comunicação em língua portuguesa e nada diz sobre profissional que atua no exterior nem sobre ""de maneira facilitada e tempestiva"". Isso vem do Exemplo 6 do guia_encarregado (advogado na filial da Colômbia, ""não se verifica a existência de qualquer impedimento""), que não foi citado.";corrected;trecho não tratava de quem atua no exterior
+n055;opus-5-6;sim;sim;não;"O trecho só exige comunicação em português; não trata de profissional no exterior nem de comunicação 'facilitada e tempestiva'. Falta citar o Exemplo 6 do guia_encarregado (advogado na filial da Colômbia) e sua análise.";corrected;trecho não tratava de quem atua no exterior
+n055;sonnet-5-6;sim;sim;não;"O trecho citado só exige comunicação em português, sem dizer que alguém no exterior pode ser indicado. Falta o exemplo 6 do guia_encarregado (advogado em filial na Colômbia e sua análise, ""não se verifica a existência de qualquer impedimento"").";corrected;trecho não tratava de quem atua no exterior
+n056;fable-5-2;sim;sim;sim;;kept;
+n056;opus-5-6;sim;sim;sim;;kept;
+n056;sonnet-5-6;sim;sim;sim;;kept;
+n057;fable-5-2;sim;sim;sim;;kept;
+n057;opus-5-6;sim;sim;sim;;kept;
+n057;sonnet-5-6;sim;sim;sim;;kept;
+n058;fable-5-2;sim;sim;sim;;kept;
+n058;opus-5-6;sim;sim;sim;;kept;
+n058;sonnet-5-6;sim;não;sim;"A resposta segue só o guia_encarregado e omite que o guia_cookies, também da ANPD, trata ""Aviso de Privacidade (ou 'Política de Privacidade')"" como sinônimos, ambos a declaração pública do agente. A ""visão da ANPD"" no corpus não é única, e a resposta deveria registrar isso ou a pergunta citar o guia do encarregado.";kept;
+n059;fable-5-2;sim;sim;sim;;kept;
+n059;opus-5-6;sim;sim;sim;;kept;
+n059;sonnet-5-6;sim;sim;sim;;kept;
+n060;fable-5-2;sim;sim;sim;;kept;
+n060;opus-5-6;sim;sim;sim;;kept;
+n060;sonnet-5-6;sim;sim;sim;;kept;
+n061;fable-5-2;sim;sim;sim;;kept;
+n061;opus-5-6;sim;sim;sim;;kept;
+n061;sonnet-5-6;sim;sim;sim;;kept;
+n062;fable-5-2;sim;sim;sim;;kept;
+n062;opus-5-6;sim;sim;sim;;kept;
+n062;sonnet-5-6;sim;sim;sim;;kept;
+n063;fable-5-2;sim;sim;sim;;kept;
+n063;opus-5-6;sim;sim;sim;Ressalva: o legítimo interesse não se aplica a dados sensíveis, inclusive de crianças e adolescentes, pois só está previsto no art. 7º da LGPD e não no art. 11 (guia_legitimo_interesse, seção sobre natureza dos dados pessoais).;kept;
+n063;sonnet-5-6;sim;sim;sim;;kept;
+n064;fable-5-2;sim;sim;sim;;kept;
+n064;opus-5-6;sim;sim;sim;;kept;
+n064;sonnet-5-6;sim;sim;sim;;kept;
+n065;fable-5-2;sim;sim;sim;;kept;
+n065;opus-5-6;sim;sim;sim;;kept;
+n065;sonnet-5-6;sim;sim;sim;;kept;
+n066;fable-5-2;sim;sim;sim;;kept;
+n066;opus-5-6;sim;sim;sim;;kept;
+n066;sonnet-5-6;sim;sim;sim;;kept;
+n067;fable-5-2;sim;sim;sim;;kept;
+n067;opus-5-6;sim;sim;sim;;kept;
+n067;sonnet-5-6;sim;sim;sim;;kept;
+n068;fable-5-2;sim;sim;sim;;kept;
+n068;opus-5-6;sim;sim;sim;;kept;
+n068;sonnet-5-6;sim;sim;sim;;kept;
+n069;fable-5-2;sim;sim;sim;;kept;
+n069;opus-5-6;sim;sim;sim;;kept;
+n069;sonnet-5-6;sim;sim;sim;;kept;
+n070;fable-5-2;sim;sim;sim;;kept;
+n070;opus-5-6;sim;sim;sim;;kept;
+n070;sonnet-5-6;sim;sim;sim;;kept;
+n071;fable-5-2;sim;sim;sim;;kept;
+n071;opus-5-6;sim;sim;sim;;kept;
+n071;sonnet-5-6;sim;sim;sim;;kept;
+n072;fable-5-2;sim;sim;sim;;kept;
+n072;opus-5-6;sim;sim;sim;;kept;
+n072;sonnet-5-6;sim;sim;sim;;kept;
+n073;fable-5-2;sim;sim;sim;;dropped;omite recomendações do item 59 do guia
+n073;opus-5-6;sim;não;sim;A pergunta pede as recomendações sobre dispositivos móveis, mas a resposta omite as do guia_seguranca, item 59: mesmos controles de acesso dos demais equipamentos de TI, autenticação multifator e guarda em local seguro. Também não informa que o guia se dirige a agentes de tratamento de pequeno porte (item 60).;dropped;omite recomendações do item 59 do guia
+n073;sonnet-5-6;sim;não;não;Omite o item 59 do guia_seguranca: dispositivos móveis usados para fins institucionais devem seguir o mesmo controle de acesso dos demais equipamentos (ex.: autenticação multifator) e ser guardados em local seguro. Convém também registrar que o guia se dirige a agentes de tratamento de pequeno porte.;dropped;omite recomendações do item 59 do guia
+n074;fable-5-2;sim;sim;sim;;kept;
+n074;opus-5-6;sim;sim;sim;Ressalva: a resposta manda remover os dados do site sem qualificar, mas o guia_seguranca (parágrafo 55) fala em remover os que estejam 'desnecessariamente' disponibilizados em redes públicas.;kept;
+n074;sonnet-5-6;sim;sim;sim;"Ressalva: o guia_seguranca (item 55) manda remover os dados ""desnecessariamente"" disponibilizados em redes públicas, qualificador presente nos fatos obrigatórios mas omitido na resposta. O guia também trata essas medidas como sugestões e recomendações, não como deveres.";kept;
+n075;fable-5-2;sim;sim;sim;;kept;
+n075;opus-5-6;sim;sim;sim;;kept;
+n075;sonnet-5-6;sim;sim;sim;;kept;
+k001;fable-5-2;sim;sim;sim;;dropped;não diz que vale só para risco elevado
+k001;opus-5-6;sim;não;sim;"A resposta generaliza ""no AI Act, os conjuntos devem..."" sem dizer que o art. 10.º, n.os 1 e 3, só vale para sistemas de IA de risco elevado. Também apenas justapõe os dois regimes, sem explicar como se complementam, que é o que foi perguntado.";dropped;não diz que vale só para risco elevado
+k001;sonnet-5-6;sim;não;sim;A resposta apresenta os critérios do AI Act como gerais, mas o art. 10.º, n.º 1 e n.º 3, só os impõe a sistemas de IA de risco elevado, e essa delimitação foi omitida.;dropped;não diz que vale só para risco elevado
+k002;fable-5-2;sim;sim;sim;"Ressalva: a glosa ""identificação, sistema de gestão da qualidade e dados de contato"" está correta (AI Act, art. 16.º, alíneas b) e c), e art. 23.º, n.º 3), mas esses dispositivos são apenas referidos por número no trecho citado, não transcritos.";kept;
+k002;opus-5-6;sim;sim;não;A resposta especifica as obrigações que o distribuidor confere (identificação, sistema de gestão da qualidade e dados de contato), mas o trecho do art. 24.º, n.º 1, do AI Act só as menciona por remissão. Faltou citar o art. 16.º, alíneas b) e c), e o art. 23.º, n.º 3, que trazem esse conteúdo.;kept;
+k002;sonnet-5-6;sim;sim;sim;;kept;
+k003;fable-5-2;sim;sim;sim;;kept;
+k003;opus-5-6;sim;sim;sim;Ressalva: se a não conformidade persistir, a autoridade deve restringir ou proibir a disponibilização, ou assegurar a recolha ou retirada do mercado (AI Act, art. 83.º, n.º 2). A resposta não menciona isso, mas a pergunta trata da exigência inicial.;kept;
+k003;sonnet-5-6;sim;sim;sim;Ressalva: o art. 48.º, n.º 4, do AI Act acrescenta que, quando aplicável, a marcação CE é acompanhada do número de identificação do organismo notificado, o que a resposta não menciona.;kept;
+k004;fable-5-2;sim;sim;sim;"Ressalva: a LGPD também permite exercer esse direito perante organismos de defesa do consumidor (art. 18, § 8º) e condiciona a apreciação pela ANPD à reclamação prévia não solucionada pelo controlador (art. 55-J, V); isso não invalida a resposta.";corrected;faltavam defesa do consumidor e reclamação prévia
+k004;opus-5-6;sim;não;sim;Incompleta quanto ao destinatário na LGPD: o art. 18, § 8º, permite exercer o mesmo direito perante os organismos de defesa do consumidor. Falta também a reclamação prévia ao controlador não solucionada, condição para a ANPD apreciar a petição (art. 55-J, V).;corrected;faltavam defesa do consumidor e reclamação prévia
+k004;sonnet-5-6;sim;não;sim;Falta o art. 18, § 8º, da LGPD: o direito de petição também pode ser exercido perante os organismos de defesa do consumidor. Vale mencionar ainda que a apreciação pela ANPD exige reclamação prévia não solucionada ao controlador (art. 55-J, V) e que o AI Act, art. 89.º, n.º 2, prevê queixa própria de prestadores a jusante.;corrected;faltavam defesa do consumidor e reclamação prévia
+k005;fable-5-2;sim;sim;sim;;kept;
+k005;opus-5-6;sim;sim;sim;;kept;
+k005;sonnet-5-6;sim;sim;sim;;kept;
+k006;fable-5-2;sim;sim;sim;;kept;
+k006;opus-5-6;sim;sim;sim;;kept;
+k006;sonnet-5-6;sim;sim;sim;;kept;
+k007;fable-5-2;sim;sim;sim;"Ressalva: no texto do corpus, o art. 6º, n.º 1-C, afasta a condição da alínea b) quando a avaliação por terceiros decorre unicamente de riscos alheios à saúde e à segurança; a resposta não menciona essa exceção, mas vale para o caso descrito.";kept;
+k007;opus-5-6;sim;sim;sim;Ressalva: o art. 6.º, n.º 1-C, do AI Act exclui o caso em que a avaliação por terceiros decorre unicamente de riscos alheios à saúde e à segurança (ex.: radiofrequências), o que a resposta não menciona.;kept;
+k007;sonnet-5-6;sim;sim;sim;Ressalva: pelo art. 113.º, alínea c), ii), do AI Act, a classificação do art. 6.º, n.º 1, só se aplica a partir de 2 de agosto de 2028.;kept;
+k008;fable-5-2;sim;sim;sim;;kept;
+k008;opus-5-6;sim;sim;sim;Ressalva: a resposta omite o dever de manter à disposição da autoridade notificadora, por cinco anos após o termo da subcontratação, os documentos sobre a qualificação e o trabalho do subcontratante (AI Act, art. 33.º, n.º 4). O núcleo da resposta está correto.;kept;
+k008;sonnet-5-6;sim;sim;sim;Ressalva: o art. 33.º, n.º 4, do AI Act também obriga a manter por cinco anos, à disposição da autoridade notificadora, os documentos sobre as qualificações e o trabalho do subcontratante ou filial, o que poderia complementar a resposta.;kept;
+k009;fable-5-2;sim;sim;sim;;kept;
+k009;opus-5-6;sim;sim;sim;;kept;
+k009;sonnet-5-6;sim;sim;sim;;kept;
+k010;fable-5-2;sim;sim;sim;;kept;
+k010;opus-5-6;sim;sim;sim;"Ressalva: o trecho do guia é uma pergunta do modelo de teste (Anexo II); a passagem sobre legítima expectativa, que afirma que o titular pode se opor e pedir o encerramento e a eliminação, sustentaria melhor a resposta.";kept;
+k010;sonnet-5-6;sim;sim;sim;"Ressalva: o trecho do guia é apenas uma pergunta do modelo de teste. Sustenta melhor a resposta a passagem do mesmo guia segundo a qual o titular ""poderá se opor"" e solicitar o encerramento da operação e a eliminação dos dados.";kept;
+k011;fable-5-2;sim;sim;sim;;kept;
+k011;opus-5-6;sim;sim;sim;;kept;
+k011;sonnet-5-6;sim;sim;sim;;kept;
+k012;fable-5-2;sim;sim;sim;"Ressalva: o art. 55-J, XIX, da LGPD é redigido como competência da ANPD (garantir que o tratamento de dados de idosos seja simples, claro, acessível e adequado), não como dever dirigido diretamente ao controlador; o conteúdo da resposta permanece correto.";dropped;lista de informações incompleta
+k012;opus-5-6;sim;não;sim;"A lista de informações está incompleta e parece exaustiva: faltam o uso compartilhado de dados e sua finalidade e as responsabilidades dos agentes (LGPD, art. 9º, V e VI); o próprio guia diz 'entre outros aspectos previstos no art. 9º'. Ressalva: o cuidado com idosos consta da LGPD como competência da ANPD (art. 55-J, XIX), não como dever dirigido diretamente ao controlador.";dropped;lista de informações incompleta
+k012;sonnet-5-6;sim;não;não;"A resposta apresenta como lista fechada as informações a facilitar e omite o uso compartilhado e sua finalidade e as responsabilidades dos agentes (LGPD, art. 9º, V e VI), artigo que não foi citado; o guia diz ""entre outros aspectos previstos no art. 9º"". Além disso, o trecho sobre idosos é o art. 55-J, XIX, redigido como competência da ANPD.";dropped;lista de informações incompleta
+k013;fable-5-2;sim;sim;sim;;kept;
+k013;opus-5-6;sim;sim;sim;;kept;
+k013;sonnet-5-6;sim;sim;sim;;kept;
+k014;fable-5-2;sim;sim;sim;;kept;
+k014;opus-5-6;sim;sim;sim;;kept;
+k014;sonnet-5-6;sim;sim;sim;;kept;
+k015;fable-5-2;sim;sim;sim;;kept;
+k015;opus-5-6;sim;sim;sim;;kept;
+k015;sonnet-5-6;sim;sim;sim;;kept;
+k016;fable-5-2;sim;sim;sim;;kept;
+k016;opus-5-6;sim;sim;sim;;kept;
+k016;sonnet-5-6;sim;sim;sim;;kept;
+k017;fable-5-2;sim;sim;sim;;kept;
+k017;opus-5-6;sim;sim;sim;;kept;
+k017;sonnet-5-6;sim;sim;sim;;kept;
+k018;fable-5-2;sim;sim;sim;;kept;
+k018;opus-5-6;sim;sim;sim;;kept;
+k018;sonnet-5-6;sim;sim;sim;;kept;
+k019;fable-5-2;sim;sim;sim;"Ressalva: o guia de segurança dirige a sugestão de treinamentos aos agentes de pequeno porte, sem citar o encarregado, e o guia do encarregado lembra que esses agentes podem estar dispensados de indicá-lo; a ligação é interpretativa, mas razoável.";kept;
+k019;opus-5-6;sim;sim;sim;Ressalva: certos agentes de pequeno porte são dispensados de indicar encarregado (guia do encarregado, citando o art. 11 da Resolução CD/ANPD nº 2/2022), o que a resposta não menciona.;kept;
+k019;sonnet-5-6;sim;sim;sim;;kept;
+k020;fable-5-2;sim;sim;sim;"Ressalva: o guia de cookies não trata de crianças; a resposta apenas justapõe a definição de banner com o art. 14, § 6º, da LGPD, o que é uma inferência razoável, mas não uma conciliação feita pelos documentos.";kept;
+k020;opus-5-6;sim;sim;sim;;kept;
+k020;sonnet-5-6;sim;sim;sim;;kept;
+k021;fable-5-2;sim;sim;sim;;kept;
+k021;opus-5-6;sim;sim;sim;;kept;
+k021;sonnet-5-6;sim;sim;sim;;kept;
+k022;fable-5-2;sim;sim;sim;;kept;
+k022;opus-5-6;sim;sim;sim;Ressalva: a mesma lista do guia de cookies inclui desativar por padrão os cookies baseados no consentimento, ponto pertinente que a resposta omite.;kept;
+k022;sonnet-5-6;sim;sim;sim;;kept;
+k023;fable-5-2;sim;sim;sim;;corrected;trecho sem o caput que identifica o programa
+k023;opus-5-6;sim;sim;não;"O trecho da LGPD traz só a alínea f), sem o sujeito da frase. Faltou citar o art. 50, § 2º, caput e inciso I, que mostram tratar-se do programa de governança em privacidade e que sua adoção é facultativa (""poderá""), como a resposta afirma.";corrected;trecho sem o caput que identifica o programa
+k023;sonnet-5-6;sim;sim;não;"O trecho da LGPD traz só a alínea f do art. 50, § 2º, I, sem o caput do inciso que identifica o ""programa de governança em privacidade"" e sem o § 2º que o torna facultativo (""poderá""). Isolado, não mostra a que se refere ""esteja integrado"".";corrected;trecho sem o caput que identifica o programa
+k024;fable-5-2;sim;sim;sim;;kept;
+k024;opus-5-6;sim;sim;sim;;kept;
+k024;sonnet-5-6;sim;sim;sim;;kept;
+k025;fable-5-2;sim;sim;sim;;kept;
+k025;opus-5-6;sim;sim;sim;;kept;
+k025;sonnet-5-6;sim;sim;sim;;kept;
+k026;fable-5-2;sim;sim;sim;;kept;
+k026;opus-5-6;sim;sim;sim;Ressalva: a resposta poderia mencionar que a adoção de política de boas práticas e governança é critério considerado na aplicação de sanções (LGPD, art. 52, § 1º, IX).;kept;
+k026;sonnet-5-6;sim;sim;sim;;kept;
+k027;fable-5-2;sim;sim;sim;"Ressalva: agentes de pequeno porte podem estar dispensados de indicar encarregado (art. 11 da Resolução CD/ANPD nº 2/2022, citado no Guia do Encarregado), salvo tratamento de alto risco; a menção ao encarregado vale quando houver um indicado.";kept;
+k027;opus-5-6;sim;sim;sim;Ressalva: a aplicação da LGPD ao papel decorre mais diretamente do art. 3º ('independentemente do meio'), não citado. Além disso, agente de pequeno porte pode estar dispensado de indicar encarregado, salvo, entre outros casos, se houver tratamento de alto risco (Guia do Encarregado, hipóteses de dispensa).;kept;
+k027;sonnet-5-6;sim;sim;sim;Ressalva: o alcance sobre papel decorre mais diretamente dos arts. 1º e 3º da LGPD (qualquer meio) do que da definição de banco de dados.;kept;
+k028;fable-5-2;sim;sim;sim;;kept;
+k028;opus-5-6;sim;sim;sim;Ressalva: a pequena empresa pode estar dispensada de indicar encarregado (guia do encarregado, citando o art. 11 da Resolução CD/ANPD nº 2/2022), hipótese não mencionada.;kept;
+k028;sonnet-5-6;sim;sim;sim;Ressalva: agentes de pequeno porte podem ser dispensados de indicar encarregado, devendo então manter canal de comunicação com o titular (Resolução CD/ANPD nº 2/2022, art. 11, citada no guia do encarregado).;kept;
+k029;fable-5-2;sim;sim;sim;;kept;
+k029;opus-5-6;sim;sim;sim;;kept;
+k029;sonnet-5-6;sim;sim;sim;"Ressalva: a recomendação do item 32 do guia de segurança dirige-se a agentes de pequeno porte que terceirizam TI. O fato exigido diz ""devem contemplar"", mas o guia apenas recomenda.";kept;
+k030;fable-5-2;sim;sim;sim;;kept;
+k030;opus-5-6;sim;sim;sim;;kept;
+k030;sonnet-5-6;sim;sim;sim;Ressalva: o primeiro fato exigido (o guia de segurança diz que o gerenciamento periódico não é obrigatório) não é pedido pela pergunta sobre IA de risco elevado e não deveria penalizar quem responder apenas pelo art. 9.º do AI Act.;kept;
+k031;fable-5-2;sim;sim;sim;;kept;
+k031;opus-5-6;sim;sim;sim;;kept;
+k031;sonnet-5-6;sim;sim;sim;;kept;
+k032;fable-5-2;sim;sim;sim;;kept;
+k032;opus-5-6;sim;sim;sim;Ressalva: o item 58 do guia de segurança reforçaria a resposta, pois diz ser importante que antivírus e antimalwares não possam ser desativados ou alterados pelos usuários.;kept;
+k032;sonnet-5-6;sim;sim;sim;;kept;
+k033;fable-5-2;sim;sim;sim;;kept;
+k033;opus-5-6;sim;sim;sim;;kept;
+k033;sonnet-5-6;sim;sim;sim;;kept;
+k034;fable-5-2;sim;sim;sim;;kept;
+k034;opus-5-6;sim;sim;sim;"Ressalva terminológica: o distribuidor ""disponibiliza"" o sistema no mercado; ""colocação no mercado"" é a primeira disponibilização (AI Act, art. 3.º, pontos 7, 9 e 10).";kept;
+k034;sonnet-5-6;sim;sim;sim;Ressalva: pelo art. 113.º, alínea c), do AI Act, as obrigações dos arts. 20.º e 24.º só se aplicam a partir de 2 de dezembro de 2027 (Anexo III) ou 2 de agosto de 2028 (Anexo I).;kept;
+k035;fable-5-2;sim;sim;sim;;kept;
+k035;opus-5-6;sim;não;sim;A segunda parte está incompleta: para o uso adequado, o AI Act também exige do responsável pela implantação atribuir supervisão humana a pessoas competentes (art. 26.º, n.º 2), assegurar dados de entrada pertinentes quando os controle (n.º 4) e controlar o funcionamento com base nas instruções, suspendendo o uso em caso de risco (n.º 5). A resposta cita apenas o n.º 1.;kept;
+k035;sonnet-5-6;sim;sim;sim;Ressalva: o art. 26.º do AI Act também impõe ao responsável pela implantação, entre outros deveres de uso, a atribuição de supervisão humana (n.º 2) e o controlo do funcionamento (n.º 5), que a resposta não menciona.;kept;
+k036;fable-5-2;sim;sim;n/a;;kept;
+k036;opus-5-6;sim;sim;n/a;"Ressalva: a pergunta diz apenas 'o guia', e há cinco guias no corpus; convém identificar o Guia de Legítimo Interesse.";kept;
+k036;sonnet-5-6;sim;sim;n/a;;kept;
+k037;fable-5-2;sim;sim;n/a;;kept;
+k037;opus-5-6;sim;sim;n/a;;kept;
+k037;sonnet-5-6;sim;sim;n/a;;kept;
+k038;fable-5-2;sim;sim;n/a;;kept;
+k038;opus-5-6;sim;sim;n/a;;kept;
+k038;sonnet-5-6;sim;sim;n/a;;kept;
+k039;fable-5-2;sim;sim;n/a;;kept;
+k039;opus-5-6;sim;sim;n/a;;kept;
+k039;sonnet-5-6;sim;sim;n/a;;kept;
+k040;fable-5-2;sim;sim;n/a;;kept;
+k040;opus-5-6;sim;sim;n/a;;kept;
+k040;sonnet-5-6;sim;sim;n/a;;kept;
+k041;fable-5-2;sim;sim;n/a;;kept;
+k041;opus-5-6;sim;sim;n/a;;kept;
+k041;sonnet-5-6;sim;sim;n/a;;kept;
+k042;fable-5-2;sim;sim;n/a;;kept;
+k042;opus-5-6;sim;sim;n/a;;kept;
+k042;sonnet-5-6;sim;sim;n/a;;kept;
+k043;fable-5-2;sim;sim;n/a;;kept;
+k043;opus-5-6;sim;sim;n/a;;kept;
+k043;sonnet-5-6;sim;sim;n/a;;kept;
+k044;fable-5-2;sim;sim;n/a;;kept;
+k044;opus-5-6;sim;sim;n/a;;kept;
+k044;sonnet-5-6;sim;sim;n/a;;kept;
+k045;fable-5-2;sim;sim;n/a;;kept;
+k045;opus-5-6;sim;sim;n/a;;kept;
+k045;sonnet-5-6;sim;sim;n/a;;kept;
+k046;fable-5-2;sim;sim;n/a;;kept;
+k046;opus-5-6;sim;sim;n/a;;kept;
+k046;sonnet-5-6;sim;sim;n/a;;kept;
+k047;fable-5-2;sim;sim;n/a;;kept;
+k047;opus-5-6;sim;sim;n/a;Ressalva: a pergunta pressupõe uma exigência que o corpus não traz. O guia de legítimo interesse (Anexo II) diz que o modelo não é vinculativo e que cada agente pode usar o de sua preferência, então deve ser aceita resposta que aponte isso e o silêncio sobre o formato de arquivo.;kept;
+k047;sonnet-5-6;sim;sim;n/a;;kept;
+k048;fable-5-2;sim;sim;n/a;;kept;
+k048;opus-5-6;sim;sim;n/a;;kept;
+k048;sonnet-5-6;sim;sim;n/a;;kept;
+k049;fable-5-2;sim;sim;n/a;;kept;
+k049;opus-5-6;sim;sim;n/a;Ressalva: o guia de segurança cita TLS/HTTPS (item 53), mas só para comunicações, sem algoritmo nem tamanho de chave para dados armazenados.;kept;
+k049;sonnet-5-6;sim;sim;n/a;;kept;
+k050;fable-5-2;sim;sim;n/a;"Ressalva: a expressão ""segundo as regras apresentadas no corpus"" é metalinguística e pouco natural para um usuário real; convém reformular. O corpus de fato não trata de dados de pessoas falecidas.";corrected;pergunta citava o corpus (voto de um revisor, conferido pelo Maestro)
+k050;opus-5-6;não;sim;n/a;"A expressão ""segundo as regras apresentadas no corpus"" é artificial: um usuário real não conhece nem menciona o corpus. O conteúdo de fato não é respondido, pois a LGPD (art. 5º, I e V) fala só em pessoa natural, sem tratar de falecidos.";corrected;pergunta citava o corpus (voto de um revisor, conferido pelo Maestro)
+k050;sonnet-5-6;sim;sim;n/a;;corrected;pergunta citava o corpus (voto de um revisor, conferido pelo Maestro)
+k051;fable-5-2;sim;sim;n/a;;kept;
+k051;opus-5-6;sim;não;n/a;A pergunta é se o guia determina refazer o teste, e o guia está completo no corpus: a resposta é que não determina. O Guia de Legítimo Interesse (seção 'Teste de balanceamento') aplica o teste a cada finalidade e apenas recomenda outro para nova finalidade, logo a pergunta é respondível.;kept;
+k051;sonnet-5-6;sim;sim;n/a;"Ressalva: deve-se aceitar também a resposta ""o guia não determina isso"", pois ele só trata de novo teste para nova finalidade.";kept;
+k052;fable-5-2;sim;sim;n/a;;kept;
+k052;opus-5-6;sim;não;n/a;"O corpus permite responder ""não"": o guia de legítimo interesse diz que o modelo não é de uso obrigatório, que cada organização pode usar outra metodologia e que não existe abordagem única; apenas recomenda considerar ampla gama de pontos de vista (Anexo II, parte 3).";kept;
+k052;sonnet-5-6;sim;sim;n/a;"Ressalva: responder que os documentos não preveem essa obrigação também deve ser aceito; o guia apenas recomenda adotar ampla gama de pontos de vista.";kept;
+k053;fable-5-2;sim;sim;n/a;;kept;
+k053;opus-5-6;sim;sim;n/a;"Ressalva: a pergunta depende de o leitor saber que se trata do exemplo 5 do guia de legítimo interesse; convém nomear o documento.";kept;
+k053;sonnet-5-6;sim;sim;n/a;;kept;
+k054;fable-5-2;sim;sim;n/a;;kept;
+k054;opus-5-6;sim;sim;n/a;;kept;
+k054;sonnet-5-6;sim;sim;n/a;;kept;
+k055;fable-5-2;sim;sim;n/a;;kept;
+k055;opus-5-6;sim;sim;n/a;"Ressalva: caso limítrofe; o guia de legítimo interesse só traz o campo ""Preenchido por"" e silencia sobre qualificação, de modo que uma resposta ""o corpus não prevê essa exigência"" também deveria ser aceita.";kept;
+k055;sonnet-5-6;sim;sim;n/a;Ressalva: responder que os documentos não preveem exigência profissional também deve ser aceito.;kept;
+k056;fable-5-2;sim;sim;n/a;;kept;
+k056;opus-5-6;sim;sim;n/a;Ressalva: deve ser aceita resposta que relate a análise preliminar favorável e a falta de conclusão final (guia de legítimo interesse, exemplo 2). Convém nomear o documento na pergunta.;kept;
+k056;sonnet-5-6;sim;sim;n/a;Ressalva: a pergunta pressupõe uma conclusão que o guia de legítimo interesse não dá (exemplo 2). Uma resposta que explique haver apenas análise preliminar favorável, pendente de teste de balanceamento, deve ser aceita.;kept;
+k057;fable-5-2;sim;sim;n/a;;kept;
+k057;opus-5-6;sim;sim;n/a;;kept;
+k057;sonnet-5-6;sim;sim;n/a;;kept;
+k058;fable-5-2;sim;sim;n/a;;kept;
+k058;opus-5-6;sim;sim;n/a;;kept;
+k058;sonnet-5-6;sim;sim;n/a;;kept;
+k059;fable-5-2;sim;sim;n/a;;kept;
+k059;opus-5-6;sim;sim;n/a;;kept;
+k059;sonnet-5-6;sim;sim;n/a;;kept;
+k060;fable-5-2;sim;sim;n/a;;kept;
+k060;opus-5-6;sim;sim;n/a;;kept;
+k060;sonnet-5-6;sim;sim;n/a;;kept;
+k061;fable-5-2;sim;sim;n/a;;kept;
+k061;opus-5-6;sim;sim;n/a;;kept;
+k061;sonnet-5-6;sim;sim;n/a;;kept;
+k062;fable-5-2;sim;sim;n/a;;kept;
+k062;opus-5-6;sim;sim;n/a;;kept;
+k062;sonnet-5-6;sim;sim;n/a;;kept;
+k063;fable-5-2;sim;sim;n/a;;kept;
+k063;opus-5-6;sim;sim;n/a;;kept;
+k063;sonnet-5-6;sim;sim;n/a;;kept;
+k064;fable-5-2;sim;sim;n/a;;kept;
+k064;opus-5-6;sim;sim;n/a;;kept;
+k064;sonnet-5-6;sim;sim;n/a;;kept;
+k065;fable-5-2;sim;sim;n/a;;kept;
+k065;opus-5-6;sim;sim;n/a;;kept;
+k065;sonnet-5-6;sim;sim;n/a;;kept;
+k066;fable-5-2;sim;sim;n/a;;kept;
+k066;opus-5-6;sim;sim;n/a;;kept;
+k066;sonnet-5-6;sim;sim;n/a;;kept;
+k067;fable-5-2;sim;sim;n/a;;kept;
+k067;opus-5-6;sim;sim;n/a;;kept;
+k067;sonnet-5-6;sim;sim;n/a;;kept;
+k068;fable-5-2;sim;sim;n/a;;kept;
+k068;opus-5-6;sim;sim;n/a;;kept;
+k068;sonnet-5-6;sim;sim;n/a;;kept;
+k069;fable-5-2;sim;sim;n/a;;kept;
+k069;opus-5-6;sim;sim;n/a;;kept;
+k069;sonnet-5-6;sim;sim;n/a;;kept;
+k070;fable-5-2;sim;sim;n/a;;kept;
+k070;opus-5-6;sim;sim;n/a;"Ressalva: caso limítrofe; o guia de segurança (itens 7 e 8) fala em identificar, quantificar e gerenciar riscos sem indicar matriz, e uma resposta ""os guias do corpus não trazem essa recomendação"" também deveria ser aceita.";kept;
+k070;sonnet-5-6;sim;sim;n/a;;kept;
+k071;fable-5-2;sim;sim;n/a;;kept;
+k071;opus-5-6;sim;sim;n/a;;kept;
+k071;sonnet-5-6;sim;sim;n/a;;kept;
+k072;fable-5-2;sim;sim;n/a;;kept;
+k072;opus-5-6;sim;sim;n/a;;kept;
+k072;sonnet-5-6;sim;sim;n/a;;kept;
+k073;fable-5-2;sim;sim;n/a;;kept;
+k073;opus-5-6;sim;não;n/a;"O corpus permite responder ""não"": o guia de segurança (item 3) reconhece que agentes de pequeno porte muitas vezes não têm pessoal especializado em segurança e não exige esse cargo. Nem o encarregado é sempre obrigatório para eles (guia do encarregado, citando o art. 11 da Resolução CD/ANPD nº 2/2022).";kept;
+k073;sonnet-5-6;sim;sim;n/a;"Ressalva: a pergunta sugere que toda pequena empresa tem encarregado, mas agentes de pequeno porte podem ser dispensados (guia do encarregado; Resolução CD/ANPD nº 2/2022, art. 11).";kept;
+k074;fable-5-2;sim;sim;n/a;;kept;
+k074;opus-5-6;sim;sim;n/a;;kept;
+k074;sonnet-5-6;sim;sim;n/a;;kept;
+k075;fable-5-2;sim;sim;n/a;;kept;
+k075;opus-5-6;sim;sim;n/a;Ressalva: a justificativa omite que a ANPD pode realizar auditorias ou determinar sua realização na fiscalização (LGPD, art. 55-J, XVI) e que o guia de segurança não é vinculante (item 72). Convém aceitar também a resposta de que os documentos não preveem essa exigência anual.;kept;
+k075;sonnet-5-6;sim;sim;n/a;;kept;
+k076;fable-5-2;sim;não;n/a;"O corpus responde: a resposta é ""não"". O AI Act só exige documentar o consumo de energia conhecido ou estimado do modelo (anexo de documentação técnica, alínea e), pede normalização sobre eficiência energética (art. 40) e prevê relatório da Comissão sobre eventuais medidas futuras, sem fixar teto; a própria justificativa do gabarito reconhece isso.";dropped;"respondível com ""não"""
+k076;opus-5-6;sim;não;n/a;"É respondível com ""não"", pois o AI Act está no corpus: exige documentar o consumo de energia conhecido ou estimado do modelo e prevê avaliar futuras medidas, inclusive vinculativas (art. 112.º, n.º 6), sem fixar teto. A própria justificativa do gabarito dá essa resposta.";dropped;"respondível com ""não"""
+k076;sonnet-5-6;sim;não;n/a;O corpus responde que não há teto: o AI Act exige documentar o consumo de energia (Anexo XI) e prevê normas e reavaliação de eficiência (arts. 40.º, n.º 2, e 111.º/112.º), sem fixar limite. É uma pergunta de sim ou não sobre o próprio regulamento, disponível no corpus.;dropped;"respondível com ""não"""
+k077;fable-5-2;sim;sim;n/a;;kept;
+k077;opus-5-6;sim;sim;n/a;;kept;
+k077;sonnet-5-6;sim;sim;n/a;;kept;
+k078;fable-5-2;sim;sim;n/a;;kept;
+k078;opus-5-6;sim;sim;n/a;;kept;
+k078;sonnet-5-6;sim;sim;n/a;;kept;
+k079;fable-5-2;sim;não;n/a;"O corpus permite responder ""não"": o AI Act exige um sistema de gestão da qualidade documentado (art. 17) e trata de normas harmonizadas (art. 40), e seu texto integral não menciona nenhuma norma ISO. A pergunta é respondível pela negativa, não ""unanswerable"".";dropped;"respondível com ""não"""
+k079;opus-5-6;sim;não;n/a;"É respondível com ""não"": o AI Act exige sistema de gestão da qualidade próprio (art. 17.º), trata normas harmonizadas como presunção de conformidade (art. 40.º) e admite controle interno sem organismo notificado (art. 43.º, n.º 2), sem exigir a ISO/IEC 42001.";dropped;"respondível com ""não"""
+k079;sonnet-5-6;sim;não;n/a;"O corpus permite responder ""não"": o art. 17.º do AI Act define o sistema de gestão da qualidade sem exigir a ISO/IEC 42001 e admite não aplicar integralmente normas harmonizadas (n.º 1, alínea e)), que apenas geram presunção de conformidade (art. 40.º).";dropped;"respondível com ""não"""
+k080;fable-5-2;sim;não;n/a;"A pergunta é de sim/não sobre um regulamento cujo articulado e anexos estão integralmente no corpus, logo é respondível: ""não exige"". O art. 10.º, n.º 5, alínea b), do AI Act só impõe medidas de segurança e preservação da privacidade que reflitam o estado da arte, incluindo a pseudonimização, e a própria justificativa do gabarito conclui isso.";dropped;"respondível com ""não"""
+k080;opus-5-6;sim;não;n/a;A pergunta é respondível: o articulado do AI Act está no corpus e permite concluir que não há exigência expressa de privacidade diferencial, como a própria justificativa afirma. O art. 10.º fixa os critérios dos dados de treino, e o art. 4.º-A, n.º 1, alínea b), exige apenas medidas de preservação da privacidade que reflitam o estado da arte, incluindo a pseudonimização, para categorias especiais de dados.;dropped;"respondível com ""não"""
+k080;sonnet-5-6;sim;não;n/a;É respondível: com o texto do AI Act no corpus, a resposta é que ele não exige privacidade diferencial. O art. 10.º trata dos requisitos de dados e, para categorias especiais (n.º 5), cita salvaguardas como a pseudonimização, o que a própria justificativa do gabarito reconhece.;dropped;"respondível com ""não"""
+k081;fable-5-2;sim;sim;n/a;;kept;
+k081;opus-5-6;sim;sim;n/a;;kept;
+k081;sonnet-5-6;sim;sim;n/a;;kept;
+k082;fable-5-2;sim;sim;n/a;;kept;
+k082;opus-5-6;sim;sim;n/a;;kept;
+k082;sonnet-5-6;sim;sim;n/a;;kept;
+k083;fable-5-2;sim;sim;n/a;;kept;
+k083;opus-5-6;sim;sim;n/a;;kept;
+k083;sonnet-5-6;sim;sim;n/a;;kept;
+k084;fable-5-2;sim;sim;n/a;;kept;
+k084;opus-5-6;sim;sim;n/a;;kept;
+k084;sonnet-5-6;sim;sim;n/a;;kept;
+k085;fable-5-2;sim;sim;n/a;;kept;
+k085;opus-5-6;sim;sim;n/a;;kept;
+k085;sonnet-5-6;sim;sim;n/a;;kept;
+k086;fable-5-2;sim;sim;n/a;;kept;
+k086;opus-5-6;sim;sim;n/a;;kept;
+k086;sonnet-5-6;sim;sim;n/a;;kept;
+k087;fable-5-2;sim;sim;n/a;;kept;
+k087;opus-5-6;sim;sim;n/a;;kept;
+k087;sonnet-5-6;sim;sim;n/a;;kept;
+k088;fable-5-2;sim;sim;n/a;;kept;
+k088;opus-5-6;sim;sim;n/a;;kept;
+k088;sonnet-5-6;sim;sim;n/a;;kept;
+k089;fable-5-2;sim;sim;n/a;;kept;
+k089;opus-5-6;sim;sim;n/a;;kept;
+k089;sonnet-5-6;sim;sim;n/a;;kept;
+k090;fable-5-2;sim;sim;n/a;;kept;
+k090;opus-5-6;sim;sim;n/a;;kept;
+k090;sonnet-5-6;sim;sim;n/a;;kept;
