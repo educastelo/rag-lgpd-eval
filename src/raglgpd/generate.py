@@ -220,7 +220,8 @@ def chat(
     json_schema: dict[str, Any],
     max_tokens: int = 900,
     url: str = LLM_URL,
-    timeout: float = 600,
+    # A long answer takes many minutes on a slow CPU, and giving up would waste all of it.
+    timeout: float = 1800,
 ) -> tuple[dict[str, Any], dict[str, int]]:
     """Call the llama.cpp OpenAI-compatible endpoint with greedy decoding."""
     response = httpx.post(

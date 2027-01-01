@@ -14,7 +14,7 @@ recomputed from the saved answers. The previous files are in `results/round1`.
 | Patterns for "2%" and "7%" also accepted "12%" and "17%" | Word boundary added | None on the saved answers |
 
 Test patterns were not changed to improve a score. Answers that the pattern judges wrongly, in both
-directions, are listed in the README.
+directions, are listed in [the page of version 1](VERSION_1.md#errors-of-the-evaluation-itself).
 
 <!-- corrections -->
 | Result | Before | After |
