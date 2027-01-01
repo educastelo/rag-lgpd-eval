@@ -237,7 +237,7 @@ GROUPS = {
 
 def local(text: str, lang: str) -> str:
     """Decimal comma in Portuguese."""
-    return text.replace(".", ",") if lang == "pt" else text
+    return re.sub(r"(?<=\d)\.(?=\d)", ",", text) if lang == "pt" else text
 
 
 def share(value: dict[str, float]) -> str:

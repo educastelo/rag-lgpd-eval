@@ -1,4 +1,4 @@
-# Requires the NVIDIA Container Toolkit. Uses about 6 GB of VRAM.
+# Requires the NVIDIA Container Toolkit. Uses about 7.5 GB of VRAM, so a card with 8 GB may not be enough.
 # Without the toolkit, scripts/llm.sh runs the same image with the host driver mounted.
 services:
   llm:

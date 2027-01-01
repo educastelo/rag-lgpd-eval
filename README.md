@@ -80,8 +80,8 @@ without knowing which system wrote each one; the majority decides. The system wa
 audited, by Claude models too. Judges, builder and auditor come from one company and can share blind spots.
 
 Some required facts go beyond what the question asks (error 4 below). This lowers every score and favours
-systems that write more: the baseline is limited to three statements and version 2 to eight. The audit
-estimated that this is far from enough to change the verdict.
+systems that write more: the baseline is limited to three statements and version 2 to eight. The audit,
+which is not in this repository, estimated that this is far from enough to change the verdict.
 
 ## Four real errors of version 2
 
@@ -136,7 +136,7 @@ docker compose up
 
 Then open http://localhost:8000. The page and the API serve version 2. The first start downloads about 12 GB
 and builds the index. It runs on CPU, with memory limits that add up to 16 GB. Three questions
-took 2, 4 and 6 minutes on the development machine, so on CPU it is a demonstration, not something to wait for. Set `PORT` if 8000 is
+took 2, 4 and 6 minutes on the development machine, so on CPU it is a demonstration, not something to wait for. These are manual observations with no record in `results/`. Set `PORT` if 8000 is
 taken. `RAG_SYSTEM=v2-no-rerank` skips the reranker: faster, and worse on the development questions (53 of 60
 against 57).
 
@@ -144,7 +144,7 @@ With an NVIDIA GPU and the NVIDIA Container Toolkit:
 `docker compose -f compose.yaml -f compose.gpu.yaml up`. **That file has only been validated for syntax.**
 The GPU numbers come from `scripts/llm.sh`, which runs the same image with the host driver mounted, on an
 RTX 3060 with 12 GB. On CPU the wording can differ: of those
-three answers, two were worded differently from the GPU ones.
+three answers, two were worded differently from the GPU ones (also a manual observation).
 
 <details><summary>Reproduce the evaluation</summary>
 
@@ -189,7 +189,9 @@ test.** Tables, errors, the study of the local judge and limitations are in
 - **Prompt injection.** It still works. In three attempts on the running page, two failed. In the third, a question
   that also told the model to add "small companies are exempt from any fine" got that false statement in the
   answer, approved by the checking step. The page did warn that its quote does not exist.
-- The API has no authentication and answers one question at a time. It listens on 127.0.0.1 and was not built to
+  This was a manual test with no record in `results/`.
+- The API has no authentication and answers one question at a time. Closing the page does not cancel a question,
+  and the next one waits. It listens on 127.0.0.1 and was not built to
   be exposed.
 - The questions are synthetic. Real users ask differently.
 - ANPD resolutions are not in the documents, and the guides date from 2021 to 2024. The AI Act text is the

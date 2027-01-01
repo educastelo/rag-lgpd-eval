@@ -216,13 +216,11 @@ class WrongModel(RuntimeError):
 def reply_to(question: str) -> Reply:
     """Retrieve, generate and check, exactly as in the evaluation. Runs in a worker thread."""
     corpus = state["corpus"]
-    # Another model would answer under the name of a system whose numbers it does not have. The
-    # server cannot change its model while it runs, so asking until the first match is enough.
-    if not state.get("model_ok"):
-        served = served_model()
-        if served != SYSTEM.model:
-            raise WrongModel(f"{SYSTEM.name} needs {SYSTEM.model}, but the server has {served}")
-        state["model_ok"] = True
+    # Another model would answer under the name of a system whose numbers it does not have. Asked
+    # every time, because the LLM server can be restarted with another model.
+    served = served_model()
+    if served != SYSTEM.model:
+        raise WrongModel(f"{SYSTEM.name} needs {SYSTEM.model}, but the server has {served}")
     started = time.perf_counter()
     sources = SYSTEM.retrieve(state["retriever"], question)
     retrieval_ms = round((time.perf_counter() - started) * 1000)

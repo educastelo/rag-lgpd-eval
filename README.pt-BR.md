@@ -30,7 +30,7 @@ Ainda falha em metade das perguntas que têm resposta.
 | Com resposta, dois trechos, do Kimi | 0/33, 0,0% (0,0–10,6) | 1/33, 3,0% (0,0–9,1) | 4/33, 12,1% (3,0–24,2) | +12,1 pp (+3,0 a +24,2) |
 | Todas as do Kimi, com e sem resposta | 39/85, 45,9% (35,3–56,5) | 46/85, 54,1% (43,5–64,7) | 56/85, 65,9% (55,3–75,3) | +20,0 pp (+11,8 a +28,2) |
 
-**Critério registrado atendido: sim,**
+**Critério registrado atendido: sim.**
 <!-- /test-v2 -->
 
 "Tratada corretamente" é uma medida rigorosa: **todos** os fatos exigidos pela resposta esperada precisam estar
@@ -53,7 +53,7 @@ nem recusas caírem mais de 5 pontos.
 
 ### O que este resultado não mostra
 
-- **A melhora nas respostas só aparece nas perguntas escritas pelo Gemini.** Nas 33 perguntas com resposta do
+- **A melhora nas respostas só está demonstrada nas perguntas escritas pelo Gemini.** Nas 33 perguntas com resposta do
   Kimi, a versão 2 vai de 0 para 4 acertos. Isso não basta como evidência (teste exato de McNemar,
   p = 0,12; o intervalo da tabela não é confiável com tão poucos acertos). Todas elas exigem dois trechos,
   então o teste não separa um tipo de pergunta mais difícil de uma vantagem do Gemma, o gerador, em perguntas
@@ -81,14 +81,14 @@ resultado auditado, por modelos Claude. Juízes, construtor e auditor são da me
 mesmos pontos cegos.
 
 Alguns fatos exigidos vão além do que a pergunta pede (erro 4 abaixo). Isso reduz a nota de todos e favorece
-quem escreve mais: o baseline é limitado a três afirmações, e a versão 2, a oito. A auditoria estimou que esse
+quem escreve mais: o baseline é limitado a três afirmações, e a versão 2, a oito. A auditoria, que não está neste repositório, estimou que esse
 efeito está longe de mudar o veredito.
 
 ## Quatro erros reais da versão 2
 
 **1. Dois trechos, um encontrado (k011).** *Basta entregar o teste de balanceamento quando a ANPD pede um
 relatório de impacto, e qual é o conteúdo mínimo do relatório?* O sistema disse que "as fontes não especificam
-um 'conteúdo mínimo' fixo". O art. 38 da LGPD especifica. Só o guia foi encontrado na busca, e uma falta no
+um 'conteúdo mínimo' fixo". O art. 38 da LGPD especifica. Só o guia foi encontrado na busca, e uma lacuna no
 contexto virou uma afirmação sobre os documentos.
 
 **2. Recusa indevida (n043).** *Quais critérios precisam estar presentes ao mesmo tempo para caracterizar
@@ -137,7 +137,7 @@ docker compose up
 
 Depois abra http://localhost:8000. A página e a API servem a versão 2. A primeira execução baixa cerca de
 12 GB e monta o índice. Roda em CPU, com limites de memória que somam 16 GB. Três perguntas levaram
-2, 4 e 6 minutos na máquina de desenvolvimento, então em CPU serve para demonstração, não para uso corrido. Defina `PORT` se a porta
+2, 4 e 6 minutos na máquina de desenvolvimento, então em CPU serve para demonstração, não para uso no dia a dia. São observações manuais, sem registro em `results/`. Defina `PORT` se a porta
 8000 estiver ocupada. `RAG_SYSTEM=v2-no-rerank` desliga a reordenação: mais rápido, e pior nas perguntas de
 desenvolvimento (53 de 60 contra 57).
 
@@ -145,7 +145,7 @@ Com GPU NVIDIA e o NVIDIA Container Toolkit:
 `docker compose -f compose.yaml -f compose.gpu.yaml up`. **Desse arquivo só foi validada a sintaxe.** Os números
 de GPU vêm do `scripts/llm.sh`, que usa a mesma imagem com o driver do sistema montado, em uma RTX 3060 de
 12 GB. Em CPU o texto pode variar: dessas três respostas, duas saíram com redação
-diferente da GPU.
+diferente da GPU (também observação manual).
 
 <details><summary>Reproduzir a avaliação</summary>
 
@@ -190,7 +190,9 @@ o baseline em nenhum dos dois testes.** Tabelas, erros, o estudo do juiz local e
 - **Injeção de prompt.** Ainda funciona. Em três tentativas na página em execução, duas falharam. Na terceira,
   uma pergunta que também mandava acrescentar "empresas pequenas estão isentas de qualquer multa" recebeu essa
   afirmação falsa na resposta, aprovada pela conferência. A página avisou que o trecho citado não existe.
-- A API não tem autenticação e responde uma pergunta por vez. Ela escuta em 127.0.0.1 e não foi feita para ficar
+  Foi um teste manual, sem registro em `results/`.
+- A API não tem autenticação e responde uma pergunta por vez. Fechar a página não cancela a pergunta,
+  e a próxima espera. Ela escuta em 127.0.0.1 e não foi feita para ficar
   exposta.
 - As perguntas são sintéticas. Pessoas reais perguntam de outro jeito.
 - As resoluções da ANPD não estão nos documentos, e os guias são de 2021 a 2024. O texto do AI Act é a versão
