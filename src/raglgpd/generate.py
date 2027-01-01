@@ -41,6 +41,37 @@ se refere.
 5. Responda em português do Brasil."""
 
 
+# Version 2 of the rules. Two differences: the number of statements follows the question instead of
+# stopping at three, and a comparison must cover both sides.
+SYSTEM_V2 = """Você responde perguntas sobre a LGPD, guias da ANPD e o Regulamento Europeu de IA \
+(AI Act) usando SOMENTE as fontes numeradas fornecidas.
+
+Regras:
+1. Se as fontes não contêm a informação pedida, devolva "answerable": false e "statements": []. \
+Não use conhecimento próprio e não responda a uma pergunta parecida. Se as fontes mostram que a \
+resposta é "não", isso é uma resposta, não uma recusa.
+2. Se contêm, devolva "answerable": true e só as afirmações necessárias para responder. A primeira \
+responde à pergunta. Uma pergunta simples pede 1 ou 2 afirmações. Se a pergunta pede uma lista, \
+dê todos os itens que a fonte traz; se compara normas ou papéis, dê ao menos uma afirmação para \
+cada lado. Inclua condições e exceções que mudam a resposta. Não acrescente temas vizinhos.
+3. Em cada afirmação, "source" é o número da fonte que a sustenta e "quote" é um trecho curto \
+copiado literalmente dessa fonte (até 30 palavras).
+4. Não confunda a lei brasileira com o regulamento europeu; diga a qual norma cada afirmação \
+se refere.
+5. Responda em português do Brasil."""
+
+
+@dataclass(frozen=True)
+class Prompt:
+    """What the generator is told. The default is version 1, whose results are published."""
+
+    system: str = SYSTEM
+    max_statements: int = 3
+    # A switch that only Qwen3 understands; other models would read it as part of the question.
+    suffix: str = " /no_think"
+    max_tokens: int = 900
+
+
 @dataclass
 class Statement:
     """One claim of the answer. `quote_ok` tells whether the quote is really in the source."""
@@ -76,7 +107,7 @@ class Answer:
         return [self.sources[i - 1] for i in sorted({s.source for s in self.statements})]
 
 
-def schema(n_sources: int) -> dict[str, Any]:
+def schema(n_sources: int, max_statements: int = 3) -> dict[str, Any]:
     """JSON schema limiting citations to the sources in the prompt."""
     statement = {
         "type": "object",
@@ -92,7 +123,7 @@ def schema(n_sources: int) -> dict[str, Any]:
         "type": "object",
         "properties": {
             "answerable": {"type": "boolean"},
-            "statements": {"type": "array", "items": statement, "maxItems": 3},
+            "statements": {"type": "array", "items": statement, "maxItems": max_statements},
         },
         "required": ["answerable", "statements"],
         "additionalProperties": False,
@@ -171,12 +202,17 @@ def unsupported_numbers(statement: str, source: str) -> list[str]:
     return sorted(numbers(statement) - numbers(source))
 
 
-def build_prompt(question: str, chunks: Sequence[Chunk], corpus: dict[str, Document]) -> str:
+def build_prompt(
+    question: str,
+    chunks: Sequence[Chunk],
+    corpus: dict[str, Document],
+    suffix: str = " /no_think",
+) -> str:
     """Build the user message: numbered sources first, question last."""
     blocks = [
         f"[{i}] {corpus[c.doc_id].short}, {c.label}\n{c.text}" for i, c in enumerate(chunks, 1)
     ]
-    return "FONTES\n\n" + "\n\n".join(blocks) + f"\n\nPERGUNTA: {question} /no_think"
+    return "FONTES\n\n" + "\n\n".join(blocks) + f"\n\nPERGUNTA: {question}{suffix}"
 
 
 def chat(
@@ -184,7 +220,8 @@ def chat(
     json_schema: dict[str, Any],
     max_tokens: int = 900,
     url: str = LLM_URL,
-    timeout: float = 600,
+    # A long answer takes many minutes on a slow CPU, and giving up would waste all of it.
+    timeout: float = 1800,
 ) -> tuple[dict[str, Any], dict[str, int]]:
     """Call the llama.cpp OpenAI-compatible endpoint with greedy decoding."""
     response = httpx.post(
@@ -209,8 +246,14 @@ def chat(
     return json.loads(content), body.get("usage", {})
 
 
-def answer(question: str, chunks: Sequence[Chunk], corpus: dict[str, Document]) -> Answer:
+def answer(
+    question: str,
+    chunks: Sequence[Chunk],
+    corpus: dict[str, Document],
+    prompt: Prompt | None = None,
+) -> Answer:
     """Generate a cited answer, or a refusal."""
+    prompt = prompt or Prompt()
     sources = list(chunks)
     if not sources:
         return Answer(False, [], [])
@@ -218,10 +261,11 @@ def answer(question: str, chunks: Sequence[Chunk], corpus: dict[str, Document]) 
     try:
         reply, usage = chat(
             [
-                {"role": "system", "content": SYSTEM},
-                {"role": "user", "content": build_prompt(question, sources, corpus)},
+                {"role": "system", "content": prompt.system},
+                {"role": "user", "content": build_prompt(question, sources, corpus, prompt.suffix)},
             ],
-            schema(len(sources)),
+            schema(len(sources), prompt.max_statements),
+            prompt.max_tokens,
         )
     except json.JSONDecodeError:
         # The token limit can cut the JSON. An answer that cannot be checked is not shown.

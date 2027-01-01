@@ -61,10 +61,10 @@ def locate(quote: str, corpus: dict[str, Document], doc_id: str) -> list[Span]:
     return own + others
 
 
-def load_questions(corpus: dict[str, Document]) -> list[Question]:
+def load_questions(corpus: dict[str, Document], path: Path | None = None) -> list[Question]:
     """Parse the YAML file; raise if any quote is not literally in the corpus."""
     questions, missing = [], []
-    for raw in yaml.safe_load(QUESTIONS.read_text(encoding="utf-8"))["questions"]:
+    for raw in yaml.safe_load((path or QUESTIONS).read_text(encoding="utf-8"))["questions"]:
         evidence: list[Evidence] = []
         for piece in raw.get("evidence", []):
             spans: Evidence = []
@@ -95,13 +95,13 @@ def facts_present(facts: list[str], text: str) -> float:
     return sum(bool(re.search(f, folded)) for f in facts) / len(facts) if facts else 0.0
 
 
-def check(corpus: dict[str, Document]) -> None:
+def check(corpus: dict[str, Document], path: Path | None = None) -> None:
     """Validate quotes and regular expressions. Reads only: it never touches the review sheet."""
-    questions = load_questions(corpus)
+    questions = load_questions(corpus, path)
     for q in questions:
         if q.answerable and facts_present(q.facts, q.answer) < 1:
             raise ValueError(f"{q.id}: the expected answer does not satisfy its own facts")
-    print(f"{len(questions)} questions, all quotes found")
+    print(f"{(path or QUESTIONS).name}: {len(questions)} questions, all quotes found")
 
 
 GENERATED = ["id", "conjunto", "tipo", "pergunta", "resposta_esperada", "trechos_de_origem"]

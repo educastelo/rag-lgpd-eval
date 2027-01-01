@@ -1,6 +1,6 @@
-"""Fill the README tables from `results/`, so no number is typed by hand.
+"""Fill the tables of the documents from `results/`, so no number is typed by hand.
 
-`--check` fails when a README differs from what the result files produce; CI runs it.
+`--check` fails when a document differs from what the result files produce; CI runs it.
 """
 
 from __future__ import annotations
@@ -216,25 +216,111 @@ def corrections_table() -> str:
     return "\n".join(lines)
 
 
+GROUPS = {
+    "handled": ("All questions, handled correctly", "Todas as perguntas, tratadas corretamente"),
+    "answers": ("With an answer in the documents", "Com resposta nos documentos"),
+    "refusals": ("Without an answer (refusal expected)", "Sem resposta (o certo é recusar)"),
+    "author Gemini 4": (
+        "Answerable, one passage, by Gemini",
+        "Com resposta, um trecho, do Gemini",
+    ),
+    "two passages": (
+        "Answerable, two passages, by Kimi",
+        "Com resposta, dois trechos, do Kimi",
+    ),
+    "author Kimi K3.1 Pro": (
+        "All questions by Kimi, with and without an answer",
+        "Todas as do Kimi, com e sem resposta",
+    ),
+}
+
+
+def local(text: str, lang: str) -> str:
+    """Decimal comma in Portuguese."""
+    return re.sub(r"(?<=\d)\.(?=\d)", ",", text) if lang == "pt" else text
+
+
+def share(value: dict[str, float]) -> str:
+    """Count, percentage and interval."""
+    n, mean, low, high = value["n"], value["mean"], value["low"], value["high"]
+    # Resampling identical values gives no interval, so these two cases use the exact limit.
+    if mean == 1:
+        low = 0.025 ** (1 / n)
+    elif mean == 0:
+        high = 1 - 0.025 ** (1 / n)
+    return f"{round(mean * n)}/{n}, {100 * mean:.1f}% ({100 * low:.1f}–{100 * high:.1f})"
+
+
+def change(value: dict[str, float], lang: str) -> str:
+    """Paired difference in percentage points."""
+    to = "a" if lang == "pt" else "to"
+    mean, low, high = (100 * value[k] for k in ("mean", "low", "high"))
+    return f"{mean:+.1f} pp ({low:+.1f} {to} {high:+.1f})"
+
+
+def test_v2_table(lang: str) -> str:
+    """Verdicts of the judges on the test of version 2, and the registered criterion."""
+    data, pt = read("test_v2/test_v2_judged.json"), lang == "pt"
+    head = "Tratadas corretamente (IC 95%)" if pt else "Handled correctly (95% CI)"
+    lines = [f"| {head} | baseline | v1 | v2 | v2 − baseline |", "|---" * 5 + "|"]
+    for group, names in GROUPS.items():
+        cells = [share(data["systems"][group][s]) for s in ("baseline", "v1", "v2")]
+        cells.append(change(data["differences"]["v2-baseline"][group], lang))
+        lines.append(f"| {names[pt]} | {' | '.join(cells)} |")
+    met = data["improvement"]
+    verdict = ("sim" if met else "não") if pt else ("yes" if met else "no")
+    text = "Critério registrado atendido" if pt else "Registered criterion met"
+    return local("\n".join([*lines, "", f"**{text}: {verdict}.**"]), lang)
+
+
+def side_v2_table(lang: str) -> str:
+    """Measurements of the same run that do not come from the judges."""
+    data, dev = read("test_v2/test_v2_scores.json"), read("dev/questions_scores.json")
+    pt, names = lang == "pt", ("baseline", "v1", "v2")
+    head = "Outras medidas da mesma execução" if pt else "Other measurements of the same run"
+    rows = {
+        ("Wrong refusals (an answer existed)", "Recusas indevidas (havia resposta)"): [
+            share(data[s]["metrics"]["wrong_refusal"]) for s in names
+        ],
+        ("Expected evidence that reached the LLM", "Evidência esperada que chegou ao LLM"): [
+            f"{100 * data[s]['metrics']['evidence_in_context']['mean']:.1f}%" for s in names
+        ],
+        ("Automatic score, this test", "Nota automática, neste teste"): [
+            f"{100 * data[s]['metrics']['handled']['mean']:.1f}%" for s in names
+        ],
+        (
+            "Automatic score, 60 development questions",
+            "Nota automática, 60 perguntas de desenvolvimento",
+        ): [f"{100 * dev[s]['metrics']['handled']['mean']:.1f}%" for s in names],
+        ("Seconds per question, p50 / p95", "Segundos por pergunta, p50 / p95"): [
+            f"{data[s]['seconds']['total']['p50']:.1f} / {data[s]['seconds']['total']['p95']:.1f}"
+            for s in names
+        ],
+    }
+    lines = [f"| {head} | baseline | v1 | v2 |", "|---" * 4 + "|"]
+    lines += [f"| {label[pt]} | {' | '.join(cells)} |" for label, cells in rows.items()]
+    return local("\n".join(lines), lang)
+
+
 def main() -> int:
     """Rewrite or check the documents with generated tables."""
     stale = 0
-    for file, lang in (
-        ("README.md", "en"),
-        ("README.pt-BR.md", "pt"),
-        ("docs/CORRECTIONS.md", ""),
-    ):
-        blocks = (
-            {"corrections": corrections_table()}
-            if not lang
-            else {
-                "retrieval-tune": retrieval_table("tune", lang),
-                "retrieval-test": retrieval_table("test", lang),
-                "answers-test": answers_table("test", lang),
-                "judge": judge_table(lang),
-                "latency": latency_table(lang),
-            }
-        )
+    documents: dict[str, dict[str, str]] = {
+        "docs/CORRECTIONS.md": {"corrections": corrections_table()}
+    }
+    for suffix, lang in (("", "en"), (".pt-BR", "pt")):
+        documents[f"README{suffix}.md"] = {
+            "test-v2": test_v2_table(lang),
+            "side-v2": side_v2_table(lang),
+        }
+        documents[f"docs/VERSION_1{suffix}.md"] = {
+            "retrieval-tune": retrieval_table("tune", lang),
+            "retrieval-test": retrieval_table("test", lang),
+            "answers-test": answers_table("test", lang),
+            "judge": judge_table(lang),
+            "latency": latency_table(lang),
+        }
+    for file, blocks in documents.items():
         path = ROOT / file
         text = path.read_text(encoding="utf-8")
         for name, table in blocks.items():

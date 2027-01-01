@@ -1,7 +1,7 @@
-# Requires the NVIDIA Container Toolkit. Uses about 6 GB of VRAM.
+# Requires the NVIDIA Container Toolkit. Uses about 7.5 GB of VRAM, so a card with 8 GB may not be enough.
 # Without the toolkit, scripts/llm.sh runs the same image with the host driver mounted.
 services:
   llm:
     image: ghcr.io/ggml-org/llama.cpp@sha256:a59de71babca99f2f7c315d003e62ec13eb9627de139196e6837ebafe3c5fa92
-    command: ["-m", "/models/llm.gguf", "-c", "6144", "-np", "1", "-ngl", "99", "--host", "0.0.0.0", "--port", "8080", "--jinja", "--cache-ram", "0"]
+    command: ["-m", "/models/gemma-4-12b-it-Q4_K_M.gguf", "-c", "6144", "-np", "1", "-ngl", "99", "--host", "0.0.0.0", "--port", "8080", "--jinja", "--cache-ram", "0"]
     gpus: all

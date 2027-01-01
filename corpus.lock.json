@@ -50,5 +50,8 @@
   },
   "corpus_json": {
     "sha256": "e814b9a49a4ddc95c8689fb32e4aa3461a5810534afd079147d8d4deab9501c0"
+  },
+  "corpus_v2_json": {
+    "sha256": "a05b29d88fc3ce57bfeba3b0f175a5830add954da09aebc19b9b0b8485f9cb4a"
   }
 }

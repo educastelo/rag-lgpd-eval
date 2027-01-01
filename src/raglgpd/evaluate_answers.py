@@ -14,12 +14,13 @@ from typing import Any
 import httpx
 import numpy as np
 
+from raglgpd.chunking import Chunk
 from raglgpd.config import CORPUS_FILE, LLM_URL, RESULTS
 from raglgpd.dataset import Question, facts_present, load_questions, load_split
 from raglgpd.download import verify_corpus
 from raglgpd.evaluate import BUDGET_WORDS, CONFIGS, CachedReranker
 from raglgpd.generate import SYSTEM, answer, quote_in_source, schema, unsupported_numbers
-from raglgpd.ingest import load
+from raglgpd.ingest import Document, load
 from raglgpd.metrics import bootstrap, coverage, found, recall
 from raglgpd.models import Embedder
 from raglgpd.retrieve import Retriever, take_budget
@@ -99,66 +100,57 @@ def load_records(split: str, name: str) -> list[dict[str, Any]]:
     return records
 
 
+def score_record(
+    q: Question, record: dict[str, Any], corpus: dict[str, Document]
+) -> dict[str, float]:
+    """Deterministic metrics of one saved answer. Metrics that do not apply are left out."""
+    chunks = [
+        Chunk(s["doc"], s["start"], s["end"], corpus[s["doc"]].text[s["start"] : s["end"]], "")
+        for s in record["sources"]
+    ]
+    statements = record["statements"]
+    row: dict[str, float] = {}
+    # A reply cut by the token limit is a failure, not a decision to refuse.
+    unreadable = bool(record["usage"].get("truncated"))
+    if not q.answerable:
+        row["correct_refusal"] = float(not record["answerable"] and not unreadable)
+    else:
+        row["wrong_refusal"] = float(not record["answerable"] and not unreadable)
+        row["evidence_in_context"] = recall(q.evidence, chunks)
+        text = " ".join(s["text"] for s in statements)
+        row["correct"] = float(facts_present(q.facts, text) == 1)
+    if q.answerable and record["answerable"]:
+        cited = [chunks[s["source"] - 1] for s in statements]
+        gold = [any(coverage(span, [c]) >= 0.5 for e in q.evidence for span in e) for c in cited]
+        row["citation_precision"] = float(np.mean(gold))
+        row["citation_recall"] = sum(found(e, cited) for e in q.evidence) / len(q.evidence)
+    if record["answerable"]:
+        # Checked again here, not read from the file, so a fix in the check reaches the saved
+        # answers without generating them again.
+        literal = [quote_in_source(s["quote"], chunks[s["source"] - 1].text) for s in statements]
+        row["quote_literal"] = float(np.mean(literal))
+        supported = []
+        for s in statements:
+            chunk = chunks[s["source"] - 1]
+            document = corpus[chunk.doc_id]
+            labels = " ".join(u.label for u in document.units_in(chunk.start, chunk.end))
+            known = f"{chunk.text} {document.short} {labels}"
+            supported.append(not unsupported_numbers(s["text"], known))
+        row["numbers_supported"] = float(all(supported))
+    return row
+
+
 def summarize(split: str, name: str) -> dict[str, Any]:
     """Compute the metrics of one answers file."""
-    from raglgpd.chunking import Chunk
-
     corpus = load()
     questions: dict[str, Question] = {q.id: q for q in load_questions(corpus)}
     per: dict[str, dict[str, float]] = {}
     latencies = []
     unreadable_count = 0
     for record in load_records(split, name):
-        q = questions[record["id"]]
         latencies.append(record["seconds"])
-        chunks = [
-            Chunk(s["doc"], s["start"], s["end"], corpus[s["doc"]].text[s["start"] : s["end"]], "")
-            for s in record["sources"]
-        ]
-        statements = record["statements"]
-        row: dict[str, float] = {}
-        # A reply cut by the token limit is a failure, not a decision to refuse.
-        unreadable = bool(record["usage"].get("truncated"))
-        unreadable_count += unreadable
-        if not q.answerable:
-            row["correct_refusal"] = float(not record["answerable"] and not unreadable)
-        else:
-            row["wrong_refusal"] = float(not record["answerable"] and not unreadable)
-            row["evidence_in_context"] = recall(q.evidence, chunks)
-            text = " ".join(s["text"] for s in statements)
-            row["correct"] = float(facts_present(q.facts, text) == 1)
-        if q.answerable and record["answerable"]:
-            cited = [chunks[s["source"] - 1] for s in statements]
-            gold = [
-                any(coverage(span, [c]) >= 0.5 for e in q.evidence for span in e) for c in cited
-            ]
-            row["citation_precision"] = float(np.mean(gold))
-            row["citation_recall"] = sum(found(e, cited) for e in q.evidence) / len(q.evidence)
-        if record["answerable"]:
-            row["quote_literal"] = float(
-                # Checked again here, not read from the file, so a fix in the check reaches the
-                # saved answers without generating them again.
-                np.mean(
-                    [quote_in_source(s["quote"], chunks[s["source"] - 1].text) for s in statements]
-                )
-            )
-            row["numbers_supported"] = float(
-                all(
-                    not unsupported_numbers(
-                        s["text"],
-                        chunks[s["source"] - 1].text
-                        + f" {corpus[chunks[s['source'] - 1].doc_id].short} "
-                        + " ".join(
-                            u.label
-                            for u in corpus[chunks[s["source"] - 1].doc_id].units_in(
-                                chunks[s["source"] - 1].start, chunks[s["source"] - 1].end
-                            )
-                        ),
-                    )
-                    for s in statements
-                )
-            )
-        per[q.id] = row
+        unreadable_count += bool(record["usage"].get("truncated"))
+        per[record["id"]] = score_record(questions[record["id"]], record, corpus)
     names = sorted({m for row in per.values() for m in row})
     return {
         "metrics": {m: bootstrap([row[m] for row in per.values() if m in row]) for m in names},

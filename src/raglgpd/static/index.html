@@ -29,7 +29,7 @@ a { color:var(--accent) }
 <body>
 <main>
 <h1>LGPD, guias da ANPD e AI Act</h1>
-<p class="note">Respostas geradas por um modelo local, sempre com a fonte. Não é aconselhamento jurídico e pode errar. A conferência automática só diz que o trecho citado existe, não que a afirmação esteja certa: leia o trecho.</p>
+<p class="note">Respostas geradas por um modelo local, sempre com a fonte. Não é aconselhamento jurídico e pode errar. A conferência automática só diz que o trecho citado existe, não que a afirmação esteja certa: leia o trecho. No teste, cerca de metade das perguntas com resposta terminou em resposta incompleta, errada ou recusada.</p>
 <form id="form"><input id="q" aria-label="Pergunta" minlength="5" maxlength="500" required placeholder="Ex.: Qual é o teto da multa por infração à LGPD?"><button>Perguntar</button></form>
 <div id="out" aria-live="polite"></div>
 </main>
@@ -68,7 +68,7 @@ form.addEventListener("submit", async (ev) => {
         highlighted(s.text, data.statements.filter(x => x.source === s.number).map(x => x.quote)), link);
       list.append(d);
     }
-    out.replaceChildren(card, el("h2", "", "Trechos consultados"), list, el("p", "note", `Busca: ${data.retrieval_ms} ms. Geração: ${(data.generation_ms / 1000).toFixed(1)} s.`));
+    out.replaceChildren(card, el("h2", "", "Trechos consultados"), list, el("p", "note", `Busca: ${data.retrieval_ms} ms. Geração: ${(data.generation_ms / 1000).toFixed(1)} s. Conferência: ${(data.check_ms / 1000).toFixed(1)} s${data.removed ? `, ${data.removed} afirmação(ões) retirada(s)` : ""}.`));
   } catch (e) { out.replaceChildren(el("p", "bad", `Erro: ${e.message}`)); }
   button.disabled = false;
 });

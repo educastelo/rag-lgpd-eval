@@ -9,9 +9,13 @@ ROOT = Path(os.environ.get("RAG_HOME", Path(__file__).resolve().parents[2]))
 RAW_DIR = ROOT / "data" / "raw"
 CACHE_DIR = ROOT / "data" / "cache"
 CORPUS_FILE = ROOT / "data" / "corpus.json"
+# Version 2 leaves out pages without content. It is a second file because the results of version 1
+# only mean something on the corpus they were measured on.
+CORPUS_FILES = {"v1": CORPUS_FILE, "v2": ROOT / "data" / "corpus_v2.json"}
 MANIFEST = ROOT / "corpus.yaml"
 LOCKFILE = ROOT / "corpus.lock.json"
 QUESTIONS = ROOT / "eval" / "questions.yaml"
+TEST_V2 = ROOT / "eval" / "test_v2.yaml"
 # Point this elsewhere to reproduce a run without touching the published results.
 RESULTS = Path(os.environ.get("RAG_RESULTS", ROOT / "results"))
 

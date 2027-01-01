@@ -17,12 +17,17 @@ if [ -z "${GPU_ARGS:-}" ]; then
 fi
 
 # shellcheck disable=SC2086
-docker run -d --rm --name "$name" $GPU_ARGS --memory 4g --cpus 4 \
+docker run -d --rm --name "$name" $GPU_ARGS --memory "${LLM_MEMORY:-4g}" --cpus 4 \
   -p 127.0.0.1:8081:8080 -v "$(dirname "$model")":/models:ro \
   "${LLAMA_IMAGE:-ghcr.io/ggml-org/llama.cpp@sha256:a59de71babca99f2f7c315d003e62ec13eb9627de139196e6837ebafe3c5fa92}" \
-  -m "/models/$(basename "$model")" -c 6144 -np 1 -ngl 99 -t 4 \
+  -m "/models/$(basename "$model")" -c "${LLM_CTX:-6144}" -np 1 -ngl 99 -t 4 \
   --host 0.0.0.0 --port 8080 --jinja --cache-ram 0 > /dev/null
-trap 'docker stop "$name" > /dev/null' EXIT
+# `docker stop` returns before the container is removed, and the next model needs the same name.
+stop() {
+  docker stop "$name" > /dev/null
+  for _ in $(seq 30); do docker container inspect "$name" > /dev/null 2>&1 || break; sleep 1; done
+}
+trap stop EXIT
 # Reading 5 GB from a busy disk can take minutes.
 for _ in $(seq 300); do
   curl -sf http://127.0.0.1:8081/health > /dev/null && break

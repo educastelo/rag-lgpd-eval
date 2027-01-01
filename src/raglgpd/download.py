@@ -14,7 +14,7 @@ import urllib.request
 
 import yaml
 
-from raglgpd.config import CORPUS_FILE, LOCKFILE, MANIFEST, RAW_DIR
+from raglgpd.config import CORPUS_FILE, CORPUS_FILES, LOCKFILE, MANIFEST, RAW_DIR
 
 USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64) rag-lgpd-eval corpus downloader"
 MAGIC = {"anpd_pdf": b"%PDF", "planalto_html": b"Art. 5", "eurlex_html": b'id="art_5"'}
@@ -36,12 +36,14 @@ def stable(body: bytes, parser: str) -> bytes:
     return body[: end + len(b"</html>")] if parser == "planalto_html" and end >= 0 else body
 
 
-def verify_corpus() -> None:
+def verify_corpus(version: str = "v1") -> None:
     """Refuse to evaluate on a corpus different from the one behind the published numbers."""
-    expected = json.loads(LOCKFILE.read_text())["corpus_json"]["sha256"]
-    if hashlib.sha256(CORPUS_FILE.read_bytes()).hexdigest() != expected:
+    path = CORPUS_FILE if version == "v1" else CORPUS_FILES[version]
+    key = "corpus_json" if version == "v1" else f"corpus_{version}_json"
+    expected = json.loads(LOCKFILE.read_text())[key]["sha256"]
+    if hashlib.sha256(path.read_bytes()).hexdigest() != expected:
         raise RuntimeError(
-            "data/corpus.json differs from corpus.lock.json. Run `rag ingest` to rebuild it. If "
+            f"data/{path.name} differs from corpus.lock.json. Run `rag ingest` to rebuild it. If "
             "the error stays, a publisher changed a document: `rag ingest --update-lock` accepts "
             "the change, and the results will not be comparable."
         )
