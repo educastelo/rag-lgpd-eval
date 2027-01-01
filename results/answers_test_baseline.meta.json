@@ -2,5 +2,5 @@
  "model": "Qwen3-8B-Q4_K_M.gguf",
  "prompt": "0da78d0e7f1084b2",
  "corpus": "e814b9a49a4ddc95",
- "note": "Written after the run. Prompt and schema were compared with commit a64edab; the model is the one passed to scripts/llm.sh."
+ "note": "Written after the run. Prompt and schema were compared with commit 5d71a15; the model is the one passed to scripts/llm.sh."
 }

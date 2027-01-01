@@ -3,7 +3,7 @@
 [English](VERSION_1.md) | [Voltar ao README](../README.pt-BR.md)
 
 Este é o README publicado com a versão 1, movido para cá quando a versão 2 a substituiu. "O sistema", "a
-página" e "a aplicação" são os da versão 1, cujo código está no commit `9d66a5c`. Os comandos da aplicação só
+página" e "a aplicação" são os da versão 1, cujo código está no commit `269f6e3`. Os comandos da aplicação só
 funcionam nele; os da avaliação também funcionam no código atual. As 36 perguntas de teste abaixo foram usadas
 depois para desenvolver a versão 2.
 

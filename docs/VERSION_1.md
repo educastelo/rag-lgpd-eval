@@ -3,7 +3,7 @@
 [Português](VERSION_1.pt-BR.md) | [Back to the README](../README.md)
 
 This is the README published with version 1, moved here when version 2 replaced it. "The system", "the page"
-and "the application" mean version 1, whose code is at commit `9d66a5c`. Commands for the application only
+and "the application" mean version 1, whose code is at commit `269f6e3`. Commands for the application only
 work there; the evaluation commands also work on the current code. The 36 test questions below were later
 used to develop version 2.
 

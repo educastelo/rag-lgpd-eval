@@ -66,7 +66,7 @@ Recorded before any system answered a new question. The systems, scoring and cri
 - **Label review:** Fable 5.2, Opus 5.6 and Sonnet 5.6 reviewed all 165 drafts. The majority rejected 16:
   8 were dropped and 8 corrected. Two more were corrected after a single vote, because a required fact was
   not asked for and because a question mentioned "the corpus".
-- **System code and configurations:** commit `1f7938c`. Later commits change only results, documents and
+- **System code and configurations:** commit `641f52f`. Later commits change only results, documents and
   the judging script.
 - **Judging:** `scripts/judge.py`, committed with this text. Judges can also search the source documents.
 - **A clarification.** Some unanswerable questions ask whether a rule requires something it never mentions.
@@ -74,3 +74,9 @@ Recorded before any system answered a new question. The systems, scoring and cri
   refusal there, so it is stricter.
 - **Independence.** The agent that coordinates the project corrected the labels and wrote the judging script.
   It had seen the development results, but no answer to a new question.
+
+## Changes made after the run
+
+- **Commit identifiers.** On 2027-01-01 the commit messages of this repository were edited to remove
+  co-author lines, which changed every commit identifier. Files, dates and order of the commits are the same.
+  The identifier above was updated; it was `1f7938c` when the test ran.
